@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "apps": {
+    "baseball": {
+      "root": "../../ARBaseballGame",
+      "publicUrl": "https://ar-baseball.vercel.app"
+    },
+    "tennis": {
+      "root": "../../ARTennisGame",
+      "publicUrl": "https://artennisgame.vercel.app"
+    },
+    "boxing": {
+      "root": "../../wip/posture-app/assets/web-build",
+      "publicUrl": "https://posture-app-nms-projects-e9ba3578.vercel.app"
+    }
+  },
+  "corpus": "../.artifacts/sports-lab/corpus",
+  "baseline": "../.artifacts/sports-lab/baselines/phone-approved-2026-10-15",
+  "runs": "../.artifacts/sports-lab/runs",
+  "policy": "policy.json"
+}

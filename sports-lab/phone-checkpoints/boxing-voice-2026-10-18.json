@@ -1,0 +1,56 @@
+{
+  "kind": "voice-positive-gameplay-refinement-request",
+  "date": "2026-10-18",
+  "userFeedback": "the voice sounds great but the gameplay still needs work, the timing isnt perfect, the target registering isnt perfect. go deep and perfect it and master it",
+  "scope": "Preserve approved trainer voice and current presentation; refine punch recognition and response timing. This is not gameplay acceptance.",
+  "testedCandidate": {
+    "commit": "317da7c8345d4e15d14f64d4c6f34844b1aca13e",
+    "sourceSha256": "15cd86e423fb739a0a1ac2e2128624f6e4a61d1ab0900036c3fd647293ef4572",
+    "distSha256": "0d525141ebf7019c57aa1f507bd8a0b788e10fa2c70b743a3a92ec69f3c53fe9",
+    "deploymentId": "dpl_2JiLbk3ayqL8Lz8BHgfS1ULvdwGW",
+    "url": "https://posture-pd8r6wy8e-nms-projects-e9ba3578.vercel.app/#dojo",
+    "sourcePath": ".artifacts/sports-lab/boxing-precision-voice-2026-10-17/candidate"
+  },
+  "recording": {
+    "source": "/Users/ariswerdlow/Downloads/ScreenRecording_10-18-2026 11-36-47_1.MP4",
+    "sourceSha256": "a38fb23d16b715efd222ac0f1110bff1ed46079038310abb3f118e7f840f1a66",
+    "durationSeconds": 41.52,
+    "nativePtsCount": 2491,
+    "overviewFrames": 83,
+    "overviewMethod": "fps=2, approximate centers .25+.5n seconds",
+    "focusedFrames": 194,
+    "focusedWindows": [
+      [
+        7.1,
+        9.1
+      ],
+      [
+        13.3,
+        16.6
+      ],
+      [
+        17.3,
+        21.7
+      ],
+      [
+        23.3,
+        25.9
+      ],
+      [
+        26.3,
+        28.0
+      ],
+      [
+        34.0,
+        39.4
+      ]
+    ],
+    "scope": "Sampled visual review; original phone pose/token trace unavailable; no physical latency or error-rate claim."
+  },
+  "reviewed": {
+    "overviewImages": 83,
+    "focusedNativeIndexedImages": 194
+  },
+  "october15BaselineOverwritten": false,
+  "physicalMeasurementClaim": false
+}

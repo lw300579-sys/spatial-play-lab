@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-18",
+  "buildId": "boxing-glove-response-2026-10-18-r1",
+  "commit": "d18a2f0657b7adcacce60cbdffa7ed226a4247a3",
+  "parentCommit": "597c0904db17d718114c6e61c60824523d6c0db9",
+  "sourceSha256": "a8ef248bc88111accfc4975ba1bb0c7a1514c972dd909f3744dbce178f62133e",
+  "distSha256": "582b1b33317e9e6eb9f162c0124ccc88701c39e1af4fe49e5eb41c8b59772e49",
+  "status": "export-approved-preview-awaiting-automatic-review-service",
+  "localDesktopUrl": "http://127.0.0.1:63447/?boxingTrace=1#dojo",
+  "phonePreviewUrl": null,
+  "physicalPhoneAccepted": false,
+  "publication": {
+    "uploaded": false,
+    "target": "preview",
+    "project": "posture-app",
+    "projectId": "prj_m33sWN1BPmk465brRT7d8MVkbULd",
+    "explicitExportApprovalNeeded": false,
+    "files": 55,
+    "bytes": 33009136,
+    "productionPromotion": false,
+    "explicitUserApproval": true,
+    "blocker": "Approval reviewer unavailable: selected model at capacity. All four commands blocked before execution; no supported reviewer-model switch exposed.",
+    "attemptEvidence": ".artifacts/sports-lab/boxing-glove-response-2026-10-18/publication-attempts.json"
+  },
+  "acceptedSubset": "User-approved measured gloves from d673304 retained exactly in original rounds",
+  "rejectedExperiment": "Mitt room and its recovery/target policy excluded",
+  "preserved": "Approved trainer voice, round pacing, required hands, cue ownership, one-punch/one-hit and swept collision",
+  "correction": "Evaluate the actual bounded captured pose sequence instead of dropping it between shadow-round renders",
+  "verified": {
+    "build": true,
+    "applicationTests": 332,
+    "existingRenderedSuites": 11,
+    "controlledCapturedPeak": {
+      "parent": 0,
+      "candidate": 1
+    },
+    "actualCompiledCameraAudioBothModes": true,
+    "unchangedApprovedProduction": true
+  },
+  "evidenceDirectory": ".artifacts/sports-lab/boxing-glove-response-2026-10-18",
+  "report": "docs/BOXING_CAPTURE_RESPONSE_2026-10-18.md",
+  "updatedAt": "2026-10-19T04:23:05.763367+00:00"
+}

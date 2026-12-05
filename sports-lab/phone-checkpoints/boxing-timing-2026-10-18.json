@@ -1,0 +1,85 @@
+{
+  "kind": "corrective-boxing-phone-preview",
+  "date": "2026-10-18",
+  "testedPredecessor": {
+    "commit": "8b875b449c8a8e1cb68b9c5f6f76e35bc27460b1",
+    "url": "https://posture-cjeuah126-nms-projects-e9ba3578.vercel.app/#dojo",
+    "feedback": "Still needs work on tracking and timing; further refinement requested",
+    "physicalAcceptance": false
+  },
+  "recording": {
+    "source": "/Users/ariswerdlow/Downloads/ScreenRecording_10-18-2026 12-55-51_1.MP4",
+    "sourceSha256": "00ee9bb3bfabf49d7ef0b1fb7a5afd64b34bc2a7bbd3f9bea7e83444e7692f1d",
+    "durationSeconds": 44.586667,
+    "nativePtsCount": 2674,
+    "overviewFrames": 89,
+    "overviewMethod": "fps=2, approximate centers .25+.5n seconds",
+    "focusedFrames": 168,
+    "focusedWindows": [
+      [
+        12.3,
+        14.2
+      ],
+      [
+        21.1,
+        23.4
+      ],
+      [
+        24.4,
+        27.6
+      ],
+      [
+        28.6,
+        32.3
+      ],
+      [
+        34.4,
+        36.8
+      ],
+      [
+        39,
+        42.3
+      ]
+    ],
+    "scope": "Sampled visual review; original phone pose/token trace unavailable; no physical latency or error-rate claim."
+  },
+  "candidate": {
+    "commit": "bac3002d0c3dab926efd9edb8d5f374ebc267868",
+    "buildId": "boxing-timing-2026-10-18-r1",
+    "sourceSha256": "bfc81232e269d01a20746643f7df622dac7ab78c7dc3141de43569ec8e2ba00c",
+    "distSha256": "60ba34d693d55a7f619e347dcbae535d5b1daced930877f57557db4cf9ceb107",
+    "state": "published-and-verified",
+    "project": "posture-app",
+    "projectId": "prj_m33sWN1BPmk465brRT7d8MVkbULd",
+    "target": "preview",
+    "files": 55,
+    "staticBytes": 33003959,
+    "productionPromotion": false,
+    "deploymentId": "dpl_5g7TgEy9ry1AJYUFBCvWDFJkTmoS",
+    "url": "https://posture-87ykbbqpt-nms-projects-e9ba3578.vercel.app/#dojo",
+    "diagnosticUrl": "https://posture-87ykbbqpt-nms-projects-e9ba3578.vercel.app/?boxingTrace=1#dojo",
+    "anonymousFilesVerified": 55,
+    "exactHashes": 52,
+    "htmlWithVerifiedSingleVercelInjection": 3,
+    "normalAndDiagnosticSmokePassed": true,
+    "nativeSpeechCalls": 0
+  },
+  "validation": {
+    "applicationTests": 286,
+    "renderedCases": 10,
+    "pairedComparisons": 654,
+    "pairedFailures": 0,
+    "physicalEvidenceGate": {
+      "decision": "BLOCKED",
+      "missingRequirements": 28
+    },
+    "realModelSmoke": true,
+    "voiceAssetsUnchanged": 23,
+    "predecessorHotFrameSkips": 37,
+    "correctedHotFrameSkips": 0
+  },
+  "physicalAcceptance": false,
+  "october15BaselineOverwritten": false,
+  "report": "docs/BOXING_TIMING_REFINEMENT_2026-10-18.md",
+  "evidenceDirectory": ".artifacts/sports-lab/boxing-timing-2026-10-18"
+}

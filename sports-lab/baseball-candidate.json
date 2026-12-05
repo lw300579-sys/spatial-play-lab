@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "baseball-ballpark-2026-10-21-r1",
+  "status": "ready-awaiting-publication-approval",
+  "root": "/Users/ariswerdlow/Downloads/My Website/.artifacts/sports-lab/baseball-ballpark-2026-10-21/candidate",
+  "checkpoint": "/Users/ariswerdlow/Downloads/My Website/.artifacts/sports-lab/baseball-ballpark-2026-10-21/checkpoint.json",
+  "sourceSha256": "63a1f8324e1a79527eff47bdd7d253dc54589a121fdabe9f40c14eafdc62b28f",
+  "distSha256": "cc133bc0379f8fcf6fbf43cc7e9801472d12449c6bddad35e2a74eba448aade2",
+  "preview": null,
+  "localPreview": "http://127.0.0.1:5186/",
+  "previousPublishedPreview": "https://ar-baseball-lxlwmi0dj-nms-projects-e9ba3578.vercel.app/",
+  "productionPromoted": false,
+  "approvedBaseline": "sports-lab/approved-baseline.json",
+  "preferredParentReference": "sports-lab/BASEBALL_PREFERRED_BASELINE.md",
+  "parent": {
+    "buildId": "baseball-fluent-2026-10-21-r1",
+    "sourceSha256": "f13e5cc70166f2f7c1b2bf4968868775d0887bb42176d31bbe365a8ac53274dd",
+    "distSha256": "1f1d38cf426e98c6ab5e5990ade561679bbb7aebca704572e9ac1f12597f5a60",
+    "previewUrl": "https://ar-baseball-2f7c8as0k-nms-projects-e9ba3578.vercel.app/",
+    "humanPhoneApproved": true,
+    "frozen": true,
+    "approval": "sports-lab/baseball-preferred-baseline.json"
+  },
+  "humanPhoneApproved": false,
+  "anonymousPreviewVerified": false,
+  "compiledLocalCameraSmokePassed": true,
+  "publication": {
+    "status": "blocked-pending-explicit-publication-approval",
+    "destination": "Vercel project ar-baseball in nms-projects-e9ba3578",
+    "action": "deploy prepared static build as a separate preview; no production promotion",
+    "automaticReviewReason": "New application artifact upload to external Vercel destination requires explicit user permission for this exact build/destination; payload could contain non-public code.",
+    "payload": "phone-preview/.vercel/output/static",
+    "localPreview": "http://127.0.0.1:5186/",
+    "noUploadPerformed": true
+  }
+}

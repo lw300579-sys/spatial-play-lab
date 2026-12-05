@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sports-lab.local/schemas/session.v1.json",
+  "title": "Sports lab session v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "sport",
+    "split",
+    "source",
+    "durationMs",
+    "handedness",
+    "video",
+    "viewport",
+    "frames",
+    "annotations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,100}$"
+    },
+    "sport": {
+      "enum": [
+        "baseball",
+        "tennis",
+        "boxing"
+      ]
+    },
+    "split": {
+      "enum": [
+        "regression",
+        "holdout",
+        "diagnostic"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "kind",
+        "description"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "synthetic",
+            "sensor-capture",
+            "camera-video",
+            "screen-recording-proxy"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "durationMs": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 3600000
+    },
+    "handedness": {
+      "enum": [
+        "left",
+        "right"
+      ]
+    },
+    "video": {
+      "$ref": "#/$defs/dimensions"
+    },
+    "viewport": {
+      "$ref": "#/$defs/dimensions"
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500000,
+      "items": {
+        "type": "object",
+        "required": [
+          "atMs",
+          "sampleAtMs",
+          "landmarks"
+        ],
+        "properties": {
+          "atMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "sampleAtMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "landmarks": {
+            "$ref": "#/$defs/pose"
+          },
+          "worldLandmarks": {
+            "$ref": "#/$defs/pose"
+          },
+          "video": {
+            "$ref": "#/$defs/dimensions"
+          },
+          "viewport": {
+            "$ref": "#/$defs/dimensions"
+          }
+        }
+      }
+    },
+    "annotations": {
+      "type": "object",
+      "required": [
+        "status",
+        "events",
+        "reviewedWindows",
+        "negativeWindows"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unreviewed",
+            "reviewed"
+          ]
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/window"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "id",
+                  "kind"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "swing",
+                      "serve",
+                      "punch:left",
+                      "punch:right",
+                      "defense:slip_left",
+                      "defense:slip_right",
+                      "defense:duck"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "reviewedWindows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/window"
+          }
+        },
+        "negativeWindows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/window"
+          }
+        },
+        "reviewedKinds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "swing",
+              "serve",
+              "punch:left",
+              "punch:right",
+              "defense:slip_left",
+              "defense:slip_right",
+              "defense:duck"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "dimensions": {
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "window": {
+      "type": "object",
+      "required": [
+        "startMs",
+        "endMs"
+      ],
+      "properties": {
+        "startMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "endMs": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "pose": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "minItems": 33,
+          "maxItems": 33,
+          "items": {
+            "type": "object",
+            "required": [
+              "x",
+              "y"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              },
+              "visibility": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$comment": "The runtime validator additionally checks timestamp ordering, source provenance, annotation overlap/coverage, camera quaternions and sport-specific events. This schema alone is not release authorization."
+}

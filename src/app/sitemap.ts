@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { evidenceUpdatedAt } from "@/data/evidence";
 import { flagshipCaseStudies } from "@/data/case-studies";
 
-const HOME_UPDATED_AT = new Date("2026-09-26T00:00:00.000Z");
+const HOME_UPDATED_AT = new Date("2026-12-01T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const root = "https://ari-swerdlow.vercel.app";
@@ -21,15 +22,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: `${root}/evidence`,
-      lastModified: HOME_UPDATED_AT,
+      lastModified: new Date(`${evidenceUpdatedAt}T00:00:00.000Z`),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${root}/privacy`,
-      lastModified: HOME_UPDATED_AT,
+      lastModified: new Date("2026-12-01T00:00:00.000Z"),
       changeFrequency: "yearly",
       priority: 0.3,
+    },
+    {
+      url: `${root}/resume`,
+      lastModified: new Date("2026-12-01T00:00:00.000Z"),
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
   ];
 }

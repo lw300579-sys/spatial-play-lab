@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-18",
+  "buildId": "boxing-exchange-2026-10-18-r1",
+  "commit": "fac05ff4c84982954a9ff102a0c5c32bc0dc09a1",
+  "parentCommit": "d18a2f0657b7adcacce60cbdffa7ed226a4247a3",
+  "sourceSha256": "da1c3d7f6b2a3405073190ca1dbddd8d8c85e5696c0fc5d5a94ed8b0edfaa6cb",
+  "distSha256": "72d5b86aafba5d3a19f49c2b4dfb54ab52c88ded64be1b9c0f1b14ba251e38c6",
+  "status": "public-preview-verified-awaiting-phone-acceptance",
+  "localDesktopUrl": "http://127.0.0.1:54204/?boxingTrace=1#dojo",
+  "phonePreviewUrl": "https://posture-fpvm1bilz-nms-projects-e9ba3578.vercel.app/?boxingTrace=1#dojo",
+  "physicalPhoneAccepted": false,
+  "publication": {
+    "uploaded": true,
+    "verified": true,
+    "target": "preview",
+    "project": "posture-app",
+    "projectId": "prj_m33sWN1BPmk465brRT7d8MVkbULd",
+    "deploymentId": "dpl_77VRcbKz7yaNuXMb56HBbDcvTNoF",
+    "files": 55,
+    "bytes": 33016217,
+    "explicitUserApproval": true,
+    "userMessage": "Approve preview upload",
+    "productionPromotion": false
+  },
+  "acceptedSubset": "Exact accepted glove implementation retained; this candidate has not yet been accepted on a phone",
+  "preserved": "Strike-recognition branches, captured-pose queue, voice assets, required hands, cue ownership, consumption, swept collision, defense and cadence",
+  "correction": "Measured continuous recoil can prepare the next deliberate shadow punch; coherent HUD/contact feedback and setup warmup",
+  "verified": {
+    "unitTests": 339,
+    "inheritedFlowAssertions": 198,
+    "postContactNoiseCases": 360,
+    "boxingLiveOptionPairs": 336,
+    "addedRegressionsFromParent": 0,
+    "approvedRequiredRegressions": 0,
+    "inheritedNonRequiredApprovedDifferences": 8,
+    "threeSportPairs": 648,
+    "formalGate": "BLOCKED",
+    "formalGateFailures": 0,
+    "formalGateBlockers": 28,
+    "renderedSuites": 11,
+    "compiledModes": 2,
+    "originalGlovesPreserved": true,
+    "originalStrikeBranchesPreserved": true,
+    "approvedFilesMatched": 100,
+    "publishedCompiledCameraModelAudio": true,
+    "publishedModes": [
+      {
+        "mode": "shadow",
+        "uniqueScores": 1,
+        "errors": [],
+        "networkErrors": []
+      },
+      {
+        "mode": "trainer",
+        "uniqueScores": 4,
+        "errors": [],
+        "networkErrors": []
+      }
+    ]
+  },
+  "limitations": [
+    "Two no-dwell 15fps synthetic return cases remain missed",
+    "No original phone pose telemetry supplied",
+    "Desktop DOM commits are not phone end-to-end latency",
+    "162 inherited TypeScript diagnostics remain",
+    "Independent physical/evidence gate remains BLOCKED by 28 requirements"
+  ],
+  "evidenceDirectory": ".artifacts/sports-lab/boxing-exchange-2026-10-18",
+  "report": "docs/BOXING_EXCHANGE_2026-10-18.md",
+  "updatedAt": "2026-10-19T05:21:42.654Z"
+}

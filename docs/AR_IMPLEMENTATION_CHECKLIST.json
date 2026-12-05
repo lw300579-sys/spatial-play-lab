@@ -1,0 +1,54 @@
+{
+  "scope": "November 30 AR audit implementation",
+  "references": {
+    "boxingGameplay": "jiku-5f1729f5a6cc8840 (r23)",
+    "boxingStartup": "jiku-5043602dfae38542 (r27)",
+    "tennis": "0fe8040d0d7aaa01c0de205bad986280658b8b7e",
+    "baseball": "November 23 golden Next.js ballpark at 41e50d2783e0e213c5464d3a301f708718fbb1a1. October 21 Vite preview retained as historical provenance."
+  },
+  "tasks": {
+    "source_provenance_and_baselines": "Verified frozen Boxing and Tennis references. Identified Baseball's active golden Next.js project and matched the entry asset names on both public aliases.",
+    "boxing_camera_states_and_a11y": "Implemented the ring-corner stage, distinct permission and tracking states, explicit tap fallback, reduced motion, and focus return. Passed mobile and desktop browser checks.",
+    "boxing_tracking_asset_retry_and_cache": "Implemented length and SHA-256 checks, eviction and a bounded clean retry. All six isolated loader cases passed. A deliberately corrupted same-length cache entry recovered in Chromium and the recovered app booted offline.",
+    "boxing_portfolio_fitness_practice_entry_and_preparation": "Added separate Fitness and Boxing links on a single origin, immediate Boxing setup from Fitness and direct Glovework preflight. Portfolio build contains both destinations.",
+    "boxing_startup_metrics_and_cold_warm_benchmarks": "Instrumented camera frame, asset completion/cache source, first usable pose, ring entry, Tap Mode and existing first action. The final 4.16 Mbps replay measured 14.232 seconds cold and a 0.548-second warm median across five reloads with zero new tracking transfers. The r27 test measured 14.839 and 0.589 seconds. Production aggregates require live traffic.",
+    "boxing_smaller_runtime_experiment_and_optional_native_case": "Rejected metadata stripping and general WASM optimization for the candidate. The compatible optimizer saved 944 compressed bytes. The native wrapper still loads a remote WebView and needs a signed local-origin camera prototype and physical iOS testing. Verified offline web boot is available for warm users.",
+    "boxing_glovework_first_exchange": "Implemented optional guided glove visibility, mitt hit, dodge and counter stages. The guide observes existing practice events and can be dismissed. The fake-camera browser test started the guide and confirmed that Ring reused the two completed Glovework asset downloads.",
+    "boxing_dodge_counter_cues_and_fight_card": "Distinguished counter reticles and reduced visual interference. Added a fight card takeaway derived from scored outcomes. R23 combat path and the r27 rendered glove implementation remain byte-identical.",
+    "fitness_workout_illustration_strength_and_review": "Added activity and camera requirement to the workout summary, reused movement-specific setup diagrams and surfaced the next-session cue in review.",
+    "baseball_lineup_and_batting_cage": "Implemented and applied the ballpark lineup, explicit stance and input selection, prominent game entry, and direct batting cage. Golden visual backtest passed first contact, fielding, and reset to the next pitch. Protected baseball processing and game code match the working source.",
+    "tennis_featured_rival_serve_and_score_hierarchy": "Implemented and tested against both the frozen baseline and the working source. The working lobby puts Play and camera-free controls before the ladder. Both include serve guidance and the broadcast score strip. Applied presentation changes to the working source only.",
+    "slicer_mode_identity_setup_and_results": "Implemented distinct mode descriptions and visual continuity through setup and results. Camera-based view motion is quieter and reduced-motion settings suppress its shake and zoom.",
+    "slicer_inference_render_smoothing_and_replay": "Implemented accepted-frame scheduling and display-only smoothing. Synthetic throughput and jitter comparisons passed. Camera-free and synthetic-hand rounds and exits worked at both viewport sizes. Collision, inference, and motion-bridge code match the original.",
+    "asl_demo_record_readiness_and_feedback": "Implemented model and camera readiness, an independently available demo and labeled facial grammar. The original frame scoring and single corrective feedback are retained. Build, inference fixtures and interaction checks passed.",
+    "form_intro_tracking_status_and_advanced_modes": "Implemented a primary three-swing intro, one status region and collapsible advanced recording tools. Suite, build, type check and browser interaction checks passed.",
+    "orbitap_play_label_restart_and_effect_separation": "Made the primary action explicit and separated menu readability from the scene. The existing restart action and run controls are preserved. Build, lint and browser checks passed.",
+    "design_skill_workflow_and_browser_qa": "Added the test:ar-candidates command. It checks layout at two viewports, 44 px primary controls, keyboard activation, focus restoration, disclosure controls, protected sources, and deterministic regression cases.",
+    "application_tests_builds_lints_and_baseline_comparisons": "Verified the app builds, unit tests, candidate scope and replay evidence. Boxing's repository lint ceiling still reports the pre-existing r27 violations. Form's upstream suite skips six environment-dependent tests.",
+    "physical_device_and_external_verification": "The app candidates are published. Physical iPhone comparison remains pending for Boxing, Baseball, Tennis and Slicer, as does fluent-signer validation of ASL's real-camera experience.",
+    "second_audit_and_handoff": "Completed item-by-item reconciliation. Integration was verified against the candidate files in all six mutable sibling working sources. Boxing and the Tennis frozen-reference candidate are isolated."
+  },
+  "log": [
+    "Read the frozen sports checkpoints and the framework docs. Isolating seven app sources in .artifacts/ar-implementation/apps while preserving dirty sibling checkouts and release artifacts.",
+    "The historical October 21 Baseball Vite snapshot is absent and its preview returns HTTP 410. The active production and phone aliases serve the later Next.js ballpark. The project guidance identifies the November 23 phone-approved golden revision. The early Vite candidate was retired and the work was redone on the active project.",
+    "Boxing comparison at 520000 bytes/s reached a usable pose after 14.382 seconds cold and 0.543 seconds warm versus 14.584 and 0.698 seconds for r27 in one matched browser run. Each build made two total tracking transfers, both on its cold visit.",
+    "Slicer workload simulation at modeled 72 ms inference reduced p95 accepted-frame gaps from 133 to 100 ms with a 30 fps camera and from 100 to 83 ms with a 60 fps camera. Synthetic idle display jitter RMS fell from 0.00844 to 0.00222 world units. This is synthetic, without device frame-rate claims.",
+    "Repeated the scripted r23 Boxing glove replay and got identical lowering displacement, no drift in the opposite glove, an exact return, successful occlusion handling and zero guard scoring. Baseball's own visual release harness passed. Both Tennis candidates passed 157 tests.",
+    "Scoped visual patches were applied after successful dry runs to working Baseball, Tennis, Slicer, ASL Hero, Form and Orbitap sources. The source hashes matched the isolated candidates after applying. The portfolio verification built both direct links."
+  ],
+  "designWorkflow": {
+    "productDirection": "Impeccable's product-specific hierarchy guided each app's screen rather than a shared skin. Taste Skill's visual device is limited to static art direction.",
+    "interactionReview": "Vercel guidance is exercised in scripts/design/ar-candidate-qa.mjs. Emil's motion advice and Jakub Krehel's component advice inform state transitions, focus, touch targets and reduced-motion behavior.",
+    "referenceReview": "The live apps, phone checkpoints and own assets supplied the references for this pass. ThinkUI and Uizze were evaluated as overlapping reference sources. No external reference data or accounts were needed."
+  },
+  "artifacts": {
+    "candidates": ".artifacts/ar-implementation/apps",
+    "sourcePatches": ".artifacts/ar-implementation/patches",
+    "browserEvidence": ".artifacts/ar-implementation/evidence/final-candidate-qa.log",
+    "boxingStartup": ".artifacts/ar-implementation/evidence/boxing-release-startup.json",
+    "boxingGameReplay": ".artifacts/ar-implementation/evidence/boxing-final-motion-replay.log",
+    "baseballGameReplay": ".artifacts/ar-implementation/evidence/baseball-visual.log",
+    "slicerPerformance": ".artifacts/ar-implementation/evidence/slicer-synthetic-performance.json",
+    "productionRelease": "docs/design/PORTFOLIO_AND_AR_RELEASE.md"
+  }
+}

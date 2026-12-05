@@ -1,0 +1,11 @@
+{
+ "date":"2026-10-18",
+ "testedBuild":"boxing-feel-2026-10-18-r1",
+ "testedCommit":"d6733043ae6d54d6b730b8699ef42c28b68d979b",
+ "overallAccepted":false,
+ "overallVerdict":"User explicitly rejected the mitt-room experiment as worse",
+ "approvedSubset":{"scope":"Boxing glove presentation only","userQuote":"the only thing thats better is the boxing gloves. theyre less jittery and a bit bigger / better sized","measuredPosition":true,"geometryRadius":0.14,"note":"Keep the exact presentation path and geometry; this does not approve mitt-room detection, pad design, waits or gameplay."},
+ "recording":"ScreenRecording_10-18-2026 17-31-40_1.MP4",
+ "nextDirection":"Return to the original rounds with the accepted gloves and investigate genuine captured-packet loss. Preserve voice, pacing, hands, cue ownership and one-punch/one-hit rules.",
+ "supersedesApprovedProductionBaseline":false
+}

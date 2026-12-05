@@ -244,10 +244,10 @@ def build():
     y -= 4
     y = project(
         pdf,
-        "AR Baseball",
+        "Jiku Baseball",
         "Game + pose systems",
         "Built a camera-controlled three-inning baseball game with readiness calibration, fresh-frame swing recognition, fielding, runners, rival scoring, and bounded completion.",
-        "250k seeded simulations  /  recorded-camera production gate  /  complete three-inning loop",
+        "250k seeded outcomes  /  19 current source tests  /  physical-device acceptance pending",
         right_x,
         y,
         right_w,
@@ -256,7 +256,7 @@ def build():
     y -= 4
     y = project(
         pdf,
-        "Bio-Tactical Edge",
+        "Baseline OS",
         "Research + product architecture",
         "Designed a sports-intelligence workspace linking broadcast video, court calibration, player paths, synchronized 3D replay, counterfactual recovery, search, and report evidence.",
         "77 automated tests  /  public source-linked golden rally remains the next acceptance artifact",
@@ -272,11 +272,11 @@ def build():
     label(pdf, "Additional systems shipped", right_x, y, color=COBALT)
     y -= 16
     additional = [
-        ("Jiku Tennis", "body-tracked rallies and five-rival progression", "33 tests"),
-        ("Form: Pickleball", "pose, ball, and audio coaching workflows", "695 tests"),
-        ("ASL Hero", "self-hosted hand tracking and learned fallback", "decision-path tests"),
-        ("AR Slicer", "independent camera layer and thermal-aware quality", "recovery gate"),
-        ("Orbitap", "seeded courses and shareable ghost runs", "PWA build"),
+        ("Jiku Tennis", "body-tracked rallies and five-rival progression", "40 tests"),
+        ("Form: Pickleball", "pose, ball, and audio coaching workflows", "699 tests + 5 E2E"),
+        ("ASL Hero", "self-hosted hand tracking and learned fallback", "205 gestures"),
+        ("AR Slicer", "independent camera layer and bounded recovery", "5 regressions"),
+        ("Orbitap", "seeded courses and shareable ghost runs", "10k seeds"),
     ]
     for name, description, proof in additional:
         pdf.setFillColor(INK)
@@ -295,7 +295,7 @@ def build():
     y -= 12
     metric_w = (right_w - 12) / 3
     metric(pdf, "250k", "baseball simulations", right_x, y, metric_w)
-    metric(pdf, "695", "coach tests", right_x + metric_w + 6, y, metric_w)
+    metric(pdf, "699", "coach tests", right_x + metric_w + 6, y, metric_w)
     metric(pdf, "5", "camera products", right_x + (metric_w + 6) * 2, y, metric_w)
 
     team_y = y - 58

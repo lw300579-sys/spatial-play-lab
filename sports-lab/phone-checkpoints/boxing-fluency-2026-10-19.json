@@ -1,0 +1,101 @@
+{
+  "date": "2026-10-19",
+  "buildId": "boxing-fluency-2026-10-19-r1",
+  "commit": "3a532fa29fca498794e224809ad424e9e7e42f93",
+  "parentCommit": "fac05ff4c84982954a9ff102a0c5c32bc0dc09a1",
+  "sourceSha256": "8123720a11b60225ec541c49feb25675d6e2ed6486409a233c01c0758713fdca",
+  "distSha256": "6ee8a236669673d463f5ceb5705ed01efe8e269f70fb1c3977dc7fd4348d4d28",
+  "status": "phone-preferred-known-issues",
+  "phonePreviewUrl": "https://posture-4jcovk8s1-nms-projects-e9ba3578.vercel.app/?boxingTrace=1#dojo",
+  "physicalPhoneAccepted": false,
+  "publication": {
+    "uploaded": true,
+    "verified": true,
+    "target": "preview",
+    "project": "posture-app",
+    "projectId": "prj_m33sWN1BPmk465brRT7d8MVkbULd",
+    "deploymentId": "dpl_GmE8EAnYjty3v84f98EjLQxA6JTj",
+    "compiledFiles": 55,
+    "compiledBytes": 33019608,
+    "routingManifests": 1,
+    "authorization": "Current user-requested gameplay iteration and playable-preview task; normal upload approval review passed",
+    "productionPromotion": false,
+    "recordingsAndDiagnosticsExcluded": true
+  },
+  "acceptedSubset": "Preferred boxing feel from phone play; preserve the whole current interaction while addressing the two recorded issues.",
+  "correction": "Measured completed folding and coherent image motion prepare shifted guards; compact setup, optional one-minute score/replay, independent duration PB, reliable DOM results, authentic share origin and clock-correct recovery guidance.",
+  "verified": {
+    "unitTests": 343,
+    "inheritedFlowAssertions": 198,
+    "developmentPairs": 108,
+    "holdoutSyntheticPairs": 512,
+    "postContactNoiseCases": 360,
+    "sparsePairs": 118,
+    "sparseTotal": 120,
+    "boxingLiveOptionPairs": 336,
+    "parentRegressionRows": 0,
+    "approvedRequiredRegressions": 0,
+    "inheritedNonRequiredApprovedDifferences": 8,
+    "threeSportPairs": 648,
+    "formalGate": "BLOCKED",
+    "formalGateFailures": 0,
+    "formalGateBlockers": 28,
+    "renderedSuites": 11,
+    "captureScenarios": 5,
+    "shiftedRenderedHits": 9,
+    "shiftedRenderedDefenses": 2,
+    "compiledModes": 2,
+    "publishedModes": [
+      {
+        "mode": "shadow",
+        "passed": true,
+        "errors": [],
+        "networkErrors": [],
+        "uniqueInitialScoreEvents": 1
+      },
+      {
+        "mode": "trainer",
+        "passed": true,
+        "errors": [],
+        "networkErrors": [],
+        "uniqueInitialScoreEvents": 2
+      }
+    ],
+    "publishedWarm": {
+      "seconds": 65,
+      "freshPoses": 516,
+      "uniqueScoreEvents": 14,
+      "naturalRoundCompletion": true,
+      "scope": "Earlier screen-recording camera proxy through real model in desktop Chromium; no phone accuracy or physical latency claim"
+    },
+    "glovesAndOriginalStrikeBranchesPreserved": true,
+    "approvedFilesBeforeUpload": 100,
+    "productionHomePagesAfterUpload": 5,
+    "servedFiles": 55,
+    "exactServedFiles": 52,
+    "knownVercelInjectedHtml": 3,
+    "typeDiagnostics": 162,
+    "addedTypeDiagnostics": 0,
+    "recoveryArchiveVerified": true
+  },
+  "limitations": [
+    "Human phone acceptance remains pending; no original phone pose trace supplied",
+    "The two inherited sparse no-dwell cases remain unresolved",
+    "Partial-return followed by a deliberate second extension retains 16 inherited second credits in the exploratory matrix, with no new credits",
+    "Generic three-sport gate has 28 evidence/build-binding blockers; separate browser/compiled evidence does not automatically fill them",
+    "Desktop camera proxies, synthetic matrices and DOM commits do not establish physical recall, phone end-to-end latency, fun, Wii Sports parity or viral/commercial success"
+  ],
+  "evidenceDirectory": ".artifacts/sports-lab/boxing-fluency-2026-10-19",
+  "report": "docs/BOXING_FLUENCY_2026-10-19.md",
+  "updatedAt": "2026-10-19T18:09:59.965Z",
+  "qualitativePhonePreferenceConfirmed": true,
+  "phoneFeedback": {
+    "quote": "this might be the best its ever been.. remember that and study exactly why.",
+    "remainingIssues": [
+      "Occasional punch credit without a deliberate punch",
+      "Slip cue can feel too quick or immediately overshadowed by a target"
+    ],
+    "recordingSha256": "eb7d4d31c6b19b02802af1af356b88c389b856b31decc55f47c8948f2b573ef4",
+    "scope": "Qualified preference, not unconditional physical acceptance or approval of production promotion"
+  }
+}

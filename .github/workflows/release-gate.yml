@@ -31,6 +31,9 @@ jobs:
       - name: Install browser
         run: npx playwright install --with-deps chromium
 
+      - name: Test physical-evidence decision rules
+        run: npm run test:physical-evidence
+
       - name: Build portfolio
         run: npm run build
 
@@ -50,10 +53,19 @@ jobs:
       - name: Check portfolio routes and production products
         run: npm run test:release
 
+      - name: Check keyboard and accessibility contracts
+        run: npm run test:accessibility
+
+      - name: Enforce Lighthouse and asset budgets
+        run: npm run test:lighthouse
+
       - name: Upload release evidence
         if: always()
         uses: actions/upload-artifact@v6
         with:
           name: portfolio-release-gate
-          path: .artifacts/release-gate.json
+          path: |
+            .artifacts/release-gate.json
+            .artifacts/accessibility-gate.json
+            .artifacts/lighthouse/
           if-no-files-found: warn

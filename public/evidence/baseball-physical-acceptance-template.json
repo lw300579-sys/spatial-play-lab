@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "runId": "BB-YYYY-MM-DD-DEVICE-BROWSER",
+  "app": "AR Baseball",
+  "deploymentTarget": "preview",
+  "deploymentUrl": "https://ar-baseball-bnkzxc620-nms-projects-e9ba3578.vercel.app/",
+  "deploymentId": "dpl_HX8NdwzrR8EW6YZNfPZrvmJhZTN5",
+  "candidateManifestSha256": "cafcdac3b2c076e2ffef68028a18789b2cdbfd0aba86221eb28978242d203d2b",
+  "recordedAt": null,
+  "operator": null,
+  "environment": {
+    "deviceModel": null,
+    "osVersion": null,
+    "browserVersion": null,
+    "orientation": null,
+    "batteryStartPercent": null,
+    "lowPowerMode": null,
+    "brightnessPercent": null,
+    "caseState": null,
+    "chargingState": null,
+    "roomLighting": null,
+    "phoneDistance": null,
+    "networkType": null
+  },
+  "captures": [
+    { "id": "BB01", "fileName": null, "originalUntrimmed": false },
+    { "id": "BB02", "fileName": null, "originalUntrimmed": false },
+    { "id": "BB03", "fileName": null, "originalUntrimmed": false },
+    { "id": "BB04", "fileName": null, "originalUntrimmed": false }
+  ],
+  "cases": [
+    { "id": "BB01_PERMISSION_DENY", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB01_RETRY_WHILE_DENIED", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB01_GRANT_WITHOUT_RELOAD", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB01_INVALID_STANCE", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB01_PARTIAL_FRAME", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB01_VALID_TPOSE", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB01_QUIT_CONFIRMATION", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB01_SECOND_SESSION", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB01_DEFAULT_PROFILE_SKIP", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB02_SLOW_SWING", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB02_NORMAL_SWING", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB02_FAST_SWING", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB02_EARLY_SWING", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB02_LATE_SWING", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB02_CHECK_SWING", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB02_LEAVE_FRAME", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB02_RETURN_TO_FRAME", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB02_WRIST_OCCLUSION", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB02_LOW_LIGHT_RECOVERY", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB02_CROPPED_BODY_RECOVERY", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB02_HELP_PRESERVES_STATE", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB03_BACKGROUND_RESUME", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB03_ROTATE_LANDSCAPE", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB03_ROTATE_PORTRAIT", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB03_RIVAL_COMPLETE_RESTART", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB03_DAILY_COMPLETE_REENTER", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB03_PASS_PLAY_COMPLETE_REMATCH", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB03_NONMODE_SURFACES", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB03_SCREEN_READER_NAMES", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB04_TEN_MINUTE_RUN", "status": "WAIT", "observed": null, "videoTimestamp": null },
+    { "id": "BB04_POST_RUN_QUIT", "status": "WAIT", "observed": null, "videoTimestamp": null }
+  ],
+  "performance": {
+    "continuousGameplaySeconds": null,
+    "batteryEndPercent": null,
+    "temperatureStart": null,
+    "temperatureEnd": null,
+    "postRunResponsive": null,
+    "screenRecordingOverheadNotEstimated": true,
+    "samples": [
+      { "elapsedSeconds": 0, "pipeline": null, "fps": null, "frameTimeP95Ms": null, "poseMs": null, "poseHz": null, "segmentationMs": null, "dpr": null, "qualityTier": null },
+      { "elapsedSeconds": 120, "pipeline": null, "fps": null, "frameTimeP95Ms": null, "poseMs": null, "poseHz": null, "segmentationMs": null, "dpr": null, "qualityTier": null },
+      { "elapsedSeconds": 240, "pipeline": null, "fps": null, "frameTimeP95Ms": null, "poseMs": null, "poseHz": null, "segmentationMs": null, "dpr": null, "qualityTier": null },
+      { "elapsedSeconds": 360, "pipeline": null, "fps": null, "frameTimeP95Ms": null, "poseMs": null, "poseHz": null, "segmentationMs": null, "dpr": null, "qualityTier": null },
+      { "elapsedSeconds": 480, "pipeline": null, "fps": null, "frameTimeP95Ms": null, "poseMs": null, "poseHz": null, "segmentationMs": null, "dpr": null, "qualityTier": null },
+      { "elapsedSeconds": 600, "pipeline": null, "fps": null, "frameTimeP95Ms": null, "poseMs": null, "poseHz": null, "segmentationMs": null, "dpr": null, "qualityTier": null }
+    ]
+  },
+  "productGaps": [
+    { "mode": "Derby", "disposition": "PENDING" },
+    { "mode": "Practice", "disposition": "PENDING" }
+  ],
+  "defects": [],
+  "attestations": {
+    "originalRecordings": false,
+    "microphoneOrSpokenSteps": false,
+    "noInventedMeasurements": false,
+    "reviewerCheckedLedger": false
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "date": "2026-10-19",
+  "buildId": "boxing-hook-control-2026-10-19-r1",
+  "commit": "0bd8c49ab4929e8c9f60e7e4603df6e235b046a9",
+  "parentCommit": "863a803aff248043561bfc30cee8693cc7093c98",
+  "sourceSha256": "4c20aa68e77c82b668948bfbd6640a68a5fbc2879e5e63d57b54122a1605edfd",
+  "distSha256": "a0f90a48fc87556d45463162c80300775c947bace3337c2b5fc000b22f4847dc",
+  "status": "phone-approved-preferred-reference",
+  "phonePreviewUrl": "https://posture-9avs6mpvc-nms-projects-e9ba3578.vercel.app/?boxingTrace=1#dojo",
+  "physicalPhoneAccepted": true,
+  "immediateParent": {
+    "buildId": "boxing-double-jab-2026-10-19-r1",
+    "url": "https://posture-d41pv29pc-nms-projects-e9ba3578.vercel.app/?boxingTrace=1#dojo",
+    "preserved": true,
+    "feedback": "Tentatively better; minor automatic left-hook credits suspected",
+    "reference": "sports-lab/BOXING_PREFERRED_BASELINE.md"
+  },
+  "publication": {
+    "uploaded": true,
+    "verified": true,
+    "project": "posture-app",
+    "projectId": "prj_m33sWN1BPmk465brRT7d8MVkbULd",
+    "compiledFiles": 55,
+    "compiledBytes": 33023655,
+    "routingManifests": 1,
+    "productionPromotion": false,
+    "recordingsAndDiagnosticsExcluded": true,
+    "approvalReview": "Passed using explicit exact-payload approval; preview only, no production promotion.",
+    "target": "preview",
+    "deploymentId": "dpl_36zske8f8TaDNXLfNLg6nDig7Uat",
+    "authorization": "User explicitly approved boxing-hook-control-2026-10-19-r1 and this exact 55-file, 33,023,655-byte public preview payload in the approval reply."
+  },
+  "corrections": [
+    "Treat upward folded low-elbow movement toward the chin as preparation while preserving horizontal hooks and immediate deliberate punches",
+    "Invalidate old attack tokens on brief gaps/pauses while retaining only bounded recent raw guard geometry to avoid scoring the same return again"
+  ],
+  "verified": {
+    "unitTests": 355,
+    "inheritedFlowAssertions": 198,
+    "guardRaiseNegativeCases": 1458,
+    "guardRaiseFalseEvents": {
+      "parent": 912,
+      "candidate": 0
+    },
+    "hookSweepCases": 2916,
+    "recognizedHookSweeps": {
+      "parent": 2146,
+      "candidate": 2146
+    },
+    "hookRegressionRows": 0,
+    "inheritedUnrecognizedHookSweeps": 770,
+    "oneJabReturnCases": 2592,
+    "returnFalseEvents": 0,
+    "immediateDoubleJabPairs": 2592,
+    "historySensitiveJabGuardHookCases": 108,
+    "priorShiftedGuardHoldouts": 512,
+    "postContactNoiseControls": 360,
+    "foldedGuardNoiseCases": 5184,
+    "remainingHighJitterAutomaticEvents": 40,
+    "boxingLiveOptionPairs": 336,
+    "parentRegressionRows": 0,
+    "approvedRequiredRegressions": 0,
+    "renderedSuites": 11,
+    "focusedHook": {
+      "parentHitsFromRaise": 1,
+      "candidateHitsFromRaise": 0,
+      "candidateHitsAfterDeliberateHook": 1,
+      "scope": "Private fixture presents existing HOOK_L cue first, then controlled low-guard raise and genuine inward hook through unchanged director/presentation/contact/scoring. Not original phone telemetry."
+    },
+    "focusedDoubleJab": {
+      "afterOneAndReturn": 1,
+      "afterFreshJab": 2
+    },
+    "inheritedGapReproduction": {
+      "parentTokens": 2,
+      "beforeGapFixTokens": 2,
+      "afterGapFixTokens": 1,
+      "scope": "Exact controlled synthetic renderer packets; repeated external suspension also covered by maintained tests"
+    },
+    "captureScenarios": 5,
+    "captureTimings": [
+      {
+        "scenario": "captured-peak",
+        "renderGapMs": 182.89999997615814,
+        "expected": 1,
+        "scored": 1
+      },
+      {
+        "scenario": "wrong-hand",
+        "renderGapMs": 191.60000002384186,
+        "expected": 0,
+        "scored": 0
+      },
+      {
+        "scenario": "expired-peak",
+        "renderGapMs": 643,
+        "expected": 0,
+        "scored": 0
+      },
+      {
+        "scenario": "old-cue",
+        "renderGapMs": 173.29999995231628,
+        "expected": 0,
+        "scored": 0
+      },
+      {
+        "scenario": "no-motion",
+        "renderGapMs": 168.19999992847443,
+        "expected": 0,
+        "scored": 0
+      }
+    ],
+    "shiftedRenderedHits": 9,
+    "shiftedRenderedDefenses": 2,
+    "compiledModes": [
+      {
+        "mode": "shadow",
+        "passed": true,
+        "errors": [],
+        "networkErrors": []
+      },
+      {
+        "mode": "trainer",
+        "passed": true,
+        "errors": [],
+        "networkErrors": []
+      }
+    ],
+    "sourceAndDistStable": true,
+    "preservation": {
+      "changed": [
+        "src/boxing/coaching.mjs",
+        "src/boxing/guardPreparation.test.mjs",
+        "src/boxing/punchIntent.mjs",
+        "src/boxing/sampleGapReturn.test.mjs",
+        "src/components/BoxingGamification.tsx"
+      ],
+      "allOtherSourceFilesUnchanged": true,
+      "normalRecoilAlgorithmUnchanged": true,
+      "originalStrikeThresholdsUnchanged": true,
+      "onsetTokensLifetimesContactUnchanged": true,
+      "componentUnchangedExceptTwoSuspensionCalls": true,
+      "parentSourceUnchanged": true,
+      "parentDistUnchanged": true,
+      "passed": true
+    },
+    "types": {
+      "diagnostics": 162,
+      "added": 0,
+      "removed": 0
+    },
+    "recovery": {
+      "sourceMatch": true,
+      "distMatch": true,
+      "restoredDirectory": ".artifacts/sports-lab/boxing-hook-control-2026-10-19/recovery-final",
+      "archiveSha256": "74a97f68f04a50a223eb45e2ee1c3628e3c79aa0df353f147c6ff958651b7682",
+      "bundleSha256": "ccc1d8bac36a66d7b7b670cd922a0b3383f81179a06dff4bdd9b5cf99f9baa12"
+    },
+    "updatedRecordingReview": {
+      "recording": "/Users/ariswerdlow/Downloads/ScreenRecording_10-19-2026 14-29-44_1.mov",
+      "sha256": "e7c1ba3c5412987287ad7034ca52e61c0f1c8d5b55f7adbec31ba1e61ce5cbb2",
+      "durationSeconds": 64.971678,
+      "width": 1320,
+      "height": 2868,
+      "fps": 60,
+      "wholeRecording": {
+        "sampleFps": 2,
+        "sheets": 9,
+        "allViewed": true
+      },
+      "details": [
+        {
+          "start": 32,
+          "end": 35,
+          "sampleFps": 15,
+          "sheets": 3,
+          "allViewed": true
+        },
+        {
+          "start": 58,
+          "end": 60.2,
+          "sampleFps": 12,
+          "sheets": 2,
+          "allViewed": true
+        }
+      ],
+      "scope": "Visual review and approximate desktop re-inference; not original phone packets or independent physical action counts",
+      "observations": [
+        "One early hook credit appears while the left hand settles near the chin after the opposite cross; a later hook includes a clear inward sweep.",
+        "Later obvious hook sweeps should remain easy; the double-jab pair visibly requires distinct punches.",
+        "A few body/jab attempts need recovery or further movement before scoring; do not loosen every hitbox or claim perfect recall.",
+        "HUD reaches 31 hit/streak credits, seven defenses and 15,045 points before phone pickup; these include possible unthrown credits."
+      ],
+      "proxy": {
+        "start": 24,
+        "end": 61,
+        "fps": 15,
+        "frames": 555,
+        "crop": "1320:2180:0:188",
+        "mirror": true,
+        "codec": "VP9",
+        "delegate": "CPU",
+        "originalPhoneEventReproduced": false,
+        "annotations": "unreviewed"
+      }
+    },
+    "proxyModuleEvents": 33,
+    "originalPhoneEventReproduced": false,
+    "servedFiles": 55,
+    "exactServedFiles": 52,
+    "knownVercelInjectedHtml": 3,
+    "publishedModes": [
+      {
+        "mode": "shadow",
+        "passed": true,
+        "errors": [],
+        "networkErrors": [],
+        "uniqueInitialScoreEvents": 2
+      },
+      {
+        "mode": "trainer",
+        "passed": true,
+        "errors": [],
+        "networkErrors": [],
+        "uniqueInitialScoreEvents": 1
+      }
+    ],
+    "publishedWarm": {
+      "seconds": 65,
+      "freshPoses": 575,
+      "uniqueScoreEvents": 13,
+      "naturalRoundCompletion": true,
+      "scope": "Actual compiled camera/model/audio integration with the same prior screen-recording proxy fixture; not the new phone recording, original phone packets or physical acceptance"
+    },
+    "productionHomePagesAfterUpload": 5,
+    "preferredHomeUnchangedAfterUpload": true,
+    "controlHomeUnchangedAfterUpload": true,
+    "doubleJabHomeUnchangedAfterUpload": true,
+    "priorSourcesAndDistsUnchanged": true
+  },
+  "limitations": [
+    "Original phone pose/intent diagnostics were not supplied; approximate local pixel replay did not reproduce the exact suspicious phone event.",
+    "555 locally re-inferred, cropped/mirrored/compressed CPU frames remain diagnostic/unreviewed, not original camera input or a physical holdout.",
+    "40 large-jitter 15fps automatic events remain. The 770 hook sweeps not recognized by the parent remain unrecognized.",
+    "Desktop synthetic/proxy tests do not establish phone recall, end-to-end latency, fun or commercial success; no formal three-sport release acceptance is claimed.",
+    "Some captured negative cases also crossed the pause threshold, so their individual results cannot isolate hand/cue ownership from pause rejection; the independent inherited ownership/cue suites pass."
+  ],
+  "evidenceDirectory": ".artifacts/sports-lab/boxing-hook-control-2026-10-19",
+  "report": "docs/BOXING_HOOK_CONTROL_2026-10-19.md",
+  "updatedAt": "2026-10-19T22:33:13.358Z",
+  "phoneAcceptanceScope": "Qualitative user phone-play acceptance; formal physical evidence gate and numerical accuracy remain unasserted",
+  "preferredBoxingReference": true,
+  "phoneFeedback": {
+    "date": "2026-10-19",
+    "quote": "it looks pretty awesome to me. nearly perfect and mastered. remember this",
+    "recording": "/Users/ariswerdlow/Downloads/ScreenRecording_10-19-2026 15-27-36_1.MP4",
+    "recordingSha256": "97668d13b711ee69d7537bb0db7f425feda5db2477c2cfe97fa75936c8eab70d",
+    "scope": "Explicit positive qualitative phone-play feedback and request to remember this exact preview as the preferred reference. No independent accuracy measurements or formal three-sport release acceptance.",
+    "recordingAnalyzedThisTurn": false
+  }
+}

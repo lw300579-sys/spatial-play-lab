@@ -1,0 +1,69 @@
+{
+  "kind": "user-phone-approved-gameplay-baseline",
+  "recordedAt": "2026-10-15T16:49:57.048Z",
+  "userStatement": "YES YES YES. remember this right now all three games are much improved I dont ever want to regress from here",
+  "scope": [
+    "baseball",
+    "tennis",
+    "boxing"
+  ],
+  "deployments": [
+    {
+      "app": "baseball",
+      "url": "https://ar-baseball.vercel.app/",
+      "deploymentId": "dpl_GsV4aBUSQXuiv2QGtG3Qh5Ge8Qji",
+      "rollbackId": "dpl_DqfZcMih3J1p3xtQ9E7zuFhVasVG",
+      "sourceSha256": "e18001d0ee5f69716eba1a3d85464d5422fad0817daab298ed1bb534e2cd6dbf",
+      "distSha256": "a8ef4e0778aa6c71bc3b321be43b818bd98535a74af2cba8a88f36878d281e4a"
+    },
+    {
+      "app": "baseball-phone",
+      "url": "https://ar-baseball-phone-test.vercel.app/",
+      "deploymentId": "dpl_Hpa8Uo8Sq2uKTr2XT48sH9hJmLjY",
+      "rollbackId": "dpl_6mnefUd4BmUwFiQb3wzV5rMoVDSW",
+      "sourceSha256": "e18001d0ee5f69716eba1a3d85464d5422fad0817daab298ed1bb534e2cd6dbf",
+      "distSha256": "a8ef4e0778aa6c71bc3b321be43b818bd98535a74af2cba8a88f36878d281e4a"
+    },
+    {
+      "app": "tennis",
+      "url": "https://artennisgame.vercel.app/",
+      "deploymentId": "dpl_8tGZnemBzK6B2FkPsqJ1UtptB5Vv",
+      "rollbackId": "dpl_2Wx9QSH2sJisYZnUAtELGc4V3MAQ",
+      "sourceSha256": "1c28eb96d9aa1ff9a4d2d12c128fe4ecde3aae5b10b9c2a7d61ee84817e97ec0",
+      "distSha256": "6297d81286850ddc994fa68e867e1e61f55e55c74cae7102473ba0bc6defb552"
+    },
+    {
+      "app": "boxing",
+      "url": "https://posture-app-six.vercel.app/#dojo",
+      "deploymentId": "dpl_6D2XdxAa9NWB374FtFB2LrwVaKKk",
+      "rollbackId": "dpl_7QxWLtVqqDVoy9k6LHCwT7uAvCpi",
+      "sourceSha256": "ddadd9c14b44c6890ac71bcba6af938a29c319b1b784a8b76e5de0a8abece832",
+      "distSha256": "56ca8819907fde0d70e382f532d1896a1ca8ce067a6cd1e278c2e059ae38836f"
+    }
+  ],
+  "validation": {
+    "appTests": {
+      "baseball": 94,
+      "tennis": 98,
+      "boxing": 88
+    },
+    "renderedCases": 12,
+    "replayPairs": 1556,
+    "replayRegressions": 0
+  },
+  "acceptance": "Explicit qualitative phone-play approval from the user. This does not fabricate the independent physical evidence required by the laboratory release gate.",
+  "preservation": "The exact deployed sources, dependencies and static builds are frozen here. Future changes must compare against this approved behavior.",
+  "baselineDirectory": "/Users/ariswerdlow/Downloads/My Website/.artifacts/sports-lab/baselines/phone-approved-2026-10-15",
+  "sourceRepositories": {
+    "baseball": "/Users/ariswerdlow/Downloads/ARBaseballGame",
+    "tennis": "/Users/ariswerdlow/Downloads/ARTennisGame",
+    "boxing": "/Users/ariswerdlow/Downloads/wip/posture-app/assets/web-build"
+  },
+  "snapshotManifestSha256": "b66472569c6c996bad04539700ebba0891550bf891d354f9b5061c2d93ee0d7e",
+  "archive": {
+    "path": "/Users/ariswerdlow/Downloads/My Website/.artifacts/sports-lab/baselines/phone-approved-2026-10-15-source-and-builds.tar.gz",
+    "sha256": "ed2c2355f6126ca515bee99a76cee4bd18708dc75c42b0524badd466b5dd1fd6",
+    "bytes": 27569818
+  },
+  "verifiedAt": "2026-10-15T16:51:13.010Z"
+}

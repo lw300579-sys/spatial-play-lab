@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { writeFile } from 'node:fs/promises';
+const out = process.env.SPORTS_LAB_OUTPUT;
+if (!out) throw Error('SPORTS_LAB_OUTPUT required');
+const browser = await chromium.launch({headless:true,...(process.env.SPORTS_BROWSER_CHANNEL ? {channel:process.env.SPORTS_BROWSER_CHANNEL} : {})});
+const errors = [], results = [];
+try {
+  const page = await browser.newPage({viewport:{width:390,height:844}});
+  page.on('pageerror', error => errors.push(String(error)));
+  await page.goto(process.env.TENNIS_URL+'/?fakepose=1&debug=1');
+  await page.getByRole('button',{name:/Step onto court/i}).click();
+  await page.getByRole('button',{name:'I’m ready →'}).click();
+  await page.waitForFunction(()=>window.__lb && window.__ball);
+  await page.evaluate(()=>{
+    window.__control={loss:false};
+    const buffer=window.__lb, original=buffer.set.bind(buffer);
+    buffer.set=(lm,world,w,h)=>window.__control.loss ? original(null,null,w,h) : original(lm,world,w,h);
+    const ball=window.__ball;
+    ball.status='in_air';ball.servingSide='opponent';ball.lastHitter='opponent';
+    ball.pos.set(0,2,-3);ball.vel.set(0,0,2);ball.spin.set(0,0,0);
+    ball.bounceCount=0;ball.bouncePos=null;ball.isServe=false;
+  });
+  await page.waitForTimeout(100);
+  await page.evaluate(()=>window.__control.loss=true);
+  await page.getByText('RALLY PAUSED',{exact:true}).waitFor({timeout:3000});
+  const paused=await page.evaluate(()=>({pos:window.__ball.pos.toArray(),status:window.__ball.status}));
+  await page.waitForTimeout(400);
+  const held=await page.evaluate(()=>({pos:window.__ball.pos.toArray(),status:window.__ball.status}));
+  assert.deepEqual(held,paused,'ball must hold its exact position and status during sustained tracking loss');
+  results.push('camera loss pauses an incoming tennis ball and explains recovery');
+  await page.screenshot({path:out+'/tennis-tracking-paused.png'});
+  await page.evaluate(()=>window.__control.loss=false);
+  await page.waitForFunction(z=>window.__ball.pos.z>z+.2,paused.pos[2],{timeout:3000});
+  results.push('stable tracking resumes the same rally without catch-up jump');
+  assert.deepEqual(errors,[]);
+  await writeFile(out+'/browser-tennis-tracking.json',JSON.stringify({results,paused,held,errors},null,2));
+  await page.close();
+} finally { await browser.close(); }
+console.log(JSON.stringify({results,errors}));

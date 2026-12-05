@@ -229,7 +229,7 @@ async function composeCitadel() {
     .toFile(path.join(OUT, "citadel.png"));
   await sharp(svg)
     .extract({ left: 520, top: 128, width: 1008, height: 520 })
-    .resize(1600, 1000, { fit: "cover" })
+    .resize(1600, 1000, { fit: "contain", background: "#020617" })
     .png()
     .toFile(path.join(OUT, "citadel-ballistics.png"));
   await sharp(svg)

@@ -1,0 +1,157 @@
+{
+  "date": "2026-10-19",
+  "buildId": "boxing-control-2026-10-19-r1",
+  "commit": "243560aaed2ae3c9fa00d31047795ec8f2fb4d22",
+  "parentCommit": "3a532fa29fca498794e224809ad424e9e7e42f93",
+  "sourceSha256": "27543ce53881715afa529bdb3bbed02792dff9f320cb3b75fcd457f9648dd323",
+  "distSha256": "6dd3de6a5a18c0f8e837795895230a78642a42f548b773ce499737c1de92f78a",
+  "status": "phone-positive-known-double-jab-issue",
+  "physicalPhoneAccepted": false,
+  "phonePreviewUrl": "https://posture-eg34y69pq-nms-projects-e9ba3578.vercel.app/?boxingTrace=1#dojo",
+  "preferredParent": {
+    "buildId": "boxing-fluency-2026-10-19-r1",
+    "url": "https://posture-4jcovk8s1-nms-projects-e9ba3578.vercel.app/?boxingTrace=1#dojo",
+    "preserved": true,
+    "reference": "sports-lab/BOXING_PREFERRED_BASELINE.md"
+  },
+  "publication": {
+    "uploaded": true,
+    "verified": true,
+    "project": "posture-app",
+    "projectId": "prj_m33sWN1BPmk465brRT7d8MVkbULd",
+    "compiledFiles": 55,
+    "compiledBytes": 33021534,
+    "routingManifests": 1,
+    "productionPromotion": false,
+    "recordingsAndDiagnosticsExcluded": true,
+    "approvalReview": "Passed after explicit exact-payload approval; prior different-payload rejection resolved.",
+    "target": "preview",
+    "deploymentId": "dpl_24Lmwi7Ww7TnbKwSX8puznAgBQwC",
+    "authorization": "User explicitly approved this exact 55-file, 33,021,534-byte public preview payload after automatic review requested separate approval."
+  },
+  "corrections": [
+    "Require coherent measured forearm change before folded guard movement can become a shadow punch",
+    "Corroborate body-relative slips with actual image head displacement; progress uses the same witness",
+    "Show earned SLIP or DUCK success before the counter; first-counter preparation 250ms to 400ms"
+  ],
+  "verified": {
+    "unitTests": 348,
+    "inheritedFlowAssertions": 198,
+    "rigidGuardNegativeCases": 144,
+    "rigidGuardFalseEvents": {
+      "parent": 64,
+      "candidate": 0
+    },
+    "hipDriftNegativeCases": 36,
+    "hipDriftFalseSlips": {
+      "parent": 36,
+      "candidate": 0
+    },
+    "noisyGuardCases": 5184,
+    "noisyGuardFalseEvents": {
+      "parent": 2146,
+      "candidate": 42
+    },
+    "newlyFailingNoiseCases": 0,
+    "syntheticShiftedGuardPairs": 512,
+    "postContactNoiseCases": 360,
+    "boxingLiveOptionPairs": 336,
+    "parentRegressionRows": 0,
+    "approvedRequiredRegressions": 0,
+    "threeSportPairs": 648,
+    "formalGate": "BLOCKED",
+    "formalGateFailures": 0,
+    "formalGateBlockers": 28,
+    "renderedSuites": 11,
+    "captureScenarios": 5,
+    "shiftedRenderedHits": 9,
+    "shiftedRenderedDefenses": 2,
+    "compiledModes": [
+      {
+        "mode": "shadow",
+        "passed": true,
+        "errors": [],
+        "networkErrors": []
+      },
+      {
+        "mode": "trainer",
+        "passed": true,
+        "errors": [],
+        "networkErrors": []
+      }
+    ],
+    "focusedRendered": {
+      "guardTranslationHits": 0,
+      "hipOnlyDefenses": 0,
+      "counterAfterDefenseMs": 434.89999997615814,
+      "confirmation": [
+        {
+          "at": 5464.899999976158,
+          "text": "SLIP ✓",
+          "confirmed": "true"
+        }
+      ]
+    },
+    "sourceAndDistStable": true,
+    "approvedProductionFilesMatched": 100,
+    "approvedProductionFilesTotal": 100,
+    "preferredBinding": {
+      "preferredSourceUnchanged": true,
+      "preferredDistUnchanged": true,
+      "candidateSource": "27543ce53881715afa529bdb3bbed02792dff9f320cb3b75fcd457f9648dd323",
+      "stagedDist": "6dd3de6a5a18c0f8e837795895230a78642a42f548b773ce499737c1de92f78a"
+    },
+    "typeDiagnostics": 162,
+    "addedTypeDiagnostics": 0,
+    "recovery": {
+      "sourceMatch": true,
+      "distMatch": true,
+      "archiveSha256": "ff9e7cd85fd02bc35d13d12dc79892bd3d76641c38aff4287207b5c13a7d6363",
+      "bundleSha256": "dda9bff24f90a54ac8218f6f6b5b837c99b37f0ee8bec9a20333aa46d2c0f102"
+    },
+    "servedFiles": 55,
+    "exactServedFiles": 52,
+    "knownVercelInjectedHtml": 3,
+    "publishedModes": [
+      {
+        "mode": "shadow",
+        "passed": true,
+        "errors": [],
+        "networkErrors": [],
+        "uniqueInitialScoreEvents": 2
+      },
+      {
+        "mode": "trainer",
+        "passed": true,
+        "errors": [],
+        "networkErrors": [],
+        "uniqueInitialScoreEvents": 0
+      }
+    ],
+    "publishedWarm": {
+      "seconds": 65,
+      "freshPoses": 608,
+      "uniqueScoreEvents": 18,
+      "naturalRoundCompletion": true,
+      "scope": "Actual compiled camera/model/audio integration with the same prior screen-recording proxy fixture; not the new phone recording, original phone packets or physical acceptance"
+    },
+    "productionHomePagesAfterUpload": 5,
+    "preferredHomeUnchangedAfterUpload": true
+  },
+  "limitations": [
+    "42 synthetic automatic credits remain under the largest tested image jitter at 15fps; no universal false-positive cure claimed",
+    "No original phone pose diagnostics supplied; screen recordings are visual evidence, not original packets",
+    "Physical phone acceptance pending; desktop proxies and synthetic tests do not establish phone accuracy, latency, fun or commercial success",
+    "Generic three-sport gate retains evidence/build-binding blockers"
+  ],
+  "evidenceDirectory": ".artifacts/sports-lab/boxing-control-2026-10-19",
+  "report": "docs/BOXING_CONTROL_2026-10-19.md",
+  "updatedAt": "2026-10-19T21:09:49.670Z",
+  "qualitativePhoneFeedbackPositive": true,
+  "phoneFeedback": {
+    "quote": "seems great overall. one issue is when theres two jabs in a row it automaticaly registers the second before I even punch. other than that its pretty solid. not perfect but getting there",
+    "recording": "/Users/ariswerdlow/Downloads/ScreenRecording_10-19-2026 14-00-08_1.MP4",
+    "recordingSha256": "029d604068852f72dfbad91e0e5f0f1e14cd69397dd37b0da4cf6fb51b652839",
+    "knownIssue": "Return from the first jab can be scored as the second jab before another deliberate extension."
+  }
+}

@@ -1,4 +1,10 @@
+import { METRICS } from "./metrics";
+
 export type TechSpec = string;
+export const JIKU_FITNESS_URL = "https://posture-app-six.vercel.app/";
+export const JIKU_BOXING_URL = "https://jiku-boxing.vercel.app/";
+export const JIKU_GLOVEWORK_URL = `${JIKU_BOXING_URL}gloves.html`;
+export const AR_BASEBALL_URL = "https://ar-baseball.vercel.app/";
 
 export type ProjectPlacement = "matrix" | "case-study";
 
@@ -30,9 +36,12 @@ export interface PortfolioProject {
   placement: ProjectPlacement;
   group: ProjectGroupId;
   launchMode: LaunchMode;
+  cameraFreePlay?: boolean;
   liveUrl: string | null;
   extraUrls?: { label: string; url: string }[];
   preview: {
+    caption?: string;
+    screenshot?: string;
     src: string;
     alt: string;
     aspectRatio: `${number}/${number}`;
@@ -113,16 +122,25 @@ export const projectProofById: Record<string, ProjectProof> = {
       "Rival contact now uses swept-path detection, while placement, pressure, and reachable distance decide whether a return is earned.",
     impact:
       "Comfortable balls come back consistently; wide or pressured shots create misses the player can actually read.",
-    validation: ["33 gameplay tests", "5-rival progression", "Adaptive quality ladder"],
+    validation: [METRICS.catalogCounts.tennisTests, "5-rival progression", "Recovery watchdogs"],
+  },
+  "jiku-boxing": {
+    built:
+      "A standalone camera-controlled boxing game landing directly on Fight Setup alongside Glovework drills, sharing the pose/camera worker layer with Jiku Fitness.",
+    changed:
+      "Decoupled from the Fitness training hub into its own root entry (jiku-boxing.vercel.app) with immediate pose-worker preflight, isolated round recovery, and zero Fitness chrome.",
+    impact:
+      "Players step straight into Fight Setup in one tap without navigating posture plans, while preserving the frozen r23 glove tracking and slip-to-counter feel.",
+    validation: ["20/20 boxing engine tests", "r23 iPhone reference", "Root-URL worker preflight"],
   },
   "jiku-fitness": {
     built:
-      "A camera fitness system spanning timed shadow-boxing rounds, push-ups, pull-ups, form feedback, and persistent progression.",
+      "A camera training system for posture assessment, weekly programming, push-ups, and pull-ups, sharing its on-device MediaPipe pose worker with standalone Jiku Boxing.",
     changed:
-      "Round completion, rest, results, timed rep phases, full-body confidence gates, and tracking-loss recovery were rebuilt as explicit states.",
+      "Assessment, Plan & history, timed rep phases, full-body confidence gates, and tracking-loss recovery were rebuilt around explicit legible states.",
     impact:
-      "A lost landmark or a finished round no longer leaves the athlete guessing whether the session is still running.",
-    validation: ["8 boxing tests", "Timed rep phases", "Tracking-loss recovery"],
+      "A lost landmark or finished set no longer leaves the athlete guessing whether the session is still running.",
+    validation: [METRICS.catalogCounts.fitnessQuickScan, "Timed rep phases", "Tracking-loss recovery"],
   },
   "form-pickleball": {
     built:
@@ -131,7 +149,7 @@ export const projectProofById: Record<string, ProjectProof> = {
       "Capture modes, shot types, metrics, debrief coverage, and the new wall-target workflow now share complete typed mappings.",
     impact:
       "Every supported workflow reaches a useful explanation instead of dropping data between capture and coaching.",
-    validation: ["695 tests passed", "Typecheck clean", "Mode-aware analysis"],
+    validation: [METRICS.catalogCounts.formTests, METRICS.catalogCounts.formE2E, "Mode-aware analysis"],
   },
   "ar-baseball": {
     built:
@@ -140,7 +158,7 @@ export const projectProofById: Record<string, ProjectProof> = {
       "Stationary bats can no longer hit. Fresh pose data, coherent swing paths, sharper innings, and deterministic outcome rules now govern play.",
     impact:
       "Contact feels forgiving without feeling automatic, and every at-bat contributes to a legible game rather than a disconnected physics demo.",
-    validation: ["250k seeded simulations", "3-inning game loop", "0 production vulnerabilities"],
+    validation: ["21 source tests", "250k seeded outcomes", "3-inning + extras rules"],
   },
   "ar-slicer": {
     built:
@@ -149,7 +167,7 @@ export const projectProofById: Record<string, ProjectProof> = {
       "The camera is isolated from WebGL, startup and stream interruptions recover cleanly, and quality now steps down under sustained load.",
     impact:
       "A renderer or model problem can no longer silently replace the player with a black screen.",
-    validation: ["Independent camera layer", "Stream recovery", "Thermal-aware quality"],
+    validation: [METRICS.catalogCounts.slicerTests, "Independent camera layer", "Bounded settlement"],
   },
   "asl-hero": {
     built:
@@ -158,7 +176,7 @@ export const projectProofById: Record<string, ProjectProof> = {
       "MediaPipe and ONNX assets are self-hosted, and the lesson, server-inference, and final decision paths are exercised together.",
     impact:
       "Core lessons no longer depend on a third-party runtime CDN, making repeat sessions faster and more dependable.",
-    validation: ["Self-hosted vision runtime", "400-class fallback", "Decision-path tests"],
+    validation: [METRICS.catalogCounts.aslGestures, METRICS.catalogCounts.aslReplays, "Decision-path tests"],
   },
   "arcade-runner": {
     built:
@@ -167,7 +185,7 @@ export const projectProofById: Record<string, ProjectProof> = {
       "Course generation is seeded and pure, render-time randomness is gone, and death, restart, and frame-loop state are guarded.",
     impact:
       "The same seed now means the same course, so scores and ghost races can be compared fairly.",
-    validation: ["Seeded generation", "Shareable ghost runs", "Lint + PWA build"],
+    validation: [METRICS.catalogCounts.orbitapSeeds, METRICS.catalogCounts.orbitapRng, "Lint + production build"],
   },
 };
 
@@ -181,7 +199,7 @@ export const matrixGames: PortfolioProject[] = [
     group: "camera-play",
     launchMode: "camera",
     narrative:
-      "Browser AR tennis you play with your real arm. Rally an AI rival, climb the ladder, or pass the phone for couch multiplayer. No controller, no app install.",
+      "Swing your arm to rally an AI rival. Climb a five-rival ladder or take turns with a friend on one phone.",
     spatialMechanics:
       "Everything runs on-device in a mobile browser. MediaPipe pose drives a virtual racket, smoothed with a 1-Euro predictor-corrector so noisy joints do not kill the feel of contact. An \"invisible assist\" layer maps timing (early pulls tend cross-court, late contact goes down the line) instead of forcing perfect footwork in a bedroom. Pass & Play shares one camera session between two people. AI rivals are tunable so the climb stays readable on mid-range phones targeting a playable 60fps budget.",
     challenges: [
@@ -190,11 +208,12 @@ export const matrixGames: PortfolioProject[] = [
       "Keeping a playable 60fps budget on mid-range mobile SoCs",
       "Pass & Play state sync across a single shared camera session",
     ],
-    requirements: "Camera · Portrait phone · Safari / Chrome",
+    requirements: "Portrait phone · Camera or Tap Mode",
+    cameraFreePlay: true,
     availabilityLabel: "Live demo · best on phone",
     privacyNote: "Pose inference runs on-device for the core play loop; camera permission is requested only after launch.",
-    lastVerified: "2026-09-26",
-    verificationLabel: "Production shell + gameplay tests",
+    lastVerified: "2026-11-30",
+    verificationLabel: "Production browser checks. Physical iPhone acceptance is pending",
     techSpecs: [
       "MediaPipe Pose",
       "Body Tracking",
@@ -205,48 +224,92 @@ export const matrixGames: PortfolioProject[] = [
     placement: "matrix",
     liveUrl: "https://artennisgame.vercel.app/",
     preview: {
-      src: "/previews/jiku-tennis.png",
-      alt: "Jiku Tennis, with a player swinging into a browser tennis court",
-      aspectRatio: "16/10",
+      src: "/captures/tennis-court.webp",
+      caption: "iPhone gameplay · live camera",
+      alt: "Jiku Tennis on iPhone showing the player swinging in the lower-left camera preview as a 56 mph drop shot scores GREAT! +100 against Rook.",
+      aspectRatio: "540/890",
       type: "image",
     },
     accent: "lawn",
     status: "live",
   },
   {
+    id: "jiku-boxing",
+    title: "Jiku Boxing",
+    glyph: "🥊",
+    year: "2026",
+    group: "camera-play",
+    launchMode: "camera",
+    narrative:
+      "Standalone camera-first boxing arcade with Title Bouts, Mitt Flow, Daily 90s, and Glovework drills. Shares the on-device pose worker with Jiku Fitness.",
+    spatialMechanics:
+      "Runs on its own standalone entry (jiku-boxing.vercel.app) directly on Fight Setup using the shared MediaPipe Web Worker and Three.js ring. Each camera glove tracks its own wrist through guard, lowering, hooks, body shots, and recall, while slips cancel incoming rival attacks to open counter windows.",
+    challenges: [
+      "Continuous wrist-to-glove tracking without awarding guard movement",
+      "Readable slip/duck counter windows across 15–60 fps mobile cameras",
+      "Root-URL pose worker preflight so tracking warms while choosing a rival",
+      "Sharing the MediaPipe runtime and Glovework cache without Fitness UI clutter",
+    ],
+    requirements: "Camera or Tap Mode · Standalone ring + Glovework",
+    cameraFreePlay: true,
+    availabilityLabel: "Live standalone game · best on phone",
+    privacyNote: "Core pose inference runs on-device; raw camera frames never leave the browser.",
+    lastVerified: "2026-12-02",
+    verificationLabel: "Standalone production build verified at 390 and 1280 pixels; r23 iPhone feel preserved",
+    techSpecs: [
+      "MediaPipe Pose Worker",
+      "Three.js + R3F",
+      "Planar Contact",
+      "Glovework Drills",
+    ],
+    placement: "matrix",
+    liveUrl: JIKU_BOXING_URL,
+    preview: {
+      src: "/gameplay/boxing-iphone-punch.webp",
+      caption: "iPhone gameplay · standalone",
+      alt: "Jiku Boxing on iPhone showing the player throwing a punch in the camera preview as the red glove scores against Sunny.",
+      aspectRatio: "540/890",
+      type: "image",
+    },
+    accent: "coral",
+    status: "live",
+  },
+  {
     id: "jiku-fitness",
     title: "Jiku Fitness",
-    glyph: "🥊",
+    glyph: "💪",
     year: "2025",
     group: "camera-play",
     launchMode: "camera",
     narrative:
-      "Shadow boxing that turns your camera into a 3D target range. Targets arrive in quick combinations, while speed, accuracy, and clean form build your score.",
+      "Posture assessment, weekly training plans, guided mobility, push-ups, and pull-ups—built on the same on-device pose engine as Jiku Boxing.",
     spatialMechanics:
-      "Pose and velocity tracking drive procedural, audio-reactive targets in the room with you. Hesitation and acceleration feed a flow-state difficulty layer that should feel responsive without flipping into unfair spikes. Ghost multiplayer lets you race a past personal best in the same space. Particle VFX are budgeted hard so mid-range phones still keep a readable hit feel.",
+      "Front-photo posture assessment, live Quick Scan checks, and timed calisthenics rep machines share one on-device MediaPipe worker and local storage history. Confidence gates downgrade uncertain reps rather than miscounting.",
     challenges: [
-      "Deriving kinetic Impact Metric from 2D wrist acceleration",
-      "Flow-state DDA that reacts to hesitation without feeling unfair",
-      "Particle VFX that survive the mobile frame budget",
-      "Ghost replays that stay temporally aligned with live pose",
+      "Timed full-body push-up and pull-up phase detection with confidence gates",
+      "Self-hosted MediaPipe worker startup and offline cache recovery",
+      "Connecting posture assessment results directly to weekly training plans",
+      "Recovering cleanly from tracking interruptions without dropping session state",
     ],
-    requirements: "Camera · Standing space · Chrome / Safari",
-    availabilityLabel: "Live demo · best on phone",
+    requirements: "Camera for live workouts · Photo upload for posture assessment",
+    cameraFreePlay: true,
+    availabilityLabel: "Live demo · phone or desktop",
     privacyNote: "Core pose inference runs on-device; raw camera frames are not required to leave the browser.",
-    lastVerified: "2026-09-26",
-    verificationLabel: "Recorded replay + production shell",
+    lastVerified: "2026-11-30",
+    verificationLabel: "Plan & history and Assessment browser checks at 320, 390, and 1440 pixels",
     techSpecs: [
-      "Pose & Velocity Tracking",
-      "TensorFlow.js",
-      "Particle VFX",
-      "Dynamic Hitboxes",
+      "Pose Worker",
+      "Quick Scan Assessment",
+      "Rep State Machines",
+      "Offline Voice Coach",
     ],
     placement: "matrix",
-    liveUrl: "https://posture-app-nms-projects-e9ba3578.vercel.app/#dojo",
+    liveUrl: JIKU_FITNESS_URL,
     preview: {
-      src: "/previews/jiku-fitness.png",
-      alt: "Jiku Fitness training dashboard shown in a phone frame",
-      aspectRatio: "16/10",
+      src: "/captures/jiku-plan.webp",
+      caption: "Plan & history",
+      alt: "Jiku Fitness shows the next training session and the weekly schedule.",
+      aspectRatio: "390/844",
       type: "image",
     },
     accent: "coral",
@@ -272,8 +335,8 @@ export const matrixGames: PortfolioProject[] = [
     requirements: "Webcam or phone · Side or endline angle",
     availabilityLabel: "Validated prototype · camera or upload",
     privacyNote: "Capture and analysis modes can differ; review the product’s in-context policy before using identifiable footage.",
-    lastVerified: "2026-09-26",
-    verificationLabel: "695 tests + production shell",
+    lastVerified: "2026-11-30",
+    verificationLabel: "Recording flow and browser onboarding checks",
     techSpecs: [
       "MediaPipe 33-Landmark",
       "YOLOv8n + EfficientDet",
@@ -283,9 +346,10 @@ export const matrixGames: PortfolioProject[] = [
     placement: "matrix",
     liveUrl: "https://pickleball-coach-three.vercel.app/",
     preview: {
-      src: "/previews/form-pickleball.png",
-      alt: "Form pickleball coaching over court footage",
-      aspectRatio: "16/10",
+      src: "/captures/form-debrief.webp",
+      caption: "Sample debrief",
+      alt: "Form’s sample debrief shows a Decision IQ score and suggests a reset drill.",
+      aspectRatio: "560/820",
       type: "image",
     },
     accent: "ochre",
@@ -293,13 +357,13 @@ export const matrixGames: PortfolioProject[] = [
   },
   {
     id: "ar-baseball",
-    title: "AR Baseball",
+    title: "Jiku Baseball",
     glyph: "⚾",
     year: "2025",
     group: "camera-play",
     launchMode: "camera",
     narrative:
-      "A camera-controlled three-inning baseball game built around real swings. Read the pitcher, drive the ball into gaps, chase hit streaks, and hold off a rival club as every inning gets sharper.",
+      "Three innings, a rival club, and your real swing. Read the pitch, time your contact, and put the ball into the gaps.",
     spatialMechanics:
       "Step into view and swing your hands like a bat. The game reads the motion, keeps contact forgiving, and rewards timing and placement with fielding plays, extra-base hits, and home runs.",
     challenges: [
@@ -308,22 +372,24 @@ export const matrixGames: PortfolioProject[] = [
       "Making fielding outcomes feel earned and easy to read",
       "Running pose tracking, physics, and the stadium smoothly on a phone",
     ],
-    requirements: "Camera · Upper body in view · Chrome / Safari",
+    requirements: "Camera or Tap / Space · Upper body in view for camera play",
+    cameraFreePlay: true,
     availabilityLabel: "Live demo · best on phone",
     privacyNote: "Pose inference runs in the browser; the core batting loop does not require uploading camera frames.",
-    lastVerified: "2026-09-26",
-    verificationLabel: "Recorded camera gate + production shell",
+    lastVerified: "2026-11-30",
+    verificationLabel: "Production entry and scripted camera replay. Physical iPhone acceptance is pending",
     techSpecs: [
       "React-Three-Fiber",
       "Rapier Physics",
       "Spatial Anchors",
     ],
     placement: "matrix",
-    liveUrl: "https://ar-baseball.vercel.app/",
+    liveUrl: AR_BASEBALL_URL,
     preview: {
-      src: "/previews/ar-baseball.png",
-      alt: "AR Baseball with a virtual bat and ball in a browser stadium",
-      aspectRatio: "16/10",
+      src: "/gameplay/baseball-contact.webp",
+      caption: "iPhone gameplay · 426 ft HR",
+      alt: "Jiku Baseball on iPhone showing the player in the lower-left camera preview as a 100 mph, 426-foot home run clears the wall.",
+      aspectRatio: "540/890",
       type: "image",
     },
     accent: "coral",
@@ -346,11 +412,12 @@ export const matrixGames: PortfolioProject[] = [
       "Ghost replays aligned to live motion",
       "Readable feedback in a busy AR overlay",
     ],
-    requirements: "Camera · Standing space · Chrome / Safari",
+    requirements: "Camera or pointer · Standing space for camera play",
+    cameraFreePlay: true,
     availabilityLabel: "Live demo · best on phone",
     privacyNote: "Hand and person inference runs on-device for the game loop; camera recovery remains visible and user-controlled.",
-    lastVerified: "2026-09-26",
-    verificationLabel: "Camera recovery + production shell",
+    lastVerified: "2026-11-30",
+    verificationLabel: "Browser and synthetic checks. Physical iPhone acceptance is pending",
     techSpecs: [
       "Three.js",
       "React-Three-Fiber",
@@ -360,9 +427,10 @@ export const matrixGames: PortfolioProject[] = [
     placement: "matrix",
     liveUrl: "https://ar-fruit-slicer-orpin.vercel.app/",
     preview: {
-      src: "/previews/ar-slicer.png",
-      alt: "AR Slicer mode select screen in a phone frame",
-      aspectRatio: "16/10",
+      src: "/captures/slicer-action.webp",
+      caption: "Live slice · pointer mode",
+      alt: "AR Slicer mid-round showing a glowing blade trail slicing an orange in half for +10 points at score 30.",
+      aspectRatio: "390/844",
       type: "image",
     },
     accent: "ochre",
@@ -376,7 +444,7 @@ export const matrixGames: PortfolioProject[] = [
     group: "hands-learn",
     launchMode: "camera",
     narrative:
-      "An American Sign Language trainer that watches your hands in the browser. Lessons feel closer to Duolingo pacing, but the checker is computer vision: handshape, path, and motion have to land before you move on.",
+      "Watch a sign guide, then practice the handshape and motion with your camera. You can open the guide while the camera is getting ready.",
     spatialMechanics:
       "A geometric template engine scores 3D handshapes and motion paths first, including awkward cases like reverse-axis paths, depth squashing, and wrist gaps. When templates are uncertain, a 400-class ONNX WLASL model acts as fallback. Failed attempts flow into Firestore telemetry so hitboxes get tighter over time instead of staying frozen to the first draft.",
     challenges: [
@@ -387,9 +455,9 @@ export const matrixGames: PortfolioProject[] = [
     ],
     requirements: "Camera · Good lighting · Front-facing hands",
     availabilityLabel: "Live learning prototype · camera required",
-    privacyNote: "Hand tracking runs in-browser; the learned-model fallback may use a server path, so do not assume all derived data stays local.",
-    lastVerified: "2026-09-26",
-    verificationLabel: "Decision-path tests + production shell",
+    privacyNote: "Hand tracking runs in the browser. Fallback recognition and capture telemetry can send derived landmarks to a server.",
+    lastVerified: "2026-11-30",
+    verificationLabel: "Browser lesson and demo checks. Fluent-signer camera testing is pending",
     techSpecs: [
       "MediaPipe Hand/Pose Landmarks",
       "Next.js 16",
@@ -399,9 +467,10 @@ export const matrixGames: PortfolioProject[] = [
     placement: "matrix",
     liveUrl: "https://asl-web-fawn.vercel.app/lesson?id=basics-1",
     preview: {
-      src: "/previews/asl-hero.png",
-      alt: "ASL Hero hand tracking during a sign language lesson",
-      aspectRatio: "16/10",
+      src: "/captures/asl-guide.webp",
+      caption: "In-app sign guide",
+      alt: "The animated Sign Guide for HELLO shows the hand near the temple and labels the outward movement.",
+      aspectRatio: "1040/1104",
       type: "image",
     },
     accent: "cobalt",
@@ -415,7 +484,7 @@ export const matrixGames: PortfolioProject[] = [
     group: "browser-arcade",
     launchMode: "link",
     narrative:
-      "A one-tap endless run through a shifting obstacle course. Crest gaps, weave past hazards, and chase how far your timing can carry you before the lane closes in. Built as a browser arcade snack: short sessions, readable risk, one-more-run energy.",
+      "Tap to swing through the gaps. Chase a personal best, play the daily seeded course, or challenge a friend to race your ghost.",
     spatialMechanics:
       "Not camera AR. Input is a simple tap or click mapped to a jump/crest action while the course scrolls under you. Procedural spacing and rising speed do the difficulty work, so the craft problem is readability and fairness rather than pose tracking.",
     challenges: [
@@ -425,17 +494,19 @@ export const matrixGames: PortfolioProject[] = [
       "Session length that invites \"one more run\" without grinding",
     ],
     requirements: "Desktop or phone browser · No camera",
+    cameraFreePlay: true,
     availabilityLabel: "Live demo · no camera",
     privacyNote: "No camera or microphone access is required for play.",
-    lastVerified: "2026-09-26",
-    verificationLabel: "Seeded replay + production shell",
+    lastVerified: "2026-11-30",
+    verificationLabel: "Production browser launch check",
     techSpecs: ["Canvas / Web game loop", "Procedural course", "Touch + click"],
     placement: "matrix",
     liveUrl: "https://arcadegame-kappa.vercel.app/",
     preview: {
-      src: "/previews/arcade-runner.png",
-      alt: "Orbitap neon obstacle course title screen",
-      aspectRatio: "16/10",
+      src: "/captures/orbitap-action.webp",
+      caption: "Live run · gate approach",
+      alt: "Orbitap mid-run showing the orbiting twin orbs with cyan and amber trails approaching a green wireframe gate.",
+      aspectRatio: "420/520",
       type: "image",
     },
     accent: "cobalt",
@@ -447,7 +518,7 @@ export const matrixGames: PortfolioProject[] = [
 export const caseStudies: PortfolioProject[] = [
   {
     id: "project-citadel",
-    title: "Bio-Tactical Edge: Team OS & Broadcast AI",
+    title: "Baseline OS: Film-Anchored Spatial Sports OS",
     glyph: "📡",
     year: "2025 – 2026",
     group: "camera-play",
@@ -552,17 +623,19 @@ export const caseStudies: PortfolioProject[] = [
     placement: "case-study",
     liveUrl: null,
     preview: {
-      src: "/previews/citadel.jpg",
-      alt: "Bio-Tactical Edge sports analysis workspace and 3D replay",
-      aspectRatio: "1024/630",
+      src: "/media/screenshots/11_cc0_before_after_hardcourt_banner.png",
+      screenshot: "/media/screenshots/03_cc0_hardcourt_workspace.png",
+      caption: "CC0 Before / After · Raw footage vs. Baseline OS CV tracking",
+      alt: "50/50 split comparison of raw CC0 hard-court footage and Baseline OS live CV tracking overlays",
+      aspectRatio: "1280/720",
       type: "image",
     },
     caseStudyGallery: [
       {
-        src: "/previews/citadel.jpg",
-        alt: "Bio-Tactical Edge workstation with 3D replay and movement analysis",
-        aspectRatio: "1024/630",
-        caption: "Bio-Tactical Workstation · Monocular 3D Digital Twin & Decision Intelligence",
+        src: "/media/screenshots/03_cc0_hardcourt_workspace.png",
+        alt: "Baseline OS workspace running the 60 fps CC0 hard-court demo with epistemic gate sidebar",
+        aspectRatio: "2880/1800",
+        caption: "Baseline OS Workspace · 60 fps CC0 match playback, Synced Frame Clock & Epistemic Gate",
       },
     ],
     accent: "cobalt",

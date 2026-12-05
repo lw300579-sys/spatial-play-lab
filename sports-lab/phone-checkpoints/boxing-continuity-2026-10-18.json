@@ -1,0 +1,83 @@
+{
+  "kind": "corrective-boxing-phone-preview",
+  "date": "2026-10-18",
+  "testedPredecessor": {
+    "commit": "bac3002d0c3dab926efd9edb8d5f374ebc267868",
+    "url": "https://posture-87ykbbqpt-nms-projects-e9ba3578.vercel.app/#dojo",
+    "feedback": "Maybe a little better, still inconsistent; further refinement requested",
+    "physicalAcceptance": false
+  },
+  "recording": {
+    "source": "/Users/ariswerdlow/Downloads/ScreenRecording_10-18-2026 16-06-30_1.MP4",
+    "sourceSha256": "337abf473414ae11014e73179dc1de948bf659e9f14b1b45aae04ca2f6346e5c",
+    "durationSeconds": 64.723333,
+    "nativePtsCount": 3883,
+    "overviewFrames": 129,
+    "overviewMethod": "fps=2, approximate centers .25+.5n seconds",
+    "focusedFrames": 123,
+    "focusedWindows": [
+      [
+        36.2,
+        39
+      ],
+      [
+        44.5,
+        47.1
+      ],
+      [
+        53.8,
+        56.5
+      ],
+      [
+        59.8,
+        62.8
+      ],
+      [
+        25.4,
+        26.6
+      ]
+    ],
+    "scope": "Sampled visual review; original phone pose/token trace unavailable; no physical latency or error-rate claim."
+  },
+  "candidate": {
+    "commit": "597c0904db17d718114c6e61c60824523d6c0db9",
+    "buildId": "boxing-continuity-2026-10-18-r1",
+    "sourceSha256": "fc123bb14d956655c61749849652d2684aa9f6cba08e59863cb60cf44be60ef8",
+    "distSha256": "6767b423fa6817286a6d4d6ba8015eb6d9ce8881998f13fd9963b73c4493fd1a",
+    "state": "published-and-verified",
+    "project": "posture-app",
+    "projectId": "prj_m33sWN1BPmk465brRT7d8MVkbULd",
+    "target": "preview",
+    "files": 55,
+    "staticBytes": 33007354,
+    "productionPromotion": false,
+    "deploymentId": "dpl_8uQghd7ngy3aTQYWg4M9xxbv1ZR9",
+    "url": "https://posture-3x1zitbf8-nms-projects-e9ba3578.vercel.app/#dojo",
+    "diagnosticUrl": "https://posture-3x1zitbf8-nms-projects-e9ba3578.vercel.app/?boxingTrace=1#dojo",
+    "anonymousFilesVerified": 55,
+    "exactHashes": 52,
+    "htmlWithVerifiedSingleVercelInjection": 3,
+    "normalAndDiagnosticSmokePassed": true,
+    "nativeSpeechCalls": 0
+  },
+  "validation": {
+    "applicationTests": 323,
+    "renderedCases": 11,
+    "pairedComparisons": 654,
+    "pairedFailures": 0,
+    "physicalEvidenceGate": {
+      "decision": "BLOCKED",
+      "missingRequirements": 28
+    },
+    "realModelSmoke": true,
+    "voiceAssetsUnchanged": 23,
+    "sparseFlatDepthRenderedPassed": true,
+    "predecessorTargetedFailures": 25,
+    "publicFilesVerified": 55,
+    "productionFilesUnchanged": 100
+  },
+  "physicalAcceptance": false,
+  "october15BaselineOverwritten": false,
+  "report": "docs/BOXING_OPTICAL_CONTACT_2026-10-18.md",
+  "evidenceDirectory": ".artifacts/sports-lab/boxing-continuity-2026-10-18"
+}

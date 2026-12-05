@@ -1,0 +1,12 @@
+/** Focused real-renderer boxing regressions, with source and harness identity. */
+import path from 'node:path';import {fileURLToPath} from 'node:url';
+import {startPreview} from './preview.mjs';import {command} from '../lib/process.mjs';import {fingerprintHarness} from '../lib/snapshot.mjs';import {sourceManifest,writeJSON,exists} from '../lib/io.mjs';import {mkdir} from 'node:fs/promises';
+const dir=path.dirname(fileURLToPath(import.meta.url)),args=process.argv.slice(2),option=n=>args[args.indexOf(n)+1];
+if(!args.includes('--root')||!args.includes('--out'))throw Error('Use --root SOURCE_DIRECTORY --out NEW_EVIDENCE_DIRECTORY [--case FILE]');
+const root=path.resolve(option('--root')),out=path.resolve(option('--out'));if(await exists(path.join(out,'boxing-browser.json')))throw Error('Choose a new evidence directory');await mkdir(out,{recursive:true});
+const harnessSha256=await fingerprintHarness(path.resolve(dir,'..')),server=await startPreview('boxing',root,{cacheDir:path.join(out,'.cache')}),results=[];
+try{for(const file of (args.includes('--case')?[option('--case')]:['browser-boxing.mjs','browser-forward.mjs','browser-boxing-response.mjs','browser-boxing-guard-recovery.mjs','browser-boxing-duck-continuity.mjs','browser-boxing-contact-guidance.mjs','browser-combo.mjs','browser-boxing-ownership.mjs','browser-boxing-loop.mjs','browser-boxing-projection.mjs','browser-boxing-whiff.mjs'])){
+ if(!/^browser-[a-z-]+\.mjs$/.test(file))throw Error('Invalid case name');const result=await command(process.execPath,[path.join(dir,'cases',file)],{env:{BOXING_URL:server.url,SPORTS_LAB_OUTPUT:out},timeoutMs:180000,log:path.join(out,file+'.log')});results.push({file,passed:result.passed,durationMs:result.durationMs,log:file+'.log',error:result.passed?null:result.output.slice(-4000)});console.log(file,result.passed?'PASS':'FAIL',result.output.slice(-2000));}
+}finally{await server.close()}
+const sourceAfter=await sourceManifest(root),stable=sourceAfter.sha256===server.fingerprint.sha256&&sourceAfter.context.sha256===server.fingerprint.context.sha256&&harnessSha256===await fingerprintHarness(path.resolve(dir,'..'));
+await writeJSON(path.join(out,'boxing-browser.json'),{kind:'rendered-boxing-controller',createdAt:new Date().toISOString(),root,source:server.fingerprint,harnessSha256,stable,results,passed:stable&&results.every(r=>r.passed)});if(!stable||results.some(r=>!r.passed))process.exitCode=1;

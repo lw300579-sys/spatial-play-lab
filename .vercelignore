@@ -1,0 +1,11 @@
+node_modules
+.next
+.artifacts
+.lighthouseci
+.agents
+tmp
+output
+scripts/captures
+*.tsbuildinfo
+.env*
+.DS_Store

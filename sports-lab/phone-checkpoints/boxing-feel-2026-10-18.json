@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-18",
+  "buildId": "boxing-feel-2026-10-18-r1",
+  "commit": "d6733043ae6d54d6b730b8699ef42c28b68d979b",
+  "parentCommit": "597c0904db17d718114c6e61c60824523d6c0db9",
+  "previewUrl": "https://posture-fcdgcwcq4-nms-projects-e9ba3578.vercel.app/?mittRoom=1&boxingTrace=1#dojo",
+  "roundComparisonUrl": "https://posture-fcdgcwcq4-nms-projects-e9ba3578.vercel.app/#dojo",
+  "deploymentId": "dpl_88e6M7g5ufWgBkHh7yxknHhf7Yeb",
+  "sourceSha256": "c9d3fa48c83c9eab5daf7c7be00715b0e2ceb9c853716869fa69be418a38c21c",
+  "distSha256": "afb2f9a4fa6f6b7c10fe00023e4df4a0691f2a775b5fd491e8b31dcd4c9a1487",
+  "physicalPhoneAccepted": false,
+  "status": "published-experiment-awaiting-phone-feedback",
+  "scope": "Separate unscored mitt room; approved production and existing round rules preserved",
+  "recordingReviewed": {
+    "filename": "ScreenRecording_10-18-2026 17-07-26_1.MP4",
+    "sha256": "4c1209825b88af3adf882606ca4ada4e7ebbeddfb8cd6ecabcdc4643351b1d9e",
+    "testedBuild": "boxing-continuity-2026-10-18-r1",
+    "durationSeconds": 51.78,
+    "originalPhoneDiagnosticsSupplied": false
+  },
+  "try": [
+    "Keep Mitt room selected and complete one 16-contact exchange with comfortable straight punches",
+    "Try the same-hand doubles with an ordinary complete return, then briefly hold an extension to check that it does not repeat",
+    "Compare offers Previous response and Previous smoothing independently",
+    "Use Compare → Save diagnostics alongside a new phone recording if anything feels inconsistent"
+  ],
+  "evidenceDirectory": ".artifacts/sports-lab/boxing-feel-2026-10-18",
+  "report": "docs/BOXING_MITT_ROOM_2026-10-18.md",
+  "limitations": [
+    "No physical punch accuracy, fun, iPhone latency or general improvement claim",
+    "Desktop screen-recording re-inference is diagnostic only",
+    "Cold startup observed on the phone is not claimed fixed",
+    "Production physical-evidence gate remains blocked"
+  ],
+  "publicCameraAudioDiagnosticsVerified": true
+}

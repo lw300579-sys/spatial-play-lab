@@ -1,0 +1,65 @@
+{
+  "kind": "qualified-positive-phone-feedback",
+  "date": "2026-10-17",
+  "userFeedback": "its hard to find the perfect balance, because now there were a few punches that registered automatically without me throwing them. but on the flip side its better now in terms of registering punches when i throw them. its almost perfect now. Idk if the boxing gloves now jitter a bit too or if thats just me but overall it works really well now. Also theres no audio / trainer voice -- there are sound effects but the voice only works on mac not iphone. and the voice sucks theres gotta be other free options with better more sophisticated sounding voices that arent robotic.",
+  "scope": "Preserve improved punch recall and overall feel while narrowing unintended scores, glove jitter and trainer audio failures; not blanket recognition acceptance",
+  "testedCandidate": {
+    "commit": "5a355f8685c6029cf9d18acaacc4732a09692aa8",
+    "sourceSha256": "fa38468e0bd3094d98ad62c67d87aafd0c06338d42c55cf86e732256709dba11",
+    "distSha256": "1f096fd609c408af2243941748d659286ec7c73053c871dd8ba9e8fae9b1c822",
+    "deploymentId": "dpl_FvS5wANEne4EbbkbhjiDkVPU6Rn2",
+    "url": "https://posture-2ogoogjjc-nms-projects-e9ba3578.vercel.app/#dojo",
+    "sourcePath": ".artifacts/sports-lab/boxing-bottom-hud-2026-10-17/candidate",
+    "exactStaticBuildPath": ".artifacts/sports-lab/boxing-bottom-hud-2026-10-17/phone-preview/.vercel/output/static"
+  },
+  "recording": {
+    "source": "/Users/ariswerdlow/Downloads/ScreenRecording_10-17-2026 15-46-06_1.MP4",
+    "sourceSha256": "62761764a2214d9e27817b197a59f22e77f259a6c20aa78b9e492c08508dbe47",
+    "durationSeconds": 131.178333,
+    "nativePtsCount": 7868,
+    "overviewFrames": 131,
+    "overviewMethod": "fps=1 (nearest sample to each half second)",
+    "focusedFrames": 218,
+    "focusedWindows": [
+      [
+        9,
+        11
+      ],
+      [
+        21,
+        25
+      ],
+      [
+        32,
+        33.7
+      ],
+      [
+        36,
+        38.5
+      ],
+      [
+        45,
+        47
+      ],
+      [
+        48.5,
+        50.5
+      ],
+      [
+        87,
+        90.8
+      ],
+      [
+        105.5,
+        107.5
+      ],
+      [
+        116,
+        117.8
+      ]
+    ],
+    "scope": "Sampled visual review, not original pose/token trace or physical latency measurement"
+  },
+  "october15BaselineOverwritten": false,
+  "physicalMeasurementClaim": false
+}

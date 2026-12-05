@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "sports-release-v2-known-bugs",
+  "description": "Initial acceptance targets, not measured claims. Change through a reviewed policy revision, never to hide a failing candidate.",
+  "sports": [
+    "baseball",
+    "tennis",
+    "boxing"
+  ],
+  "requiredKinds": {
+    "baseball": [
+      "swing"
+    ],
+    "tennis": [
+      "swing",
+      "serve"
+    ],
+    "boxing": [
+      "punch:left",
+      "punch:right",
+      "defense:slip_left",
+      "defense:slip_right",
+      "defense:duck"
+    ]
+  },
+  "minHoldoutSessionsPerSport": 2,
+  "minHoldoutEventsPerKind": 20,
+  "minHoldoutNegativeMsPerSport": 120000,
+  "minRecall": 0.95,
+  "minPrecision": 0.98,
+  "maxNegativeFalsePositives": 0,
+  "maxDetectionP95Ms": 250,
+  "maxRecallRegression": 0,
+  "maxExtraFalsePositives": 0,
+  "maxLatencyRegressionMs": 25,
+  "requiredBrowserCases": {
+    "baseball": [
+      "bat-continuity",
+      "bat-visible-response",
+      "bat-tracking-loss",
+      "pitch-contact",
+      "pitch-cue"
+    ],
+    "tennis": [
+      "serve-intent",
+      "racket-recovery",
+      "ball-visibility",
+      "rally-tracking-pause"
+    ],
+    "boxing": [
+      "shadow-exchange",
+      "trainer-punch",
+      "forward-punch",
+      "flowing-combination"
+    ]
+  },
+  "requiredDeviceCases": [
+    "natural-actions",
+    "idle-rejection",
+    "tracking-recovery",
+    "audio-review",
+    "sustained-play"
+  ],
+  "minDeviceSessionMs": 600000,
+  "maxDeviceFrameP95Ms": 50,
+  "maxEvidenceAgeHours": 168,
+  "minTrackedFraction": 0.85,
+  "requiredMutationCases": [
+    "baseball-delayed-takeaway",
+    "baseball-dropped-world-depth",
+    "tennis-lateral-autoserve",
+    "tennis-opponent-autoserve",
+    "boxing-no-forward-recognition"
+  ],
+  "requiredCameraPipelineSports": [
+    "baseball",
+    "tennis",
+    "boxing"
+  ]
+}

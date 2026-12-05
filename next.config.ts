@@ -5,6 +5,20 @@ const nextConfig: NextConfig = {
     // PNGs only in portfolio previews — avoid SVG attachment disposition issues
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/work/bio-tactical-edge",
+        destination: "/work/baseline-os",
+        permanent: true,
+      },
+      {
+        source: "/work/ar-baseball",
+        destination: "/work/jiku-baseball",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     const contentSecurityPolicy = [
       "default-src 'self'",

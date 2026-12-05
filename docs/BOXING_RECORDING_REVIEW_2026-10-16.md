@@ -1,0 +1,55 @@
+# Boxing recording review — October 16, 2026
+
+The recording supports the core complaint: the game sometimes awards an unintended next action, then fails to reward visible attempts. The supplied analysis is useful for locating these episodes, but several of its causal explanations and event labels do not match the inspected source or the visible arm movement. Do not apply its proposed thresholds as an implementation specification.
+
+This review preserves the original video identity, 30 requested snapshots, several denser motion strips and a constructed probe of the actual punch modules. It changes no game code or deployments. The October 15 approval remains the minimum baseline; this new recording exposes limitations in that approved behavior rather than establishing that a new code change caused a regression.
+
+## Evidence and limits
+
+Source: `/Users/ariswerdlow/Downloads/ScreenRecording_10-16-2026 15-48-53_1.mov`. It is a 29.765-second, 1320×2868 AR screen recording with audio. Metadata reports nominal 60 Hz and average approximately 59.6 Hz. Use decoded presentation timestamps, not `frame = seconds × 59.6`, for precise comparisons. The container's advertised frame count and ffprobe's decoded-frame list also differ; the saved provenance keeps the actual timestamp list.
+
+This is not the original camera stream or original landmark/intent telemetry. The visible glove is filtered/predicted and is not a readout of the raw hit-test point or landmark confidence. A popup, cue update and HUD score publication can occur on different frames. For example, the 10.94-second snapshot shows the `+458` effect while the HUD still shows 1,558. Therefore this review does not certify the pasted table's exact spawn-to-hit millisecond/frame claims. Audio is present, but I did not independently classify audio transients as individual hits.
+
+The inspected current source matches the approved implementation's known structure. The screen recording does not identify its exact JavaScript bundle/cache state, so source mechanisms below are plausible explanations to reproduce, not a claim that the original phone's internal state has been recovered.
+
+## What the video establishes
+
+| Approximate window | Independently observed | Interpretation |
+| --- | --- | --- |
+| 10.6–11.1 s | A left extension earns `+287`; a `+458` effect follows while the opposite physical hand remains near the face. A later right extension is visible in the surrounding sequence. | Strong unwanted-next-action candidate. The opposite hand is not motionless to subpixel precision; torso/guard recoil or an earlier unconsumed intent may be relevant. |
+| 12.5–13.9 s | First left jab, recovery, then another outward left-arm extension around the second `GOOD +170` result. | The supplied “retraction hit” classification is not established. Preserve this as an ambiguous/likely-positive repeated-jab case, rather than using it as a mandatory no-hit negative. |
+| Approximately 15.9–16.6 s | Visible crouching/head lowering while `DUCK UNDER THE HOOK` remains active; defenses remain at two. | Clear responsiveness failure from the player's perspective. Original knee/hip confidence and the defense anchor mode are needed to diagnose it. |
+| 19.8–20.7 s | The right-cross effect arrives around the preceding left jab's recovery. The left-hook effect appears while the opposite arm extends and the left arm is near guard. | Strong coupled-motion/step-ownership candidate. This does not establish that the right token bypassed a left-hand restriction. |
+| Approximately 20.8–21.1 s | Defense count reaches three shortly after the punching exchange, with substantial continuing upper-body motion. | Investigate punch-recovery movement being accepted as the new defense. Intent and neutral baseline cannot be recovered from the score alone. |
+| 21.5–25.8 s | Several visible right-arm extensions toward the persistent purple target fail to advance the score from 4,968. At 23.70 s the physical fist and marker visibly overlap the target region. | A top-rim-only explanation is insufficient. Inspect recognition, rearming, confidence, freshness and the actual contact point separately. I have not independently certified the exact count of five right-cross attempts. |
+| Approximately 25.8 s | A `GOOD` effect appears while the right arm lowers/repositions; the other glove visibly detaches from its fist in this neighborhood. | Timing/contact/tracking failure candidate. This could involve delayed input or an old sweep; it does not prove an outside-to-inside latch. |
+| Approximately 26.9–27.1 s | A short outward left-arm movement accompanies `GOOD +231`. | “Stationary guard, invisible zero-frame spawn” is not established. Determine the intended action and target's first rendered frame before treating this as a false-hit fixture. |
+| 27.3–29.7 s | Continued right attempts fail; a glove can be near the bullseye without scoring. Around 29.33 s the right marker is near the shoulder/target while the physical hand extends lower; by 29.63 s it has moved toward the visible hand again. | Clear transient visual/tracking mismatch. The sampled frames do not establish both markers remaining stacked together throughout this whole interval. |
+
+Dense strips are available in `.artifacts/sports-lab/boxing-recording-2026-10-16/`. Read frames left to right, top to bottom. They are diagnostic crops at 10 Hz, not a claim of exhaustive original-frame review.
+
+## What the current source actually does
+
+**Intent and consumption already exist.** `PunchIntent` requires coherent motion and image travel, with arm/depth corroboration for straight punches. `consume()` invalidates its token. Contact requires the appropriate side's intent and consumes it after scoring. A purely stationary overlapping guard cannot score through distance alone in this path. See [punchIntent.mjs](/Users/ariswerdlow/Downloads/wip/posture-app/assets/web-build/src/boxing/punchIntent.mjs:29) and [contact resolution](/Users/ariswerdlow/Downloads/wip/posture-app/assets/web-build/src/components/BoxingGamification.tsx:4318).
+
+**There is a concrete cue-ownership gap.** Intent can remain live for 270 ms; the resolver does not require it to have begun after the target/cue appeared. Shadow targets spawn directly in the strike zone, and spawning precedes collision resolution in the render loop. Thus a still-live, unused token can potentially satisfy a newly created target immediately. A fixed delay is one possible mitigation, but it does not identify why an unwanted token was created in the first place.
+
+The saved constructed probe uses the actual `PunchIntent` and `punchDistance` modules. A right token issued at source time 759 ms remained live when a hypothetical target appeared at 891 ms; its swept distance was zero. At 924 ms, after 10% retraction, it still remained live and the target was still on the sweep. Explicit consumption then correctly disabled it. This demonstrates token lifetime/contact eligibility, not a replay of this phone session or a full-controller scored result.
+
+**The sweep retains historical geometry.** `punchDistance` spans the guard-origin wrist to the current wrist, rather than only the previous sample to the current sample. Early retraction may therefore retain an old crossing until the retraction cancellation thresholds are met. Inspect target birth, token birth, peak extension, cancellation and actual overlap together.
+
+**No outside-to-inside ring latch appears in the active contact resolver.** It checks current predicted overlap or swept overlap while the intent is live. “Re-entry deadlock” is therefore an unproven explanation. Rearming to a prepared guard, confidence loss, missing forward evidence and visual-versus-contact divergence remain candidates.
+
+**The visible glove is not extrapolated along elbow→wrist in this path.** `CyberSkeleton` filters wrist coordinates, adds a small vertical offset and extrapolates wrist velocity. The contact resolver separately uses another predictor plus the raw intent sweep. Those paths can disagree. See [glove ingestion](/Users/ariswerdlow/Downloads/wip/posture-app/assets/web-build/src/components/BoxingGamification.tsx:1764). A proposed forearm-extrapolation clamp should not be applied to a mechanism that is absent here.
+
+**Defense already resets at the new cue.** The app resets `DefenseTracker` on entry to `READ`. The tracker can then reset again when its hip/knee/shoulder anchor mode changes or tracking becomes invalid. With knees out of frame, head motion relative to hips/shoulders can underrepresent a whole-body crouch. These are stronger source-supported leads than assuming there is no reset at all. See [cue reset](/Users/ariswerdlow/Downloads/wip/posture-app/assets/web-build/src/components/BoxingGamification.tsx:3994) and [anchor selection](/Users/ariswerdlow/Downloads/wip/posture-app/assets/web-build/src/boxing/defense.mjs:22).
+
+## Next regression work
+
+1. **Record why each decision occurs.** Add private bounded telemetry for pose sequence/source/arrival times, each side's intent ID and birth/expiry/consumption, guard/rearm/cancellation reason, confidence, motion features, target/cue ID and birth/first-visible frame, contact mode/distance, and defense anchor/reset reason. Keep all comparisons on explicitly mapped clocks: target wall time and pose monotonic time must not be compared directly.
+2. **Test cue ownership through the real controller.** Cover an unused opposite-hand token born before the next mitt, a token on early return, a held extension with the next same-hand mitt, guard recoil during the other hand's punch, and a target created under an already-overlapping hand. Pair them with genuinely fresh rapid one-two and double-jab positives. Define any permitted anticipation window explicitly.
+3. **Split the missed crosses into independent questions.** Was the raw hand usable? Did the detector rearm? Was forward intent minted? Was the correct target available? Did predicted/raw/visible positions disagree? Did the token expire or get canceled before eligible contact? The current clip cannot answer those internal questions by itself.
+4. **Test defense transitions with incomplete framing.** Include knees visible/occluded, rigid upper-body descent, anchor-mode changes, early crouching, and punch recovery immediately before the defense cue. Verify both intentional defense recall and recoil rejection.
+5. **Evaluate changes against the approved positives.** Do not broadly raise wrist confidence to .65, impose a global 250 ms cooldown, enlarge every hit radius, or reject close hands without paired recall/negative tests. Each could hide one symptom while losing comfortable straight punches, fast combinations or ordinary guard positions.
+
+The best first fix to investigate is explicit action-to-cue ownership together with visibility/contact consistency and robust recovery. Preserve the recording's ambiguous repeated-jab windows for review instead of teaching the test suite that every extra score listed in the supplied analysis is wrong.

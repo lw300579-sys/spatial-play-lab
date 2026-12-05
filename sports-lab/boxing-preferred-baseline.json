@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "revision": "r23",
+  "buildId": "jiku-5f1729f5a6cc8840",
+  "status": "phone-approved-preferred-reference",
+  "sourceDirectory": ".artifacts/sports-lab/baselines/boxing-phone-approved-r23-2026-11-30/source",
+  "distDirectory": ".artifacts/sports-lab/baselines/boxing-phone-approved-r23-2026-11-30/source/dist",
+  "snapshot": ".artifacts/sports-lab/baselines/boxing-phone-approved-r23-2026-11-30/snapshot.json",
+  "sourceSha256": "3c43722fa71e1dc552c0f5372c9db209514872c678f4a7b0f39a638ace2949a8",
+  "sourceContextSha256": "755101eb065ba746d31e9108b46b851cd29cfd138e7b2cab14c79064a8a811ed",
+  "dependencyLockSha256": "762b0bddcc956b39b18e618118a8bed2e98a31f95a9771c9d94ea7b060c7de12",
+  "distSha256": "6fbba8c1c1f23098c38c5f2f27f8269101368884ee57708a6d7d28b8a87837a7",
+  "deployedArtifactSha256": "bfe66289c9027275886785f923108a05d0d7a2259064472f239605160b640447",
+  "previewUrl": "https://posture-ormqv856b-nms-projects-e9ba3578.vercel.app/#dojo",
+  "deploymentId": "dpl_82DpXWPoTtteZTWCW7xAfo6Nw3NT",
+  "checkpoint": "sports-lab/phone-checkpoints/boxing-r23-2026-11-30.json",
+  "physicalPhoneAccepted": true,
+  "productionPromotion": true,
+  "previousPreferred": {
+    "date": "2026-10-19",
+    "buildId": "boxing-hook-control-2026-10-19-r1",
+    "checkpoint": "sports-lab/phone-checkpoints/boxing-hook-control-2026-10-19.json",
+    "previewUrl": "https://posture-9avs6mpvc-nms-projects-e9ba3578.vercel.app/?boxingTrace=1#dojo"
+  },
+  "feedback": {
+    "date": "2026-11-30",
+    "quote": "this is the new standard and the best its ever been.",
+    "scope": "Explicit qualitative iPhone play approval and user-directed boxing standard.",
+    "recording": "/Users/ariswerdlow/Downloads/ScreenRecording_11-30-2026 09-41-24_1.MP4",
+    "preservedRecording": ".artifacts/sports-lab/baselines/boxing-phone-approved-r23-2026-11-30/evidence/phone-play.mp4",
+    "recordingSha256": "98be854755a2e83b7200e66428284cfdb6e0fcc854e6cedf532cde50085f20fe",
+    "recordingBytes": 146740193,
+    "durationSeconds": 80.023333,
+    "width": 1320,
+    "height": 2868,
+    "nominalFps": 60,
+    "reviewed": "4-second visual sampling across the recording",
+    "observed": [
+      "Camera Title Bouts against Sunny and Kenji",
+      "Visible glove motion, slips, counter hits, and score feedback",
+      "Knockouts, completed fight cards, rematch and progression to the next rival"
+    ]
+  },
+  "recovery": {
+    "archive": ".artifacts/sports-lab/baselines/boxing-phone-approved-r23-2026-11-30-portable.tar.gz",
+    "archiveSha256": "51a4305d81c4d887d4cff4b35a10187115ad6891d2fd39e60a1ef95a81accdb5",
+    "archiveBytes": 429948493,
+    "sourceAndDistExactOnExtraction": true,
+    "byteIdenticalBuildFromRestoredSource": true,
+    "includesIndependentInstalledDependencies": true,
+    "recoveryPlatform": "darwin-arm64",
+    "verifiedNodeVersion": "v24.12.0",
+    "buildCommand": "VITE_POSE_WORKER=1 npm run build"
+  },
+  "production": {
+    "deploymentId": "dpl_FknQXsiG1Pfb72y1mZg9FqazWxea",
+    "deploymentUrl": "https://posture-is1ubakyo-nms-projects-e9ba3578.vercel.app",
+    "inspectorUrl": "https://vercel.com/nms-projects-e9ba3578/posture-app/FknQXsiG1Pfb72y1mZg9FqazWxea",
+    "sourcePreviewDeploymentId": "dpl_82DpXWPoTtteZTWCW7xAfo6Nw3NT",
+    "promotedAt": "2026-11-30T17:52:14.085Z",
+    "verifiedAt": "2026-11-30T21:16:45.046Z",
+    "buildId": "jiku-5f1729f5a6cc8840",
+    "releaseManifestSha256": "bfe66289c9027275886785f923108a05d0d7a2259064472f239605160b640447",
+    "aliases": [
+      {
+        "url": "https://posture-app-six.vercel.app/#dojo",
+        "buildId": "jiku-5f1729f5a6cc8840",
+        "releaseManifestMatches": true,
+        "cameraPermissionsPolicy": "camera=(self)",
+        "compiledFilesChecked": 7
+      },
+      {
+        "url": "https://posture-app-nms-projects-e9ba3578.vercel.app/#dojo",
+        "buildId": "jiku-5f1729f5a6cc8840",
+        "releaseManifestMatches": true,
+        "cameraPermissionsPolicy": "camera=(self)",
+        "compiledFilesChecked": 7
+      }
+    ],
+    "hostedMobileMotionTest": "Passed on the primary production alias at 390 × 844. Independent guard lowering, return, occlusion, and AR alignment worked. Guard movement earned no points."
+  }
+}

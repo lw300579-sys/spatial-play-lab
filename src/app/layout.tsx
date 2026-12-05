@@ -1,26 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { JsonLd } from "@/components/seo/json-ld";
+import { WebVitals } from "@/components/observability/web-vitals";
 import { SITE } from "@/data/games";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
+const plusJakarta = localFont({
+  src: "./fonts/PlusJakartaSans-Variable.woff2",
+  variable: "--font-sans",
   display: "swap",
-  axes: ["SOFT", "WONK"],
+  weight: "200 800",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
+  src: "./fonts/JetBrainsMono-Variable.woff2",
+  variable: "--font-mono",
   display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
+  weight: "100 800",
 });
 
 const siteUrl = "https://ari-swerdlow.vercel.app";
@@ -32,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s · Ari Swerdlow",
   },
   description:
-    "Ari Swerdlow builds camera-first products at the intersection of computer vision, game systems, and product design—from browser fitness and AR baseball to sports intelligence.",
+    "Ari Swerdlow builds camera-first products at the intersection of computer vision, game systems, and product design—from browser fitness and Jiku Baseball to sports intelligence.",
   keywords: [
     "Ari Swerdlow",
     "WebXR",
@@ -47,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ari Swerdlow",
     description:
-      "Camera-first product engineering: browser fitness, AR baseball, and sports intelligence from ordinary video.",
+      "Camera-first product engineering: browser fitness, Jiku Baseball, and sports intelligence from ordinary video.",
     type: "website",
     url: siteUrl,
     siteName: "Ari Swerdlow",
@@ -65,7 +61,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFFDF7",
+  themeColor: "#f6f7f5",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -105,11 +101,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`h-full antialiased ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
       <body className="relative min-h-full font-sans text-charcoal">
         <JsonLd data={structuredData} />
-        <div className="grain-overlay" aria-hidden="true" />
+        <WebVitals />
         <div className="paper-canvas flex min-h-full flex-col">{children}</div>
       </body>
     </html>

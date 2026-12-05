@@ -1,4 +1,4 @@
-# Bio-Tactical Edge golden-rally acceptance checklist
+# Baseline OS golden-rally acceptance checklist
 
 Status: not yet published
 

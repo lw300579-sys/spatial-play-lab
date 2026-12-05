@@ -1,0 +1,23 @@
+name: Sports lab infrastructure
+on:
+  pull_request:
+    paths: ['scripts/sports-lab/**', 'sports-lab/**', 'package.json', 'package-lock.json', '.github/workflows/sports-lab.yml']
+  push:
+    branches: [main]
+    paths: ['scripts/sports-lab/**', 'sports-lab/**', '.github/workflows/sports-lab.yml']
+  workflow_dispatch:
+jobs:
+  evidence-integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Test metrics, evidence decisions and release integrity
+        run: npm run test:sports-lab
+      - name: State the scope of this job
+        run: echo 'Infrastructure tests only. This job does not grant gameplay release approval. Private recordings and all three game checkouts are required for sports:backtest.'

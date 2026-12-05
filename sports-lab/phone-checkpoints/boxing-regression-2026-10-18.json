@@ -1,0 +1,51 @@
+{
+  "kind": "phone-gameplay-regression-report",
+  "date": "2026-10-18",
+  "userFeedback": "whatever u did made it worse. fuck. this is so frustrating i just want to master and perfect the tracking and gameplay",
+  "scope": "Reject latest boxing gameplay feel; preserve approved trainer voice; correct regression before further refinements.",
+  "testedCandidate": {
+    "commit": "9732c1de42603a1497bf67661b653ee825c8c3f0",
+    "buildId": "boxing-contact-2026-10-18-r1",
+    "deploymentId": "dpl_6bfd4kZiPQvsQ8wRPVRhUotC91kX",
+    "url": "https://posture-1maqopte7-nms-projects-e9ba3578.vercel.app/#dojo"
+  },
+  "recording": {
+    "source": "/Users/ariswerdlow/Downloads/ScreenRecording_10-18-2026 12-20-42_1.MP4",
+    "sourceSha256": "13906847fbb3ea7891040698615ae5daef0bb038b87396a510c3153cc8f0f5be",
+    "durationSeconds": 45.111667,
+    "nativePtsCount": 2705,
+    "overviewFrames": 90,
+    "overviewMethod": "fps=2, approximate centers .25+.5n seconds",
+    "focusedFrames": 129,
+    "focusedWindows": [
+      [
+        20.0,
+        24.6
+      ],
+      [
+        24.6,
+        27.5
+      ],
+      [
+        31.5,
+        33.7
+      ],
+      [
+        40.4,
+        43.6
+      ]
+    ],
+    "scope": "Sampled visual review; original phone pose/token trace unavailable; no physical latency or error-rate claim."
+  },
+  "reviewed": {
+    "overviewImages": 90,
+    "focusedNativeIndexedImages": 129
+  },
+  "observations": [
+    "First jab mitt remains active through repeated visible punches from approximately 20.6 seconds and times out around 24.7 seconds.",
+    "Retry remains active until approximately 27.1 seconds; later punches and defenses score.",
+    "Another jab at approximately 40.8 seconds needs repeated attempts before scoring around 41.8 seconds."
+  ],
+  "physicalAcceptance": false,
+  "october15BaselineOverwritten": false
+}

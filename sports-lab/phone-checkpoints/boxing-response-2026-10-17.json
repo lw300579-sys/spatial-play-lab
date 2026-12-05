@@ -1,0 +1,45 @@
+{
+  "kind": "qualified-positive-phone-feedback",
+  "date": "2026-10-17",
+  "userFeedback": "looks much better to me, except theres too much going on at the top of the screen. maybe move the score / streak / round 1 banner to the bottom? and a few times I punched right at the targets and it didnt register. other than that i thought it was great",
+  "scope": "Preserve overall improved feel while refining HUD placement and investigating missed contacts; not blanket recognition acceptance",
+  "testedCandidate": {
+    "commit": "aa706c2787c0236343cc7dba22456a045484e817",
+    "sourceSha256": "5ba7a3fa9127a1b71e4f34c9e5642f08395844d37552eb25d9d28da6480a3cb9",
+    "distSha256": "ff9d5539b74cb2408e03f8db1fb28042110567b8fdadd805d7095f3a6e361864",
+    "deploymentId": "dpl_B73EcQVneQkX1MMKYGV39JC44DXU",
+    "url": "https://posture-y2w5wj9pw-nms-projects-e9ba3578.vercel.app/#dojo",
+    "sourcePath": ".artifacts/sports-lab/boxing-responsiveness-2026-10-17/candidate",
+    "exactStaticBuildPath": ".artifacts/sports-lab/boxing-responsiveness-2026-10-17/phone-preview/.vercel/output/static"
+  },
+  "recording": {
+    "source": "/Users/ariswerdlow/Downloads/ScreenRecording_10-17-2026 15-09-29_1.MP4",
+    "sourceSha256": "6cba1490d88c88f5cf83a6605f47e939548ec88757aab1cc84f609544afc111c",
+    "durationSeconds": 61.155,
+    "nativePtsCount": 3666,
+    "overviewFrames": 61,
+    "overviewMethod": "fps=1 (nearest sample to each half second)",
+    "focusedFrames": 115,
+    "focusedWindows": [
+      [
+        14,
+        17
+      ],
+      [
+        39,
+        41
+      ],
+      [
+        46,
+        49
+      ],
+      [
+        52,
+        55.5
+      ]
+    ],
+    "scope": "Sampled visual review, not original pose/token trace or physical latency measurement"
+  },
+  "october15BaselineOverwritten": false,
+  "physicalMeasurementClaim": false
+}

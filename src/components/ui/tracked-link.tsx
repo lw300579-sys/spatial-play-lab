@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { AnchorHTMLAttributes, MouseEvent } from "react";
 
 export type PortfolioEvent =
@@ -18,12 +19,12 @@ export function TrackedLink({
   eventName,
   eventTarget,
   onClick,
+  href = "",
+  download,
+  target,
   ...props
 }: TrackedLinkProps) {
-  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
-    onClick?.(event);
-    if (event.defaultPrevented) return;
-
+  function sendEvent() {
     const body = JSON.stringify({
       event: eventName,
       target: eventTarget,
@@ -46,5 +47,23 @@ export function TrackedLink({
     });
   }
 
-  return <a {...props} onClick={handleClick} />;
+  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
+    onClick?.(event);
+    if (event.defaultPrevented) return;
+    sendEvent();
+  }
+
+  const isInternalRoute =
+    href.startsWith("/") &&
+    !href.endsWith(".pdf") &&
+    !download &&
+    target !== "_blank";
+
+  if (isInternalRoute) {
+    return <Link href={href} onClick={handleClick} {...props} />;
+  }
+
+  return (
+    <a href={href} download={download} target={target} onClick={handleClick} {...props} />
+  );
 }

@@ -47,6 +47,8 @@ src/
 - `npm run dev` — local development
 - `npm run build` — production build
 - `npm run test:release` — browser gate for the portfolio routes and all linked products
+- `npm run test:physical-evidence` — test the physical-evidence decision rules
+- `npm run validate:baseball-evidence -- path/to/run.json` — validate a completed BB01–BB04 device-run record
 - `npm run previews:all` — capture and compose preview assets
 - `python3 -m pip install -r requirements-resume.txt` — install the pinned résumé generator dependency
 - `python3 scripts/generate-resume.py` — regenerate the résumé in `output/pdf/` and `public/`
@@ -60,12 +62,15 @@ The release gate also runs in GitHub Actions on pull requests, `main`, manual di
 - Event-endpoint allowlisting and the custom 404
 - Production-shell health for all seven linked products
 
+CI also exercises the physical-evidence decision rules so an incomplete run, failed case, or open P0/P1 defect cannot be promoted to `PASS` by a validator regression.
+
 The linked-product portion remains intentionally labeled **production shell**. Product-native recorded-camera and deterministic tests are separate evidence; this repository does not relabel a page-load check as a completed camera journey.
 
 ## Evidence and conversion
 
 - `/evidence` publishes dated methods beside engineering quantities and keeps missing human outcomes visible.
 - Blank CSV templates standardize five-person usability sessions and device/browser testing.
+- The Baseball JSON record is validator-backed: it cannot reach `PASS` without the exact deployment, four original recordings, all required cases, six timed performance samples, resolved scope gaps, and no open P0/P1 defect.
 - The Bio-Tactical golden-rally checklist defines the source-to-export acceptance artifact without fabricating a result.
 - `/ari-swerdlow-resume.pdf` is a one-page hiring-manager artifact generated from repository-backed claims.
 - CTA events use a first-party allowlisted endpoint with no added cookies, persistent identifier, camera data, form contents, user-agent field, or third-party pixel.

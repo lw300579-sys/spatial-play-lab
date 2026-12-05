@@ -1,0 +1,147 @@
+{
+  "date": "2026-10-19",
+  "buildId": "boxing-double-jab-2026-10-19-r1",
+  "commit": "863a803aff248043561bfc30cee8693cc7093c98",
+  "parentCommit": "243560aaed2ae3c9fa00d31047795ec8f2fb4d22",
+  "sourceSha256": "ccd581ec1d245db7456d832d26b5fa393b9155adf531cc64a365739fbebb8765",
+  "distSha256": "2fb87914cc8281f62df1aa4855d1ec318809ef0699a23f75abc27a87d8f3663f",
+  "status": "phone-tentative-positive-known-hook-issue",
+  "phonePreviewUrl": "https://posture-d41pv29pc-nms-projects-e9ba3578.vercel.app/?boxingTrace=1#dojo",
+  "physicalPhoneAccepted": false,
+  "parentPhoneFeedback": "Great overall / pretty solid; known second-jab credit before a second deliberate punch.",
+  "preferredParent": {
+    "buildId": "boxing-control-2026-10-19-r1",
+    "url": "https://posture-eg34y69pq-nms-projects-e9ba3578.vercel.app/?boxingTrace=1#dojo",
+    "preserved": true,
+    "reference": "sports-lab/BOXING_PREFERRED_BASELINE.md",
+    "scope": "Latest positively reviewed immediate parent; earlier Fluency preferred reference also preserved"
+  },
+  "publication": {
+    "uploaded": true,
+    "verified": true,
+    "project": "posture-app",
+    "projectId": "prj_m33sWN1BPmk465brRT7d8MVkbULd",
+    "compiledFiles": 55,
+    "compiledBytes": 33022147,
+    "routingManifests": 1,
+    "productionPromotion": false,
+    "recordingsAndDiagnosticsExcluded": true,
+    "approvalReview": "Passed using explicit exact-payload approval; preview only, no production promotion.",
+    "target": "preview",
+    "deploymentId": "dpl_DT7afDqNT4iP9scFM1V3hWNQaj9f",
+    "authorization": "User explicitly approved boxing-double-jab-2026-10-19-r1 and this exact 55-file, 33,022,147-byte public preview payload in the approval reply.",
+    "assetVerification": true
+  },
+  "correction": "Follow the continuing raw forearm return while ready, preventing the same inward fold from becoming a fresh jab; immediate genuine reversal retains original strike thresholds and onset/contact ownership.",
+  "verified": {
+    "unitTests": 350,
+    "inheritedFlowAssertions": 198,
+    "singleJabReturnCases": 2592,
+    "returnFalseEvents": {
+      "parent": 104,
+      "candidate": 0
+    },
+    "initialJabMisses": 0,
+    "immediateDoubleJabCases": 2592,
+    "cleanDoubleJabPairs": {
+      "parent": 2354,
+      "candidate": 2592
+    },
+    "priorShiftedGuardHoldouts": 512,
+    "postContactNoiseControls": 360,
+    "foldedGuardNoiseCases": 5184,
+    "remainingHighJitterAutomaticEvents": 42,
+    "boxingLiveOptionPairs": 336,
+    "parentRegressionRows": 0,
+    "approvedRequiredRegressions": 0,
+    "renderedSuites": 11,
+    "focusedRendered": {
+      "parentHitsAfterOneJabAndReturn": 2,
+      "candidateHitsAfterOneJabAndReturn": 1,
+      "candidateHitsAfterFreshJab": 2,
+      "scope": "Private fixture selects the existing JAB,JAB,CROSS exchange first, then exercises unmodified presentation, detector, scoring and director. Controlled poses, not original phone telemetry."
+    },
+    "naturalProgression": {
+      "setupHits": 6,
+      "afterOne": 7,
+      "afterFresh": 8
+    },
+    "captureScenarios": 5,
+    "capturePositiveRenderGapMs": 174.89999997615814,
+    "shiftedRenderedHits": 9,
+    "shiftedRenderedDefenses": 2,
+    "compiledModes": [
+      {
+        "mode": "shadow",
+        "passed": true,
+        "errors": [],
+        "networkErrors": []
+      },
+      {
+        "mode": "trainer",
+        "passed": true,
+        "errors": [],
+        "networkErrors": []
+      }
+    ],
+    "sourceAndDistStable": true,
+    "strikeThresholdsAndOnsetUnchanged": true,
+    "sweptContactUnchanged": true,
+    "allOtherSourceFilesUnchanged": true,
+    "typeDiagnostics": 162,
+    "addedTypeDiagnostics": 0,
+    "recovery": {
+      "sourceMatch": true,
+      "distMatch": true,
+      "archiveSha256": "fb6f71ff2542245ccef9f12a914bea3e58b2007ed222cd47cbfacd76539ae27e",
+      "bundleSha256": "2d37aff165df80a6ed6b15d96a079baca760bcfb4949a2ac2ad1639f936b3e36"
+    },
+    "servedFiles": 55,
+    "exactServedFiles": 52,
+    "knownVercelInjectedHtml": 3,
+    "publishedModes": [
+      {
+        "mode": "shadow",
+        "passed": true,
+        "errors": [],
+        "networkErrors": [],
+        "uniqueInitialScoreEvents": 2
+      },
+      {
+        "mode": "trainer",
+        "passed": true,
+        "errors": [],
+        "networkErrors": [],
+        "uniqueInitialScoreEvents": 0
+      }
+    ],
+    "publishedWarm": {
+      "seconds": 65,
+      "freshPoses": 618,
+      "uniqueScoreEvents": 10,
+      "naturalRoundCompletion": true,
+      "scope": "Actual compiled camera/model/audio integration with the same prior screen-recording proxy fixture; not the new phone recording, original phone packets or physical acceptance"
+    },
+    "productionHomePagesAfterUpload": 5,
+    "preferredHomeUnchangedAfterUpload": true,
+    "controlHomeUnchangedAfterUpload": true,
+    "priorSourcesAndDistsUnchanged": true
+  },
+  "limitations": [
+    "No original phone pose/intent diagnostics supplied; controlled repro is not reconstructed original phone telemetry.",
+    "42 heavy-jitter 15fps guard-motion automatic events remain, unchanged from the immediate parent.",
+    "Two captured negative controls had render pauses over 240ms, so those individual negatives cannot isolate cue/hand ownership from the pause path; independent inherited ownership/cue suites pass.",
+    "Physical phone feedback for this successor remains pending; synthetic and desktop camera proxy results do not establish phone recall, latency, fun or commercial success.",
+    "No formal three-sport release-policy acceptance is claimed; independent reviewed physical holdouts remain missing."
+  ],
+  "evidenceDirectory": ".artifacts/sports-lab/boxing-double-jab-2026-10-19",
+  "report": "docs/BOXING_DOUBLE_JAB_2026-10-19.md",
+  "updatedAt": "2026-10-19T21:41:04.416Z",
+  "qualitativePhoneFeedback": "Tentative improvement, minor automatic left-hook credits suspected",
+  "phoneFeedback": {
+    "quote": "i think it might be better, but there are still some minor issues in terms of automatic trigger for the left hooks i believe. study the updated gameplay to perfeect it",
+    "recording": "/Users/ariswerdlow/Downloads/ScreenRecording_10-19-2026 14-29-44_1.mov",
+    "recordingSha256": "e7c1ba3c5412987287ad7034ca52e61c0f1c8d5b55f7adbec31ba1e61ce5cbb2",
+    "knownIssue": "Occasional automatic left-hook credits suspected by the player."
+  }
+}

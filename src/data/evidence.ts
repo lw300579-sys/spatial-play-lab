@@ -1,6 +1,6 @@
 import { flagshipCaseStudies } from "./case-studies";
 
-export const evidenceUpdatedAt = "2026-09-26";
+export const evidenceUpdatedAt = "2026-12-02";
 
 export const publishedBenchmarks = flagshipCaseStudies.flatMap((caseStudy) =>
   caseStudy.proof.map((proof) => ({
@@ -15,19 +15,19 @@ export const publishedBenchmarks = flagshipCaseStudies.flatMap((caseStudy) =>
 
 export const humanOutcomeGaps = [
   {
-    product: "Jiku Fitness",
+    product: "Jiku Boxing & Jiku Fitness",
     metric: "Session completion without manual recovery",
     status: "Not yet measured",
     nextSample: "5 structured sessions on real phones",
   },
   {
-    product: "AR Baseball",
-    metric: "First-attempt swing recognition",
+    product: "Jiku Baseball",
+    metric: "Current-build swing response and recovery",
     status: "Not yet measured",
-    nextSample: "5 structured sessions across handedness and room setup",
+    nextSample: "BB01–BB04 on real phones across handedness and room setup",
   },
   {
-    product: "Bio-Tactical Edge",
+    product: "Baseline OS",
     metric: "Reconstruction error and evidence-finding time",
     status: "Not yet published",
     nextSample: "1 source-linked golden rally with ground-truth notes",
@@ -75,6 +75,16 @@ export const goldenRallyStages = [
 
 export const evidenceDownloads = [
   {
+    label: "Baseball physical-run record",
+    href: "/evidence/baseball-physical-acceptance-template.json",
+    description: "Validator-ready BB01–BB04 record with exact deployment, checkpoints, defects, and pass blockers.",
+  },
+  {
+    label: "Baseball observation sheet",
+    href: "/evidence/baseball-physical-acceptance-template.csv",
+    description: "Timestamped action-by-action annotation rows for permission, tracking, modes, and thermal evidence.",
+  },
+  {
     label: "Usability observation sheet",
     href: "/evidence/usability-session-template.csv",
     description: "First-attempt success, timing, recovery, and qualitative notes for each participant.",
@@ -87,6 +97,6 @@ export const evidenceDownloads = [
   {
     label: "Golden-rally acceptance checklist",
     href: "/evidence/golden-rally-checklist.md",
-    description: "The minimum evidence package required before Bio-Tactical is presented as validated publicly.",
+    description: "The minimum evidence package required before Baseline OS is presented as validated publicly.",
   },
 ] as const;
