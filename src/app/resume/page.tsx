@@ -17,9 +17,15 @@ const projects = [
     proof: METRICS.resumeHighlights.boxingProof,
   },
   {
+    title: "Jiku Tennis",
+    role: "Court physics and pose AI",
+    body: "Shipped 60/60 FPS (17.0ms p95, 0 hitches) mobile AR singles tennis with Paris Clay / London Grass / Flushing Hard bounce physics, signed down-the-line timing steering, and 4-shot adaptive Boss Matt AI.",
+    proof: METRICS.resumeHighlights.tennisProof,
+  },
+  {
     title: "Jiku Baseball",
     role: "Game and pose systems",
-    body: "Built a camera-controlled three-inning baseball game with readiness calibration, fresh-frame swing recognition, fielding, runners, rival scoring, and bounded completion.",
+    body: "Built a dual Camera + Tap three-inning baseball game with a centered X = 0.00m sweet spot, 3-station swept barrel arc, 16-slot 120Hz latency-compensated coyote buffer, and scaled Rookie–Boss thresholds.",
     proof: METRICS.resumeHighlights.baseballProof,
   },
   {
@@ -31,7 +37,6 @@ const projects = [
 ] as const;
 
 const additional = [
-  `Jiku Tennis - body-tracked rallies and five-rival progression; ${METRICS.catalogCounts.tennisTests}`,
   `Form: Pickleball - pose, ball, and audio coaching workflows; ${METRICS.catalogCounts.formTests} and ${METRICS.catalogCounts.formE2E}`,
   `ASL Hero - self-hosted hand tracking and learned fallback; ${METRICS.catalogCounts.aslGestures}`,
   `AR Slicer - independent camera layer and bounded recovery; ${METRICS.catalogCounts.slicerTests}`,

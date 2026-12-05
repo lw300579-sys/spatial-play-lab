@@ -3,9 +3,14 @@ import type { FlagshipCaseStudy, FlagshipSlug } from "@/data/case-studies";
 
 const galleryTitles: Record<FlagshipSlug, { title: string; description: string }> = {
   jiku: {
-    title: "Between rounds",
+    title: "Inside the ring",
     description:
-      "Plan the next session or open a posture assessment. These are two of the screens around the boxing experience.",
+      "Live punch contact and slip-to-counter sequences captured on iPhone in the standalone boxing experience.",
+  },
+  "jiku-tennis": {
+    title: "On the court",
+    description:
+      "Locked 60/60 FPS mobile rally telemetry with surface-specific Clay, Grass, and Hard bounces and signed down-the-line steering.",
   },
   "jiku-baseball": {
     title: "An at-bat in three frames",

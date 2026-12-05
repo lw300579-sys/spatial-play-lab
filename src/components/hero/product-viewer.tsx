@@ -9,13 +9,59 @@ import { TrackedLink } from "@/components/ui/tracked-link";
 import type { CaptureStill } from "@/components/media/capture-stage";
 import { BASELINE_SCREENSHOTS, BASELINE_VIDEOS } from "@/data/baseline-media";
 import { gameplay } from "@/data/gameplay";
-import { AR_BASEBALL_URL, JIKU_BOXING_URL } from "@/data/games";
+import { AR_BASEBALL_URL, JIKU_BOXING_URL, JIKU_TENNIS_URL } from "@/data/games";
 
-const products = [
+type ViewerProduct =
+  | {
+      title: string;
+      slug: "jiku" | "jiku-baseball";
+      capture: (typeof gameplay)["boxing"] | (typeof gameplay)["baseball"];
+      playUrl: string;
+      action: string;
+    }
+  | {
+      title: string;
+      slug: "jiku-tennis";
+      capture: null;
+      still: {
+        src: string;
+        alt: string;
+        badge: string;
+        caption: string;
+        description: string;
+      };
+      playUrl: string;
+      action: string;
+    }
+  | {
+      title: string;
+      slug: "baseline-os";
+      capture: null;
+      still: null;
+      playUrl: null;
+      action: null;
+    };
+
+const products: readonly ViewerProduct[] = [
   { title: "Jiku Boxing", capture: gameplay.boxing, slug: "jiku", playUrl: JIKU_BOXING_URL, action: "Play Boxing" },
+  {
+    title: "Jiku Tennis",
+    capture: null,
+    still: {
+      src: "/captures/tennis-court.webp",
+      alt: "Jiku Tennis on iPhone showing the player swinging in the lower-left camera preview as a 56 mph drop shot scores GREAT! +100 against Rook.",
+      badge: "60/60 FPS · 17.0ms p95 · 0 hitches",
+      caption: "iPhone hardware telemetry · 166/166 automated tests",
+      description:
+        "Surface-differentiated Paris Clay, London Grass, and Flushing Hard bounces, signed down-the-line timing steer, and Boss Matt's 4-shot adaptive AI.",
+    },
+    slug: "jiku-tennis",
+    playUrl: JIKU_TENNIS_URL,
+    action: "Play Tennis",
+  },
   { title: "Jiku Baseball", capture: gameplay.baseball, slug: "jiku-baseball", playUrl: AR_BASEBALL_URL, action: "Play Jiku Baseball" },
-  { title: "Baseline OS", capture: null, slug: "baseline-os", playUrl: null, action: null },
-] as const;
+  { title: "Baseline OS", capture: null, still: null, slug: "baseline-os", playUrl: null, action: null },
+];
 
 type MatchMode =
   | {
@@ -99,7 +145,7 @@ export function ProductViewer({ matchViews = [] }: { matchViews?: readonly Captu
 
   useEffect(() => {
     const video = stageVideoRef.current;
-    if (selected !== 2 || activeMode.kind !== "video" || !activeMode.ambient || !video) {
+    if (product.slug !== "baseline-os" || activeMode.kind !== "video" || !activeMode.ambient || !video) {
       return;
     }
     if (prefersReducedMotion || userPausedAmbient || lightboxOpen) {
@@ -107,7 +153,7 @@ export function ProductViewer({ matchViews = [] }: { matchViews?: readonly Captu
       return;
     }
     void video.play().catch(() => {});
-  }, [selected, activeMode, lightboxOpen, prefersReducedMotion, userPausedAmbient]);
+  }, [product.slug, activeMode, lightboxOpen, prefersReducedMotion, userPausedAmbient]);
 
   useEffect(() => {
     const dialog = lightboxRef.current;
@@ -144,7 +190,7 @@ export function ProductViewer({ matchViews = [] }: { matchViews?: readonly Captu
       <div className="viewer-tabs" role="group" aria-label="Featured projects">
         <div
           className="viewer-tab-indicator"
-          style={{ transform: `translateX(${selected * 100}%)` }}
+          style={{ transform: `translateX(calc(${selected} * (100% + 4px)))` }}
           aria-hidden="true"
         />
         {products.map((item, index) => (
@@ -163,6 +209,38 @@ export function ProductViewer({ matchViews = [] }: { matchViews?: readonly Captu
       <div id="hero-product" className="viewer-content">
         {product.capture ? (
           <GameplayReel key={product.slug} game={product.capture} priority={selected === 0} />
+        ) : product.still ? (
+          <div className="gameplay-reel">
+            <div className="gameplay-bezel">
+              <div className="gameplay-frame">
+                <Image
+                  src={product.still.src}
+                  alt={product.still.alt}
+                  fill
+                  sizes="(max-width: 700px) 42vw, 220px"
+                  className="object-contain"
+                />
+              </div>
+            </div>
+            <div className="gameplay-notes">
+              <p className="gameplay-capture tabular-nums">
+                <span className="live-dot" aria-hidden="true" />
+                <span>{product.still.badge}</span>
+              </p>
+              <p className="gameplay-description">{product.still.description}</p>
+              <p className="font-mono text-xs text-white/75">{product.still.caption}</p>
+              <div className="gameplay-actions">
+                <TrackedLink
+                  href="/work/jiku-tennis"
+                  eventName="case_study_open"
+                  eventTarget="jiku-tennis"
+                  className="gameplay-toggle"
+                >
+                  Inspect Tennis architecture →
+                </TrackedLink>
+              </div>
+            </div>
+          </div>
         ) : (
           <figure className="viewer-match">
             <div className="viewer-match-bar">

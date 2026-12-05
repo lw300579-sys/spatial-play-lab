@@ -1,6 +1,6 @@
 import { flagshipCaseStudies } from "./case-studies";
 
-export const evidenceUpdatedAt = "2026-12-02";
+export const evidenceUpdatedAt = "2026-12-05";
 
 export const publishedBenchmarks = flagshipCaseStudies.flatMap((caseStudy) =>
   caseStudy.proof.map((proof) => ({
@@ -16,15 +16,21 @@ export const publishedBenchmarks = flagshipCaseStudies.flatMap((caseStudy) =>
 export const humanOutcomeGaps = [
   {
     product: "Jiku Boxing & Jiku Fitness",
-    metric: "Session completion without manual recovery",
-    status: "Not yet measured",
-    nextSample: "5 structured sessions on real phones",
+    metric: "Post-overhaul high/low guard & KO replay session check",
+    status: "Offline-verified; hardware QA queued",
+    nextSample: "iPhone Safari check on 40 MB build verifying 3s KO replay & poises",
+  },
+  {
+    product: "Jiku Tennis",
+    metric: "Clay/Grass/Hard surface feel & down-the-line steering on phone",
+    status: "Nov 23 60/60 FPS verified; post-overhaul hardware check queued",
+    nextSample: "Physical iPhone capture reel on Paris Clay & London Grass vs Boss Matt",
   },
   {
     product: "Jiku Baseball",
-    metric: "Current-build swing response and recovery",
-    status: "Not yet measured",
-    nextSample: "BB01–BB04 on real phones across handedness and room setup",
+    metric: "Centered X = 0.00m sweet spot & Rookie–Boss timing feedback",
+    status: "34/34 tests + 250k sim passed; hardware QA queued",
+    nextSample: "Physical iPhone check across Rookie Sunny & left/right/Auto stances",
   },
   {
     product: "Baseline OS",

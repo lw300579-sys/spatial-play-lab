@@ -11,7 +11,7 @@ export function FlagshipShowcase() {
       <div className="portfolio-container">
         <div className="portfolio-section-heading">
           <h2 id="selected-heading">Selected work</h2>
-          <p>Three design decisions, from the first punch to the last point of a match.</p>
+          <p>Four flagship builds, from the first punch and rally to grounded film telemetry.</p>
         </div>
 
         <div className="flagship-grid">

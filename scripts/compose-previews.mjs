@@ -273,7 +273,7 @@ const jobs = [
     captureName: "ar-baseball",
     outName: "ar-baseball",
     title: "AR BASEBALL",
-    subtitle: "Rapier physics · browser AR",
+    subtitle: "Custom 120Hz ballistics · Camera + Tap",
     accentKey: "coral",
   },
   {

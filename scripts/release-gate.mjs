@@ -9,6 +9,7 @@ const portfolioRoutes = [
   { name: "Privacy", path: "/privacy", expected: "Privacy, in plain language", kind: "privacy" },
   { name: "Accessible résumé", path: "/resume", expected: "Ari Swerdlow", kind: "resume" },
   { name: "Jiku case study", path: "/work/jiku", expected: "Jiku Fitness", kind: "case-study" },
+  { name: "Jiku Tennis case study", path: "/work/jiku-tennis", expected: "Jiku Tennis", kind: "case-study" },
   { name: "Jiku Baseball case study", path: "/work/jiku-baseball", expected: "Jiku Baseball", kind: "case-study" },
   { name: "Baseline OS case study", path: "/work/baseline-os", expected: "Baseline OS", kind: "case-study" },
 ];

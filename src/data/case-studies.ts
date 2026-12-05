@@ -1,9 +1,9 @@
 import type { CaptureStill } from "@/components/media/capture-stage";
 import { BASELINE_SCREENSHOTS, BASELINE_WORKFLOW_STEPS } from "./baseline-media";
-import { AR_BASEBALL_URL, JIKU_BOXING_URL, type AccentTone } from "./games";
+import { AR_BASEBALL_URL, JIKU_BOXING_URL, JIKU_TENNIS_URL, type AccentTone } from "./games";
 import { METRICS } from "./metrics";
 
-export type FlagshipSlug = "jiku" | "jiku-baseball" | "baseline-os";
+export type FlagshipSlug = "jiku" | "jiku-tennis" | "jiku-baseball" | "baseline-os";
 
 export interface FlagshipCaseStudy {
   slug: FlagshipSlug;
@@ -72,45 +72,45 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
     maturity: "Live standalone game + shared Jiku Fitness engine",
     privacy: "Camera inference runs on-device; raw camera frames are not required for the core loop.",
     availability: "Live standalone demo · camera required · best on phone",
-    lastVerified: "2026-12-02",
+    lastVerified: "2026-12-05",
     verificationScope:
-      "Standalone Fight Setup and Glovework browser checks plus motion replay; physical iPhone acceptance of the worker-enabled build is pending",
-    updatedAt: "2026-12-02",
+      "464/464 automated tests, 23/23 standalone service tests, and 40 MB standalone dist build; post-overhaul hardware QA queued",
+    updatedAt: "2026-12-05",
     accent: "coral",
     preview: {
-      src: "/captures/jiku-plan.webp",
-      alt: "Jiku Fitness Plan & history shows the next boxing session above the weekly schedule.",
-      aspectRatio: "390/844",
-      caption: "Plan & history",
+      src: "/gameplay/boxing-iphone-punch.webp",
+      alt: "Jiku Boxing on iPhone showing the player throwing a punch in the camera preview as the red glove scores against Sunny.",
+      aspectRatio: "540/890",
+      caption: "Jiku Boxing · iPhone standalone gameplay",
     },
     media: [
       {
-        src: "/captures/jiku-plan.webp",
-        alt: "The next workout and weekly schedule in Jiku Fitness.",
-        aspectRatio: "390/844",
-        caption: "Plan & history (Jiku Fitness)",
+        src: "/gameplay/boxing-iphone-punch.webp",
+        alt: "The player throws a punch in the camera preview while the red glove connects with Sunny and awards 163 points.",
+        aspectRatio: "540/890",
+        caption: "Live camera glove tracking & planar contact",
       },
       {
-        src: "/captures/jiku-assessment.webp",
-        alt: "The assessment screen offers front photo capture, library import, and a live movement check.",
-        aspectRatio: "390/844",
-        caption: "Posture assessment (Jiku Fitness)",
+        src: "/gameplay/boxing-iphone-counter.webp",
+        alt: "The player slips an incoming swing in the camera preview as Sunny recoils and two counter crits register.",
+        aspectRatio: "540/890",
+        caption: "Slip-to-counter window in Title Bout",
       },
     ],
     liveUrl: JIKU_BOXING_URL,
     technologies: [
       "MediaPipe pose",
-      "TensorFlow.js",
+      "Unified LiveGloveTracking",
       "Three.js",
-      "Finite-state gameplay",
-      "Synthetic camera replay",
+      "Poise & 2-punch rival combos",
+      "90-frame KO Replay",
     ],
     proof: [
       METRICS.jikuBoxing.coldStartup,
       METRICS.jikuBoxing.cachedStartup,
-      METRICS.jikuBoxing.occupancy,
-      METRICS.jikuBoxing.longestEmpty,
+      METRICS.jikuBoxing.bundle,
       METRICS.jikuBoxing.tests,
+      METRICS.jikuBoxing.occupancy,
     ],
     problem:
       "Camera fitness fails quickly when the product treats pose detection as the whole experience. Real sessions include low-confidence joints, temporary tracking loss, intentional rest, delayed targets, and users who cannot tell whether the game is still running. Those failure states feel like judgment from the product, even when the real problem is a noisy camera pipeline.",
@@ -171,7 +171,107 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
       "Session history and trend views are not yet a complete training program.",
     ],
     nextMove:
-      "Make movement quality the progression currency: one clear post-session insight, one targeted mission, and a re-test that proves whether control, range, or consistency improved.",
+      "Run an on-device iPhone Safari check across Title Bout high/low guard transitions, Elena and Boss Matt 2-punch combos, the 3s KO replay, and unified Mitt Flow gloves, then capture an updated KO replay clip.",
+  },
+  {
+    slug: "jiku-tennis",
+    productId: "jiku-tennis",
+    title: "Jiku Tennis",
+    label: "Court physics & camera AR",
+    thesis: "Locked 60/60 FPS camera tennis with surface-differentiated bounces and signed timing aim.",
+    summary:
+      "Jiku Tennis turns a portrait phone camera into a full 3D singles court: early swings pull sharp cross-court, late swings paint the line, Paris Clay bounces higher and slows down, London Grass skids fast and low, and Boss Matt adapts to your last four shots.",
+    outcome:
+      "A 60/60 FPS, 17.0ms p95 mobile AR tennis loop verified across 166/166 automated Vitest cases with unclamped Magnus ballistics, portrait frustum safety, and adaptive AI.",
+    role: "Game design, pose tracking pipeline, 120Hz ballistics, surface physics, AI architecture, and automated verification",
+    team: "Independent product build",
+    timeframe: "2025–2026",
+    maturity: "Live product with verified 60/60 FPS phone telemetry",
+    privacy: "Pose inference runs on-device; camera frames never leave the browser.",
+    availability: "Live demo · Camera or Tap · best on phone",
+    lastVerified: "2026-12-05",
+    verificationScope: "Nov 23 iPhone telemetry (60/60 FPS, 17.0ms p95, 0 hitches) + 166/166 Vitest & clean Vite production build",
+    updatedAt: "2026-12-05",
+    accent: "lawn",
+    preview: {
+      src: "/captures/tennis-court.webp",
+      alt: "Jiku Tennis on iPhone showing the player swinging in the lower-left camera preview as a 56 mph drop shot scores GREAT! +100 against Rook.",
+      aspectRatio: "540/890",
+      caption: "60/60 FPS · 17.0ms p95 · 0 hitches (iPhone)",
+    },
+    media: [
+      {
+        src: "/captures/tennis-court.webp",
+        alt: "Jiku Tennis iPhone gameplay frame with lower-left camera preview and court score overlay.",
+        aspectRatio: "540/890",
+        caption: "Live match telemetry · 60/60 FPS on iPhone",
+      },
+    ],
+    liveUrl: JIKU_TENNIS_URL,
+    technologies: [
+      "MediaPipe Pose Worker",
+      "1-Euro Hand Smoother",
+      "120Hz Magnus & Surface Physics",
+      "Signed Down-the-Line Aim",
+      "Adaptive Boss Matt AI",
+    ],
+    proof: [
+      METRICS.jikuTennis.fps,
+      METRICS.jikuTennis.p95,
+      METRICS.jikuTennis.tests,
+    ],
+    leadDecision: {
+      title: "Match ballistics to the court surface and player timing.",
+      explanation:
+        "I replaced flat bounce constants and unsigned swing angles with venue-specific surface restitution (Paris Clay 0.82, London Grass 0.67), unclamped Magnus topspin/slice compensation, portrait bezel clamping, and a signed timing angle so late forehands genuinely paint down the line.",
+      verification:
+        "Nov 23 on-device iPhone telemetry confirmed locked 60/60 FPS at 17.0ms p95 with 0 hitches; 166/166 Vitest cases verify Magnus math, portrait clamping, surface trajectories, and Boss Matt's 4-shot circular tracker.",
+    },
+    problem:
+      "Mobile AR tennis feels floaty when ball physics clamps heavy spin, bounces balls off narrow phone bezels, or ignores where the player timed contact relative to the body.",
+    built:
+      "I wired computeBallisticVel for spinX across [-1.5, 5.0], clamped Endless/Gauntlet/Ghost shots inside portrait frustums, scaled segmentation freshness to 8x pose frame cadence (min 350ms), tightened stationary blocks to 0.28x radius capped at GOOD, and built a zero-GC AdaptiveShotTracker for Boss Matt.",
+    system: [
+      {
+        step: "01",
+        title: "Keep render and pose decoupled at 60/60 FPS",
+        body: "Pose inference and body segmentation run in Web Workers while the R3F court steps physics in fixed 1/120s increments with zero per-frame allocations.",
+      },
+      {
+        step: "02",
+        title: "Translate real timing into court geometry",
+        body: "computeGroundstrokeAimVx maps early timing01 cross-court and crosses zero smoothly for down-the-line strikes, while computeVerticalAssistVy caps assist velocity at +/-6.0 m/s.",
+      },
+      {
+        step: "03",
+        title: "Differentiate venue surfaces",
+        body: "Paris Clay (0.82 restitution, 0.80 paceRetention, 1.25x spin kick) and London Grass (0.67 restitution, 1.00 paceRetention) alter both live bounces and AI prediction.",
+      },
+      {
+        step: "04",
+        title: "Adapt to player habits",
+        body: "Boss Matt records your last 4 placements into a fixed-size Float32Array ring buffer, shading his split-step recovery toward your favored corner and attacking open space.",
+      },
+    ],
+    decisions: [
+      {
+        title: "Keep portrait phones inside the bezels",
+        body: "Clamping Endless, Gauntlet, and Ghost lateral targets to [-0.78, +0.78] when viewport aspect < 0.7 ensures every ball stays trackable on a handheld iPhone.",
+      },
+      {
+        title: "Require motion for winners",
+        body: "Shrinking stationary sweetSpotBlock from 0.62 to 0.28x racket radius capped at GOOD prevents statue blocking while keeping emergency saves fair.",
+      },
+      {
+        title: "Guard mid-match resume",
+        body: "Keying welcome audio and rival taunts on match session identity stops Help screens and tab resumes from replaying opening lines mid-rally.",
+      },
+    ],
+    limitations: [
+      "The portfolio preview currently displays a verified iPhone screenshot; a fresh multi-chapter iPhone gameplay reel showing Clay/Grass bounce contrast and Boss Matt adaptation is queued for hardware capture.",
+    ],
+    nextMove:
+      "Record a portrait iPhone gameplay clip covering London Grass skids, down-the-line winners, and Boss Matt counter-targeting to promote into the Hero video reel.",
   },
   {
     slug: "jiku-baseball",
@@ -229,9 +329,9 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
     technologies: [
       "MediaPipe pose",
       "React Three Fiber",
-      "Rapier physics",
+      "Custom 120Hz ballistics & swept arc",
+      "16-slot coyote buffer",
       "Seeded simulation",
-      "T-pose calibration",
     ],
     proof: [
       METRICS.arBaseball.simulations,

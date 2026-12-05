@@ -253,9 +253,9 @@ const previews = {
       <line x1="560" y1="250" x2="720" y2="200" stroke="#18181B" stroke-width="5"/>
       <circle cx="860" cy="280" r="28" fill="#FFFDF7" stroke="#18181B" stroke-width="3"/>
       <path d="M820 260 Q840 250 860 255" fill="none" stroke="#E15A46" stroke-width="2"/>
-      <text x="72" y="100" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="#71717A">RAPIER CONTACT</text>
-      <text x="72" y="128" font-family="ui-monospace,Menlo,monospace" font-size="18" fill="#18181B">bat↔ball impulse 18.2</text>
-      ${hudChrome({ title: "AR BASEBALL · SANDBOX", fps: "60 FPS", model: "R3F + Rapier", accent: "#E15A46" })}
+      <text x="72" y="100" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="#71717A">SWEPT BARREL CONTACT</text>
+      <text x="72" y="128" font-family="ui-monospace,Menlo,monospace" font-size="18" fill="#18181B">X=0.00m sweet spot · 120Hz coyote buffer</text>
+      ${hudChrome({ title: "AR BASEBALL · SANDBOX", fps: "60 FPS", model: "Custom 120Hz + R3F", accent: "#E15A46" })}
     </svg>
   `,
   "ar-slicer": () => `

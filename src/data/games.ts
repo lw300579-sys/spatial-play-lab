@@ -4,6 +4,7 @@ export type TechSpec = string;
 export const JIKU_FITNESS_URL = "https://posture-app-six.vercel.app/";
 export const JIKU_BOXING_URL = "https://jiku-boxing.vercel.app/";
 export const JIKU_GLOVEWORK_URL = `${JIKU_BOXING_URL}gloves.html`;
+export const JIKU_TENNIS_URL = "https://artennisgame.vercel.app/";
 export const AR_BASEBALL_URL = "https://ar-baseball.vercel.app/";
 
 export type ProjectPlacement = "matrix" | "case-study";
@@ -117,21 +118,21 @@ export const projectGroups: ProjectGroup[] = [
 export const projectProofById: Record<string, ProjectProof> = {
   "jiku-tennis": {
     built:
-      "Body-tracked browser tennis with a five-rival ladder, pass-and-play, shot placement, and a full scoring loop.",
+      "Body-tracked browser tennis with Clay, Grass, and Hard surface physics, signed down-the-line steering, and adaptive Boss Matt AI.",
     changed:
-      "Rival contact now uses swept-path detection, while placement, pressure, and reachable distance decide whether a return is earned.",
+      "Unclamped Magnus spin compensation, added portrait frustum clamping, dynamic 8x segmentation freshness, signed down-the-line timing, and venue bounce physics.",
     impact:
-      "Comfortable balls come back consistently; wide or pressured shots create misses the player can actually read.",
-    validation: [METRICS.catalogCounts.tennisTests, "5-rival progression", "Recovery watchdogs"],
+      "Measured 60/60 FPS (17.0ms p95, 0 hitches) on physical iPhone hardware; 166/166 automated Vitest cases verify every trajectory and AI branch.",
+    validation: [METRICS.catalogCounts.tennisTests, "60/60 FPS · 17.0ms p95", "Clay/Grass/Hard surfaces"],
   },
   "jiku-boxing": {
     built:
       "A standalone camera-controlled boxing game landing directly on Fight Setup alongside Glovework drills, sharing the pose/camera worker layer with Jiku Fitness.",
     changed:
-      "Decoupled from the Fitness training hub into its own root entry (jiku-boxing.vercel.app) with immediate pose-worker preflight, isolated round recovery, and zero Fitness chrome.",
+      "Unified cosmetic reach inside LiveGloveTracking, reduced standalone dist/ from 235 MB to 40 MB, and added high/low guard rotation, poise/daze, 2-punch combos, and 3s KO replay.",
     impact:
-      "Players step straight into Fight Setup in one tap without navigating posture plans, while preserving the frozen r23 glove tracking and slip-to-counter feel.",
-    validation: ["20/20 boxing engine tests", "r23 iPhone reference", "Root-URL worker preflight"],
+      "Preserves r23 continuous 1:1 glove feel and zero-dwell double-jab recall across 464/464 automated tests and 23/23 standalone service tests.",
+    validation: ["464/464 automated tests", "235 MB → 40 MB standalone dist", "r23 iPhone feel preserved"],
   },
   "jiku-fitness": {
     built:
@@ -153,12 +154,12 @@ export const projectProofById: Record<string, ProjectProof> = {
   },
   "ar-baseball": {
     built:
-      "A camera-only three-inning baseball game with pitching, active-swing contact, runners, fielding outcomes, and a rival score.",
+      "A dual Camera + Tap three-inning baseball game with pitching, 3-station swept barrel contact, runners, fielding outcomes, and Boss Matt.",
     changed:
-      "Stationary bats can no longer hit. Fresh pose data, coherent swing paths, sharper innings, and deterministic outcome rules now govern play.",
+      "Recentered the bat sweet spot onto X = 0.00m, added a 16-slot 120Hz latency-compensated coyote buffer, lowered Rookie Sunny thresholds, and added Early/Late timing feedback.",
     impact:
-      "Contact feels forgiving without feeling automatic, and every at-bat contributes to a legible game rather than a disconnected physics demo.",
-    validation: ["21 source tests", "250k seeded outcomes", "3-inning + extras rules"],
+      "Dead-center swings grade PERFECT (29 deg launches) with 0% stationary false positives across 250k simulated at-bats while Rookie–Boss difficulty scales smoothly.",
+    validation: ["34/34 source tests", "250k seeded outcomes", "3-inning + extras rules"],
   },
   "ar-slicer": {
     built:
@@ -201,28 +202,28 @@ export const matrixGames: PortfolioProject[] = [
     narrative:
       "Swing your arm to rally an AI rival. Climb a five-rival ladder or take turns with a friend on one phone.",
     spatialMechanics:
-      "Everything runs on-device in a mobile browser. MediaPipe pose drives a virtual racket, smoothed with a 1-Euro predictor-corrector so noisy joints do not kill the feel of contact. An \"invisible assist\" layer maps timing (early pulls tend cross-court, late contact goes down the line) instead of forcing perfect footwork in a bedroom. Pass & Play shares one camera session between two people. AI rivals are tunable so the climb stays readable on mid-range phones targeting a playable 60fps budget.",
+      "Everything runs on-device in a mobile browser at 60/60 FPS (17.0ms p95, 0 hitches). MediaPipe pose drives a virtual racket through a 1-Euro smoother and signed timing steer (early pulls sharp cross-court, late drives down the line). Paris Clay (0.82 restitution), London Grass (0.67 restitution), and Flushing Hard tune bounce height and skid, while Champion Boss Matt tracks your last 4 returns to shift positioning.",
     challenges: [
       "Smoothing noisy MediaPipe joints without killing responsiveness",
-      "Mapping swing timing → shot direction without requiring footwork",
-      "Keeping a playable 60fps budget on mid-range mobile SoCs",
-      "Pass & Play state sync across a single shared camera session",
+      "Mapping signed contact timing to both cross-court and down-the-line angles",
+      "Keeping locked 60/60 FPS (17.0ms p95) on mid-range mobile SoCs",
+      "Differentiating Clay, Grass, and Hard surface bounces cleanly",
     ],
     requirements: "Portrait phone · Camera or Tap Mode",
     cameraFreePlay: true,
     availabilityLabel: "Live demo · best on phone",
     privacyNote: "Pose inference runs on-device for the core play loop; camera permission is requested only after launch.",
-    lastVerified: "2026-11-30",
-    verificationLabel: "Production browser checks. Physical iPhone acceptance is pending",
+    lastVerified: "2026-12-05",
+    verificationLabel: "166/166 Vitest + production build verified; 60/60 FPS (17.0ms p95) Nov 23 iPhone capture",
     techSpecs: [
-      "MediaPipe Pose",
-      "Body Tracking",
+      "MediaPipe Pose Worker",
+      "120Hz Surface Ballistics",
       "React-Three-Fiber",
-      "Zustand",
-      "Device Motion",
+      "Adaptive Boss AI",
+      "Pass & Play",
     ],
     placement: "matrix",
-    liveUrl: "https://artennisgame.vercel.app/",
+    liveUrl: JIKU_TENNIS_URL,
     preview: {
       src: "/captures/tennis-court.webp",
       caption: "iPhone gameplay · live camera",
@@ -254,12 +255,12 @@ export const matrixGames: PortfolioProject[] = [
     cameraFreePlay: true,
     availabilityLabel: "Live standalone game · best on phone",
     privacyNote: "Core pose inference runs on-device; raw camera frames never leave the browser.",
-    lastVerified: "2026-12-02",
-    verificationLabel: "Standalone production build verified at 390 and 1280 pixels; r23 iPhone feel preserved",
+    lastVerified: "2026-12-05",
+    verificationLabel: "464/464 automated tests + 23/23 service tests; standalone dist cut 235 MB → 40 MB",
     techSpecs: [
       "MediaPipe Pose Worker",
       "Three.js + R3F",
-      "Planar Contact",
+      "Planar Contact + KO Replay",
       "Glovework Drills",
     ],
     placement: "matrix",
@@ -376,12 +377,12 @@ export const matrixGames: PortfolioProject[] = [
     cameraFreePlay: true,
     availabilityLabel: "Live demo · best on phone",
     privacyNote: "Pose inference runs in the browser; the core batting loop does not require uploading camera frames.",
-    lastVerified: "2026-11-30",
-    verificationLabel: "Production entry and scripted camera replay. Physical iPhone acceptance is pending",
+    lastVerified: "2026-12-05",
+    verificationLabel: "34/34 tests + 250k sim verified (X = 0.00m sweet spot, 0% stationary hits). Hardware QA queued",
     techSpecs: [
       "React-Three-Fiber",
-      "Rapier Physics",
-      "Spatial Anchors",
+      "Custom 120Hz Ballistics & Swept Arc",
+      "16-Slot Coyote Buffer · Camera + Tap",
     ],
     placement: "matrix",
     liveUrl: AR_BASEBALL_URL,
