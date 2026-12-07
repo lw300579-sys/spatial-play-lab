@@ -1,6 +1,6 @@
 import { flagshipCaseStudies } from "./case-studies";
 
-export const evidenceUpdatedAt = "2026-12-05";
+export const evidenceUpdatedAt = "2026-12-06";
 
 export const publishedBenchmarks = flagshipCaseStudies.flatMap((caseStudy) =>
   caseStudy.proof.map((proof) => ({
@@ -29,7 +29,7 @@ export const humanOutcomeGaps = [
   {
     product: "Jiku Baseball",
     metric: "Centered X = 0.00m sweet spot & Rookie–Boss timing feedback",
-    status: "34/34 tests + 250k sim passed; hardware QA queued",
+    status: "36/36 tests + 250k sim passed; iPhone Sunny reel captured",
     nextSample: "Physical iPhone check across Rookie Sunny & left/right/Auto stances",
   },
   {

@@ -37,10 +37,10 @@ export const METRICS = {
       method: "Recorded replay with watchdog instrumentation",
     },
     tests: {
-      value: "464",
+      value: "468",
       label: "boxing & tracking tests",
-      detail: "464/464 automated tests across [15, 30, 60] FPS plus 23/23 standalone service tests pass (3 monorepo-only coach tests skipped).",
-      measuredAt: "2026-12-05",
+      detail: "468/468 automated tests across [15, 30, 60] FPS plus 23/23 standalone service tests pass (3 monorepo-only coach tests skipped).",
+      measuredAt: "2026-12-06",
       method: "Automated node --test suite and production verification",
     },
     bundle: {
@@ -67,10 +67,10 @@ export const METRICS = {
       method: "On-device iPhone frame-time telemetry",
     },
     tests: {
-      value: "166/166",
+      value: "169/169",
       label: "automated tests",
       detail: "27/27 Vitest files pass, verifying unclamped Magnus spin, portrait clamping, Clay/Grass/Hard surfaces, signed down-the-line aim, and adaptive Boss Matt AI.",
-      measuredAt: "2026-12-05",
+      measuredAt: "2026-12-06",
       method: "Automated Vitest suite, ESLint, tsc -b, and Vite build",
     },
   },
@@ -90,10 +90,10 @@ export const METRICS = {
       method: "Deterministic full-game state traversal",
     },
     tests: {
-      value: "34/34",
+      value: "36/36",
       label: "source tests",
-      detail: "Centered X = 0.00m sweet spot, 3-station swept barrel arc, 16-slot latency-compensated coyote buffer, and scaled Rookie–Boss thresholds pass the source suite; post-overhaul physical iPhone check queued.",
-      measuredAt: "2026-12-05",
+      detail: "Centered X = 0.00m sweet spot, 3-station swept barrel arc, 16-slot latency-compensated coyote buffer, eye-line Timing Arc Meter, and scaled Rookie–Boss thresholds pass the source suite.",
+      measuredAt: "2026-12-06",
       method: "Current source test suite, 250k simulation, tsc, and next build",
     },
   },
@@ -121,7 +121,7 @@ export const METRICS = {
     },
   },
   catalogCounts: {
-    tennisTests: "166/166 automated tests",
+    tennisTests: "169/169 automated tests",
     fitnessQuickScan: "18 Quick Scan tests",
     formTests: "699 tests passed",
     formE2E: "5 browser E2E scenarios",
@@ -132,14 +132,14 @@ export const METRICS = {
     orbitapRng: "640k RNG values",
   },
   resumeHighlights: {
-    boxingProof: "464/464 automated tests · standalone dist cut 235 MB → 40 MB; r23 feel preserved",
-    tennisProof: "60/60 FPS · 17.0ms p95 · 0 hitches on iPhone; 166/166 Vitest suite",
-    baseballProof: "250,000 seeded outcomes; 34/34 source tests; X = 0.00m sweet spot",
+    boxingProof: "468/468 automated tests · standalone dist cut 235 MB → 40 MB; r23 feel preserved",
+    tennisProof: "60/60 FPS · 17.0ms p95 · 0 hitches on iPhone; 169/169 Vitest suite",
+    baseballProof: "250,000 seeded outcomes; 36/36 source tests; X = 0.00m sweet spot",
     baselineOsProof: "77 automated tests; source-linked golden rally remains the next acceptance artifact",
     snapshotStats: [
       ["250k", "baseball simulations"],
       ["60/60", "iPhone Tennis FPS"],
-      ["464", "boxing & tracking tests"],
+      ["468", "boxing & tracking tests"],
     ] as const,
   },
 } as const;

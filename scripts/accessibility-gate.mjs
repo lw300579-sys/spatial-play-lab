@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 
 const base = process.env.PORTFOLIO_URL || "http://127.0.0.1:3000";
-const routes = ["/", "/evidence", "/privacy", "/resume", "/work/jiku", "/work/jiku-baseball", "/work/baseline-os"];
+const routes = ["/", "/evidence", "/privacy", "/resume", "/work/jiku", "/work/jiku-tennis", "/work/jiku-baseball", "/work/baseline-os"];
 const viewports = [
   { name: "mobile", width: 390, height: 844 },
   { name: "desktop", width: 1440, height: 1000 },

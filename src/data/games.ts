@@ -213,8 +213,8 @@ export const matrixGames: PortfolioProject[] = [
     cameraFreePlay: true,
     availabilityLabel: "Live demo · best on phone",
     privacyNote: "Pose inference runs on-device for the core play loop; camera permission is requested only after launch.",
-    lastVerified: "2026-12-05",
-    verificationLabel: "166/166 Vitest + production build verified; 60/60 FPS (17.0ms p95) Nov 23 iPhone capture",
+    lastVerified: "2026-12-06",
+    verificationLabel: "169/169 Vitest + production build verified; 60/60 FPS (17.0ms p95) + iPhone reel",
     techSpecs: [
       "MediaPipe Pose Worker",
       "120Hz Surface Ballistics",
@@ -255,8 +255,8 @@ export const matrixGames: PortfolioProject[] = [
     cameraFreePlay: true,
     availabilityLabel: "Live standalone game · best on phone",
     privacyNote: "Core pose inference runs on-device; raw camera frames never leave the browser.",
-    lastVerified: "2026-12-05",
-    verificationLabel: "464/464 automated tests + 23/23 service tests; standalone dist cut 235 MB → 40 MB",
+    lastVerified: "2026-12-06",
+    verificationLabel: "468/468 automated tests + 23/23 service tests; standalone dist cut 235 MB → 40 MB",
     techSpecs: [
       "MediaPipe Pose Worker",
       "Three.js + R3F",
@@ -377,8 +377,8 @@ export const matrixGames: PortfolioProject[] = [
     cameraFreePlay: true,
     availabilityLabel: "Live demo · best on phone",
     privacyNote: "Pose inference runs in the browser; the core batting loop does not require uploading camera frames.",
-    lastVerified: "2026-12-05",
-    verificationLabel: "34/34 tests + 250k sim verified (X = 0.00m sweet spot, 0% stationary hits). Hardware QA queued",
+    lastVerified: "2026-12-06",
+    verificationLabel: "36/36 tests + 250k sim verified (X = 0.00m sweet spot, 0% stationary hits) + iPhone reel",
     techSpecs: [
       "React-Three-Fiber",
       "Custom 120Hz Ballistics & Swept Arc",
