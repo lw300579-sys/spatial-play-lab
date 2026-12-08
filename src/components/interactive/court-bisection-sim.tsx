@@ -382,15 +382,16 @@ export function CourtBisectionSim() {
       <div className="portfolio-container">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow text-[var(--forest)]">
-              Interactive geometry simulation · Pure court math (not recorded match footage)
-            </p>
             <h2
               id="court-bisection-heading"
-              className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl"
+              className="font-display text-3xl font-bold tracking-tight sm:text-4xl"
             >
-              Angle-of-bisection &amp; homography explorer
+              Court homography &amp; recovery geometry
             </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)]">
+              Drag either player or switch between rectified court meters and raw broadcast
+              perspective to see how recovery angles shift.
+            </p>
           </div>
 
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Court projection mode">

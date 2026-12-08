@@ -31,14 +31,11 @@ export default function GlobalError({
             }}
             aria-labelledby="global-error-title"
           >
-            <p style={{ margin: 0, color: "#1e4d3a", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", fontSize: 12 }}>
-              Site recovery
-            </p>
-            <h1 id="global-error-title" style={{ margin: "12px 0", fontSize: "clamp(2rem, 6vw, 3.2rem)", lineHeight: 1.05 }}>
-              The portfolio needs a clean restart.
+            <h1 id="global-error-title" style={{ margin: "0 0 12px", fontSize: "clamp(2rem, 6vw, 3.2rem)", lineHeight: 1.05 }}>
+              Something failed to load.
             </h1>
             <p style={{ lineHeight: 1.6, color: "#4a5d53" }}>
-              Retry the page. If recovery fails, return to the homepage using the link below.
+              Try reloading this page, or return to the homepage.
             </p>
             {error.digest ? <p style={{ fontFamily: "monospace", fontSize: 12, color: "#5d7066" }}>Reference: {error.digest}</p> : null}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 24 }}>

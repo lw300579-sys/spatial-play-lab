@@ -77,6 +77,7 @@ export default async function WorkPage({
 
   const capture = getFlagshipGameplay(caseStudy.slug);
   const isBoxing = caseStudy.slug === "jiku";
+  const isBaseball = caseStudy.slug === "jiku-baseball";
   const isBaselineOs = caseStudy.slug === "baseline-os";
   const related = flagshipCaseStudies.filter((item) => item.slug !== caseStudy.slug);
   const caseStudyUrl = `${siteUrl}/work/${caseStudy.slug}`;
@@ -129,10 +130,7 @@ export default async function WorkPage({
         >
           <div className="portfolio-container grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center">
             <div>
-              <p className="eyebrow text-[var(--forest)]">
-                {caseStudy.label} · flagship case study
-              </p>
-              <h1 className="mt-3 max-w-3xl font-display text-[clamp(2.5rem,5.8vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">
+              <h1 className="max-w-3xl font-display text-[clamp(2.5rem,5.8vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em]">
                 {caseStudy.title}
               </h1>
               <p className="mt-4 max-w-2xl font-display text-xl font-medium leading-snug text-[var(--ink-muted)] sm:text-2xl">
@@ -265,17 +263,15 @@ export default async function WorkPage({
         <section className="border-b border-[var(--rule)] py-14 sm:py-20">
           <div className="portfolio-container grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
             <div>
-              <p className="eyebrow text-[var(--forest)]">The product</p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                The problem was never just detection.
+              <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                {caseStudy.problemHeading}
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[var(--ink-muted)]">
                 {caseStudy.problem}
               </p>
             </div>
-            <div className="rounded-[var(--radius-card)] border border-[var(--rule)] bg-[var(--surface-raised)] p-6 shadow-[var(--shadow-subtle)] sm:p-8">
-              <p className="eyebrow">What I built</p>
-              <p className="mt-3 font-display text-xl font-semibold leading-snug text-[var(--ink)] sm:text-2xl">
+            <div className="rounded-[var(--radius-card)] border border-[var(--rule)] bg-[var(--surface-raised)] p-6 sm:p-8">
+              <p className="font-display text-xl font-semibold leading-snug text-[var(--ink)] sm:text-2xl">
                 {caseStudy.outcome}
               </p>
               <p className="mt-4 text-base leading-relaxed text-[var(--ink-muted)]">
@@ -303,7 +299,7 @@ export default async function WorkPage({
           <CaseStudyEvidenceGallery caseStudy={caseStudy} />
         )}
 
-        {!isBaselineOs && (
+        {(isBoxing || isBaseball) && (
           <section className="border-b border-[var(--rule)] bg-[var(--paper-recessed)] py-12 sm:py-16">
             <div className="portfolio-container">
               <div className="portfolio-section-heading">
@@ -315,7 +311,7 @@ export default async function WorkPage({
               </div>
               <MovementProof
                 defaultMode="gate"
-                defaultSport={caseStudy.slug === "jiku-baseball" ? "baseball" : "boxing"}
+                defaultSport={isBaseball ? "baseball" : "boxing"}
               />
             </div>
           </section>
@@ -326,11 +322,8 @@ export default async function WorkPage({
           className="scroll-mt-28 border-b border-[var(--rule)] bg-[var(--stage)] py-14 text-[#f4f6ec] sm:py-20"
         >
           <div className="portfolio-container">
-            <p className="eyebrow" style={{ color: "var(--volt)" }}>
-              System walkthrough
-            </p>
-            <h2 className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              From physical signal to a result the person can trust.
+            <h2 className="max-w-3xl font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              {caseStudy.systemHeading}
             </h2>
 
             <div className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-white/15 bg-white/15 md:grid-cols-2">
@@ -351,14 +344,12 @@ export default async function WorkPage({
           <div className="portfolio-container">
             <div className="grid gap-6 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
               <div>
-                <p className="eyebrow text-[var(--forest)]">Evidence, with boundaries</p>
-                <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                  What has actually been verified.
+                <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                  What has been verified.
                 </h2>
               </div>
               <p className="max-w-2xl text-base leading-relaxed text-[var(--ink-muted)]">
-                Each result includes its date and test method. The limitations below describe what
-                still needs to be tested.
+                Every result includes its date and test method. Open gaps are listed directly below.
               </p>
             </div>
 
@@ -428,18 +419,14 @@ export default async function WorkPage({
           id="decisions"
           className="scroll-mt-28 border-b border-[var(--rule)] bg-[var(--paper-recessed)] py-14 sm:py-20"
         >
-          <div className="portfolio-container grid gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="portfolio-container grid gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
-              <p className="eyebrow text-[var(--forest)]">Product decisions</p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight">
-                The choices behind the system.
+              <h2 className="font-display text-3xl font-bold tracking-tight">
+                {caseStudy.decisionsHeading}
               </h2>
-              <div className="mt-6 space-y-3">
+              <div className="mt-6 divide-y divide-[var(--rule)] border-t border-[var(--rule)]">
                 {caseStudy.decisions.map((decision) => (
-                  <article
-                    key={decision.title}
-                    className="rounded-[var(--radius-bezel)] border border-[var(--rule)] bg-[var(--surface-raised)] p-5"
-                  >
+                  <article key={decision.title} className="py-5">
                     <h3 className="font-display text-lg font-bold">{decision.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
                       {decision.body}
@@ -450,15 +437,14 @@ export default async function WorkPage({
             </div>
 
             <div>
-              <p className="eyebrow text-[var(--terracotta)]">Honest limitations</p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight">
-                What still needs testing.
+              <h2 className="font-display text-3xl font-bold tracking-tight">
+                Open gaps &amp; limitations
               </h2>
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-6 divide-y divide-[var(--rule)] border-t border-[var(--rule)]">
                 {caseStudy.limitations.map((limitation) => (
                   <li
                     key={limitation}
-                    className="flex gap-3 rounded-[var(--radius-bezel)] border border-[var(--terracotta)]/30 bg-[var(--surface-raised)] px-4 py-3.5 text-sm leading-relaxed text-[var(--ink-muted)]"
+                    className="flex gap-3 py-4 text-sm leading-relaxed text-[var(--ink-muted)]"
                   >
                     <span aria-hidden="true" className="font-mono font-bold text-[var(--terracotta)]">
                       —
@@ -471,22 +457,27 @@ export default async function WorkPage({
           </div>
         </section>
 
-        <section id="next" className="scroll-mt-28 border-b border-[var(--rule)] py-14 sm:py-20">
-          <div className="portfolio-container">
-            <div className="rounded-[var(--radius-card)] border border-[var(--rule)] bg-[var(--stage)] p-7 text-[#f4f6ec] sm:p-10">
-              <p className="eyebrow" style={{ color: "var(--volt)" }}>
-                Best next move
-              </p>
-              <p className="mt-3 max-w-4xl font-display text-2xl font-bold leading-tight sm:text-3xl">
+        <section id="next" className="scroll-mt-28 border-b border-[var(--rule)] py-14 sm:py-16">
+          <div className="portfolio-container grid gap-8 sm:grid-cols-[1.2fr_0.8fr] sm:items-center">
+            <div>
+              <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+                Next up
+              </h2>
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)]">
                 {caseStudy.nextMove}
+              </p>
+            </div>
+            <div className="flex flex-col items-start gap-3 border-t border-[var(--rule)] pt-5 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
+              <p className="text-sm font-semibold text-[var(--ink)]">
+                Want to talk through the architecture or run a device test?
               </p>
               <TrackedLink
                 href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Product engineering conversation · ${caseStudy.title}`)}`}
                 eventName="contact_intent"
                 eventTarget={`${caseStudy.slug}-case-study`}
-                className="gameplay-toggle mt-7"
+                className="btn-primary"
               >
-                Discuss a project
+                Email Ari
               </TrackedLink>
             </div>
           </div>
@@ -495,39 +486,36 @@ export default async function WorkPage({
         <section className="py-14 sm:py-16">
           <div className="portfolio-container">
             <div className="flex flex-wrap items-end justify-between gap-5">
-              <div>
-                <p className="eyebrow">Continue exploring</p>
-                <h2 className="mt-2 font-display text-3xl font-bold tracking-tight">
-                  More selected work
-                </h2>
-              </div>
+              <h2 className="font-display text-3xl font-bold tracking-tight">
+                More selected work
+              </h2>
               <Link href="/#contact" className="studio-text-link">
                 Contact Ari
               </Link>
             </div>
 
-            <div className="mt-7 grid gap-5 md:grid-cols-2">
+            <div className="mt-7 grid gap-5 md:grid-cols-3">
               {related.map((item) => (
                 <Link
                   key={item.slug}
                   href={`/work/${item.slug}`}
-                  className="group grid grid-cols-[7.5rem_1fr] overflow-hidden rounded-[var(--radius-card)] border border-[var(--rule)] bg-[var(--surface-raised)] text-[var(--ink)] no-underline shadow-[var(--shadow-subtle)] transition-colors hover:border-[var(--forest)] sm:grid-cols-[10rem_1fr]"
+                  className="group grid grid-cols-[6.5rem_1fr] overflow-hidden rounded-[var(--radius-card)] border border-[var(--rule)] bg-[var(--surface-raised)] text-[var(--ink)] no-underline transition-colors hover:border-[var(--forest)]"
                 >
                   <div className="relative min-h-32 bg-[var(--stage)]">
                     <Image
                       src={item.preview.src}
                       alt=""
                       fill
+                      loading="eager"
                       className="object-contain p-2.5"
-                      sizes="160px"
+                      sizes="120px"
                     />
                   </div>
-                  <div className="p-4 sm:p-5">
-                    <p className="eyebrow">{item.label}</p>
-                    <h3 className="mt-1 font-display text-xl font-bold sm:text-2xl">
+                  <div className="p-4">
+                    <h3 className="font-display text-lg font-bold leading-snug">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
                       {item.thesis}
                     </p>
                   </div>

@@ -1,17 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BASELINE_VIDEOS, type BaselineVideoAsset } from "@/data/baseline-media";
+import { BASELINE_VIDEOS } from "@/data/baseline-media";
 import { licenseBadgeClass } from "./baseline-badge";
 
-const HERO_CLIPS: readonly BaselineVideoAsset[] = [
-  BASELINE_VIDEOS.cc0Wipe,
-  BASELINE_VIDEOS.cc0Tracking1080p,
-  BASELINE_VIDEOS.productReel,
-];
+const activeClip = BASELINE_VIDEOS.cc0Wipe;
 
 export function BaselineHeroStage() {
-  const [activeIndex, setActiveIndex] = useState(0);
   const [ambientPlaying, setAmbientPlaying] = useState(false);
   const [userPausedAmbient, setUserPausedAmbient] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -22,9 +17,6 @@ export function BaselineHeroStage() {
   const lightboxRef = useRef<HTMLDialogElement>(null);
   const inspectBtnRef = useRef<HTMLButtonElement>(null);
   const closeIconRef = useRef<HTMLButtonElement>(null);
-
-  const activeClip = HERO_CLIPS[activeIndex] ?? HERO_CLIPS[0];
-  const isAmbient = Boolean(activeClip.ambient);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -42,13 +34,13 @@ export function BaselineHeroStage() {
 
   useEffect(() => {
     const video = stageVideoRef.current;
-    if (!video || !isAmbient) return;
+    if (!video) return;
     if (prefersReducedMotion || userPausedAmbient || lightboxOpen) {
       if (!video.paused) video.pause();
       return;
     }
     void video.play().catch(() => {});
-  }, [activeIndex, isAmbient, lightboxOpen, prefersReducedMotion, userPausedAmbient]);
+  }, [lightboxOpen, prefersReducedMotion, userPausedAmbient]);
 
   useEffect(() => {
     const dialog = lightboxRef.current;
@@ -84,31 +76,25 @@ export function BaselineHeroStage() {
     <>
       <figure className="case-overview-preview baseline-hero-shell">
         <div className="baseline-stage-topbar">
-          <div className="viewer-match-pills" role="group" aria-label="Baseline OS demo clips">
-            {HERO_CLIPS.map((clip, idx) => (
-              <button
-                key={clip.id}
-                type="button"
-                aria-pressed={activeIndex === idx}
-                onClick={() => setActiveIndex(idx)}
-              >
-                {clip.shortLabel}
-              </button>
-            ))}
-          </div>
+          <span className="flex flex-wrap items-center gap-2">
+            <span className={licenseBadgeClass(activeClip.license, "dark")}>
+              {activeClip.licenseLabel}
+            </span>
+            <span className="font-mono text-[0.72rem] tabular-nums text-[#c5d6cc]">
+              {activeClip.specs}
+            </span>
+          </span>
 
           <div className="flex flex-wrap items-center gap-2">
-            {isAmbient && (
-              <button
-                type="button"
-                className="gameplay-toggle gameplay-toggle-secondary"
-                style={{ minHeight: "40px", padding: "0.25rem 0.65rem", fontSize: "0.75rem" }}
-                aria-pressed={ambientPlaying}
-                onClick={handleAmbientToggle}
-              >
-                {ambientPlaying ? "Pause" : "Play"}
-              </button>
-            )}
+            <button
+              type="button"
+              className="gameplay-toggle gameplay-toggle-secondary"
+              style={{ minHeight: "40px", padding: "0.25rem 0.65rem", fontSize: "0.75rem" }}
+              aria-pressed={ambientPlaying}
+              onClick={handleAmbientToggle}
+            >
+              {ambientPlaying ? "Pause" : "Play"}
+            </button>
             <button
               ref={inspectBtnRef}
               type="button"
@@ -123,14 +109,12 @@ export function BaselineHeroStage() {
 
         <div className="baseline-video-bezel w-full">
           <video
-            key={activeClip.id}
             ref={stageVideoRef}
             src={activeClip.src}
             poster={activeClip.poster}
             muted
             playsInline
-            loop={activeClip.id !== "product-reel"}
-            controls={!isAmbient}
+            loop
             preload="metadata"
             aria-label={activeClip.ariaLabel}
             onPlay={() => setAmbientPlaying(true)}
@@ -138,15 +122,10 @@ export function BaselineHeroStage() {
           />
         </div>
 
-        <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#d7e1e6]">
-          <span className="flex flex-wrap items-center gap-2">
-            <span className={licenseBadgeClass(activeClip.license, "dark")}>
-              {activeClip.licenseLabel}
-            </span>
-            <span className="font-mono tabular-nums text-[#c5d6cc]">{activeClip.specs}</span>
-          </span>
+        <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#d7e1e6]">
+          <span>Raw CC0 hard-court footage wiping to court wireframe, ball trail, and pose overlays</span>
           <a href="#baseline-demos" className="viewer-fullsize">
-            All 5 video demos ↓
+            All 4 video demos ↓
           </a>
         </figcaption>
       </figure>
@@ -191,7 +170,7 @@ export function BaselineHeroStage() {
               controls
               muted
               playsInline
-              loop={activeClip.id !== "product-reel"}
+              loop
               preload="metadata"
               aria-label={activeClip.ariaLabel}
             />

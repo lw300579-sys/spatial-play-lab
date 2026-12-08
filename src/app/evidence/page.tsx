@@ -23,15 +23,15 @@ export default function EvidencePage() {
       <main className="min-h-screen">
         <section className="border-b border-[var(--rule)] py-12 sm:py-16">
           <div className="portfolio-container">
-            <p className="eyebrow text-[var(--forest)]">
-              Public evidence ledger · updated {evidenceUpdatedAt}
-            </p>
-            <h1 className="mt-3 max-w-4xl font-display text-[clamp(2.4rem,5.4vw,4.25rem)] font-bold leading-none tracking-[-0.035em]">
-              Proof, gaps, and the next honest test.
+            <h1 className="max-w-4xl font-display text-[clamp(2.4rem,5.4vw,4.25rem)] font-bold leading-none tracking-[-0.035em]">
+              Proof, gaps, and open checks.
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[var(--ink-muted)]">
-              See what was measured, how it was tested, and which questions still need a real device
-              or a participant.
+              What was measured, how it was tested, and which questions still need a physical device
+              or a real participant.
+            </p>
+            <p className="mt-3 font-mono text-xs text-[var(--ink-subtle)]">
+              Updated {evidenceUpdatedAt}
             </p>
           </div>
         </section>
@@ -100,9 +100,9 @@ export default function EvidencePage() {
             </div>
 
             <p className="mt-4 font-mono text-xs leading-relaxed text-[var(--ink-subtle)]">
-              Boxing r23 was approved on iPhone. The current Boxing, Baseball, Tennis, and Slicer
-              builds still need physical iPhone acceptance. ASL Hero still needs a camera test with a
-              fluent signer.
+              The prior iPhone boxing release was approved on device. Current Boxing, Baseball,
+              Tennis, and Slicer builds still need physical iPhone acceptance, and ASL Hero needs a
+              camera test with a fluent signer.
             </p>
           </div>
         </section>
@@ -110,18 +110,20 @@ export default function EvidencePage() {
         <section className="border-b border-[var(--rule)] bg-[var(--paper-recessed)] py-12 sm:py-16">
           <div className="portfolio-container">
             <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-              Human outcomes still to earn
+              Open device &amp; user checks
             </h2>
-            <div className="mt-6 grid gap-5 lg:grid-cols-3">
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
               {humanOutcomeGaps.map((gap) => (
                 <article
                   key={gap.product}
                   className="rounded-[var(--radius-card)] border border-[var(--rule)] bg-[var(--surface-raised)] p-6"
                 >
-                  <p className="eyebrow text-[var(--terracotta)]">{gap.status}</p>
+                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--terracotta)]">
+                    {gap.status}
+                  </p>
                   <h3 className="mt-2 font-display text-xl font-bold">{gap.product}</h3>
-                  <p className="mt-2.5 font-medium text-[var(--ink)]">{gap.metric}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">
+                  <p className="mt-2 font-medium text-[var(--ink)]">{gap.metric}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]">
                     Next sample: {gap.nextSample}
                   </p>
                 </article>
@@ -132,11 +134,8 @@ export default function EvidencePage() {
 
         <section className="border-b border-[var(--rule)] bg-[var(--stage)] py-12 text-[#f4f6ec] sm:py-16">
           <div className="portfolio-container">
-            <p className="eyebrow" style={{ color: "var(--volt)" }}>
-              Baseline OS acceptance bar
-            </p>
-            <h2 className="mt-2 max-w-3xl font-display text-2xl font-bold sm:text-3xl">
-              The golden rally is specified, not simulated.
+            <h2 className="max-w-3xl font-display text-2xl font-bold sm:text-3xl">
+              Baseline OS validation bar
             </h2>
             <div className="mt-7 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-white/15 bg-white/15 md:grid-cols-2 lg:grid-cols-3">
               {goldenRallyStages.map((stage) => (
@@ -162,29 +161,41 @@ export default function EvidencePage() {
         <section className="py-12 sm:py-16">
           <div className="portfolio-container">
             <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-              Run the fieldwork
+              Reusable test templates
             </h2>
             <p className="mt-3 max-w-2xl leading-relaxed text-[var(--ink-muted)]">
-              These blank, reusable templates make the next evidence sprint consistent. The Baseball
-              record is machine-checkable, and every template keeps unobserved results pending
-              instead of inventing a pass.
+              Blank templates used to keep device runs and usability sessions consistent. The
+              Baseball record is machine-checkable, and unobserved results stay marked pending.
             </p>
-            <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {evidenceDownloads.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  download
-                  className="rounded-[var(--radius-card)] border border-[var(--rule)] bg-[var(--surface-raised)] p-5 text-[var(--ink)] no-underline transition-colors hover:border-[var(--forest)]"
-                >
-                  <h3 className="font-display text-lg font-bold text-[var(--forest)]">
-                    {item.label} ↓
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
-                    {item.description}
-                  </p>
-                </a>
-              ))}
+            <div className="mt-6 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
+              {evidenceDownloads.map((item) => {
+                const ext = item.href.split(".").pop()?.toUpperCase() ?? "FILE";
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    download
+                    className="group flex flex-wrap items-baseline justify-between gap-3 py-4 text-[var(--ink)] no-underline transition-colors hover:bg-[var(--paper-recessed)] sm:flex-nowrap sm:px-3"
+                  >
+                    <div className="flex min-w-0 items-baseline gap-3">
+                      <span className="shrink-0 font-mono text-xs font-bold uppercase text-[var(--ink-subtle)]">
+                        {ext}
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="font-display text-base font-bold text-[var(--forest)] group-hover:underline">
+                          {item.label}
+                        </h3>
+                        <p className="mt-0.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 font-mono text-xs font-semibold text-[var(--forest)]">
+                      Download ↓
+                    </span>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </section>

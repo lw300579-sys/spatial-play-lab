@@ -17,19 +17,17 @@ export default function ErrorPage({
   return (
     <main className="grid min-h-screen place-items-center px-4 py-16">
       <section
-        className="w-full max-w-xl rounded-[var(--radius-card)] border border-[var(--rule)] bg-[var(--surface-raised)] p-7 shadow-[var(--shadow-subtle)] sm:p-10"
+        className="w-full max-w-xl rounded-[var(--radius-card)] border border-[var(--rule)] bg-[var(--surface-raised)] p-7 sm:p-10"
         aria-labelledby="error-title"
       >
-        <p className="eyebrow text-[var(--terracotta)]">Recoverable error</p>
         <h1
           id="error-title"
-          className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-5xl"
+          className="font-display text-3xl font-bold tracking-tight sm:text-5xl"
         >
-          This view lost the thread.
+          Something failed to load on this page.
         </h1>
         <p className="mt-4 max-w-lg leading-relaxed text-[var(--ink-muted)]">
-          Your browser is still responsive. Retry this view first; if the problem persists, return
-          to the portfolio without losing access to the rest of the work.
+          Try reloading this view, or return to the homepage.
         </p>
         {error.digest ? (
           <p className="mt-3 font-mono text-xs text-[var(--ink-subtle)]">

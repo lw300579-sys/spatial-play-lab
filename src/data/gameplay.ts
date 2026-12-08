@@ -3,19 +3,19 @@ const tennisStills = [
     src: "/gameplay/tennis-rally.webp",
     alt: "Jiku Tennis on iPhone showing the player swinging in the lower-left camera preview as a 128 mph power serve scores PERFECT! +150.",
     aspectRatio: "540/890",
-    caption: "128 mph serve & PERFECT! +150",
+    caption: "128 mph serve",
   },
   {
     src: "/captures/tennis-court.webp",
     alt: "The player hits a 56 mph drop shot in Jiku Tennis for GREAT! +100 against Rook.",
     aspectRatio: "540/890",
-    caption: "56 mph drop shot against Rook",
+    caption: "56 mph drop shot",
   },
   {
     src: "/gameplay/tennis-match.webp",
     alt: "The player prepares a 92 mph topspin return in the lower-left camera preview leading into MATCH ON vs Rook.",
     aspectRatio: "540/890",
-    caption: "92 mph topspin into match play",
+    caption: "92 mph topspin",
   },
 ] as const;
 
@@ -24,19 +24,19 @@ const baseballStills = [
     src: "/gameplay/baseball-pitch.webp",
     alt: "The pitcher throws a 72 mph curveball while the player holds a ready stance in the lower-left camera preview.",
     aspectRatio: "540/890",
-    caption: "Read the incoming pitch",
+    caption: "72 mph curveball",
   },
   {
     src: "/gameplay/baseball-moonshot.webp",
     alt: "The player finishes a right-handed swing in the lower-left camera preview as a 114 mph, 489-foot PERFECT! moonshot clears the center-field wall.",
     aspectRatio: "540/890",
-    caption: "Crush a 114 mph · 489 ft moonshot",
+    caption: "489 ft home run",
   },
   {
     src: "/gameplay/baseball-contact.webp",
     alt: "The player finishes a swing in the lower-left camera preview as a 100 mph, 426-foot moonshot clears the outfield wall.",
     aspectRatio: "540/890",
-    caption: "Launch a 426 ft moonshot",
+    caption: "426 ft home run",
   },
 ] as const;
 
@@ -45,19 +45,19 @@ const boxingStills = [
     src: "/gameplay/boxing-iphone-punch.webp",
     alt: "The player throws a punch in the lower-left camera preview. The red glove connects with Sunny and the game awards 163 points.",
     aspectRatio: "540/890",
-    caption: "A punch registers",
+    caption: "Punch registers",
   },
   {
     src: "/gameplay/boxing-iphone-counter.webp",
     alt: "The player remains visible in the camera preview as Sunny recoils. The game confirms the slip and displays two counter scores.",
     aspectRatio: "540/890",
-    caption: "A slip sets up the counter",
+    caption: "Slip into counter",
   },
   {
     src: "/gameplay/boxing-ko-replay.webp",
     alt: "Wide-angle KO Replay Ringside Cam captures a knockdown against Kenji while the player throws in the lower-left camera preview.",
     aspectRatio: "540/890",
-    caption: "Ringside KO Replay vs Kenji",
+    caption: "KO replay",
   },
 ] as const;
 
@@ -76,8 +76,8 @@ export const gameplay = {
       { time: 19.0, label: "92 mph topspin into MATCH ON" },
     ],
     description:
-      "Watch the player in the lower-left camera feed drive a 128 mph serve, 56 mph drop shot, and 92 mph topspin into live match play with full court audio.",
-    capture: "iPhone gameplay · sound",
+      "128 mph serve, 56 mph drop shot, and 92 mph topspin return captured live on iPhone with court audio.",
+    capture: "iPhone recording · sound",
   },
   baseball: {
     title: "Jiku Baseball",
@@ -93,8 +93,8 @@ export const gameplay = {
       { time: 16.5, label: "Go back-to-back 423 ft" },
     ],
     description:
-      "Watch the player in the lower-left camera feed square up fastballs for three straight moonshots up to 489 ft with live bat cracks and crowd audio.",
-    capture: "iPhone gameplay · sound",
+      "Three straight home runs up to 489 ft from a live two-handed phone swing, with bat crack and crowd audio.",
+    capture: "iPhone recording · sound",
   },
   boxing: {
     title: "Jiku Boxing",
@@ -110,8 +110,8 @@ export const gameplay = {
       { time: 19.5, label: "Wide-angle KO Replay & fight card" },
     ],
     description:
-      "Watch the player in the lower-left camera feed box Kenji with real punch and crowd audio: slip into 2.5× counters and finish with Ringside KO Replay.",
-    capture: "iPhone gameplay · sound",
+      "Body and head combos against Kenji on iPhone, slipping into 2.5× counters and a wide-angle KO replay.",
+    capture: "iPhone recording · sound",
   },
 } as const;
 

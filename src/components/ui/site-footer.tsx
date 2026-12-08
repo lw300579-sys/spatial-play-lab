@@ -8,7 +8,7 @@ export function SiteFooter({ showTopLink = false }: { showTopLink?: boolean }) {
         <div>
           <p className="font-display text-lg font-bold tracking-tight">{SITE.name}</p>
           <p className="mt-1 font-mono text-xs text-[#b7c7bd]">
-            {SITE.tagline} · {new Date().getFullYear()}
+            Browser AR &amp; applied computer vision · {new Date().getFullYear()}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-5 font-mono text-xs">

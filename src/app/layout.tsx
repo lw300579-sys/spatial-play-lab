@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s · Ari Swerdlow",
   },
   description:
-    "Ari Swerdlow builds camera-first products at the intersection of computer vision, game systems, and product design—from browser fitness and Jiku Baseball to sports intelligence.",
+    "Ari Swerdlow builds camera-first games, training tools, and match-video analysis that run in the browser.",
   keywords: [
     "Ari Swerdlow",
     "WebXR",

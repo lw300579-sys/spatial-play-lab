@@ -28,8 +28,8 @@ export default function PrivacyPage() {
               <h2 className="font-display text-2xl font-bold text-[var(--ink)]">This portfolio</h2>
               <p className="mt-2">
                 The portfolio does not request camera or microphone access. It records a small
-                allow-listed set of interaction events—such as opening a case study, a live product,
-                the résumé, or contact—through a first-party endpoint. The event body contains the
+                allow-listed set of interaction events (such as opening a case study, a live product,
+                the résumé, or contact) through a first-party endpoint. The event body contains the
                 action name, a product label, the current path, and a timestamp. It does not add
                 cookies, local-storage identifiers, advertising pixels, camera data, form contents,
                 or user-agent fields.
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
                 does not collect a message form or store message contents.
               </p>
             </section>
-            <p className="rounded-[var(--radius-control)] border border-[var(--rule)] bg-[var(--paper-recessed)] p-4 font-mono text-xs text-[var(--ink-muted)]">
+            <p className="border-t border-[var(--rule)] pt-4 font-mono text-xs text-[var(--ink-subtle)]">
               Last updated December 1, 2026
             </p>
           </div>

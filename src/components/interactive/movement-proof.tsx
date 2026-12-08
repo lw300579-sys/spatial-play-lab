@@ -11,7 +11,6 @@ import {
   OCCLUSION_RECT,
   stepTracker,
   TRACK_H,
-  TUNING_PRESETS,
   type FilterRuntimeState,
   type NoiseLevel,
   type PresetGesture,
@@ -19,7 +18,6 @@ import {
   type SimMode,
   type SportSkin,
   type TrackerStepResult,
-  type TuningPresetId,
   type Vec2,
   type WatchdogPhase,
 } from "./movement-proof-engine";
@@ -86,7 +84,6 @@ export function MovementProof({
   const [minCutoff, setMinCutoff] = useState(1.2);
   const [beta, setBeta] = useState(0.015);
   const [sampleFps, setSampleFps] = useState<SampleRateHz>(60);
-  const [activePreset, setActivePreset] = useState<TuningPresetId | "custom">("tuned");
   const [showEma, setShowEma] = useState(true);
   const [velocityThreshold, setVelocityThreshold] = useState(340);
   const [occlusionForced, setOcclusionForced] = useState(false);
@@ -792,21 +789,15 @@ export function MovementProof({
     }
   }
 
-  function applyTuningPreset(preset: (typeof TUNING_PRESETS)[number]) {
-    setMinCutoff(preset.minCutoff);
-    setBeta(preset.beta);
-    setSampleFps(preset.fps);
-    setActivePreset(preset.id);
-  }
-
-  function selectReplayGesture(gesture: PresetGesture) {
+  function selectReplayGesture(gesture: PresetGesture, nextFps: SampleRateHz = 60) {
     clearDrillTimers();
     updateDrillPhase("idle");
     setActiveGesture(gesture);
+    setSampleFps(nextFps);
     setSourceKind("replay");
     setFrameIndex(0);
     if (gesture === "baseball") setSport("baseball");
-    if (gesture === "combo" || gesture === "guard") setSport("boxing");
+    if (gesture === "combo" || gesture === "guard" || gesture === "occlusion") setSport("boxing");
     if (!prefersReducedMotion) {
       setIsPlaying(true);
     } else {
@@ -814,9 +805,7 @@ export function MovementProof({
     }
   }
 
-  // Telemetry & bandwidth bar math
   const cutoffHz = currentStep?.cutoffHz ?? minCutoff;
-  const bandwidthPct = Math.max(4, Math.min(100, Math.round(((cutoffHz - 0.4) / 14) * 100)));
   const narratorText = currentStep
     ? describeFilterDecision(currentStep, mode, sampleFps)
     : "Move across the stage or run a replay to inspect filter behavior.";
@@ -837,77 +826,53 @@ export function MovementProof({
 
   const modeTitle =
     mode === "filter"
-      ? "1-Euro predictor-corrector vs. noisy landmark stream"
+      ? "1-Euro smoothing vs. noisy camera landmarks"
       : mode === "gate"
-        ? "Planar contact & active-swing velocity gate"
+        ? "Velocity contact gate (guard vs. strike)"
         : "Tracking-loss occlusion & liveness watchdog";
 
   return (
     <div className="interactive-panel mt-8" aria-label="Movement proof simulation">
       {/* Header bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rule)] bg-[var(--paper)] px-4 py-3.5 sm:px-5">
-        <div className="min-w-0">
-          <p className="eyebrow">Interactive simulation · 100% camera-free</p>
-          <p className="mt-0.5 text-sm font-semibold text-[var(--ink)]">{modeTitle}</p>
-        </div>
+        <p className="text-sm font-semibold text-[var(--ink)]">{modeTitle}</p>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex gap-1 rounded-[var(--radius-control)] border border-[var(--rule)] bg-[var(--paper-recessed)] p-0.5" role="group" aria-label="Sport field context">
-            {(
-              [
-                { id: "boxing", label: "Boxing" },
-                { id: "baseball", label: "Baseball" },
-              ] as const
-            ).map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                className={sport === s.id ? "btn-primary" : "btn-secondary"}
-                style={{ minHeight: "36px", padding: "0.25rem 0.65rem", fontSize: "0.74rem", border: "none" }}
-                aria-pressed={sport === s.id}
-                onClick={() => setSport(s.id)}
-              >
-                {s.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Simulation mode">
-            {(
-              [
-                { id: "filter", label: "1-Euro Filter" },
-                { id: "gate", label: "Contact Gate" },
-                { id: "recovery", label: "Tracking Loss" },
-              ] as const
-            ).map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={mode === item.id ? "btn-primary" : "btn-secondary"}
-                style={{ minHeight: "40px", padding: "0.35rem 0.75rem", fontSize: "0.78rem" }}
-                aria-pressed={mode === item.id}
-                onClick={() => {
-                  clearDrillTimers();
-                  updateDrillPhase("idle");
-                  setMode(item.id);
-                  setOcclusionForced(false);
-                  if (item.id === "recovery") {
-                    setActiveGesture("occlusion");
-                    setSourceKind("replay");
-                    setFrameIndex(Math.floor(replayTimeline.length * 0.5));
-                  }
-                }}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Simulation mode">
+          {(
+            [
+              { id: "filter", label: "1-Euro Filter" },
+              { id: "gate", label: "Contact Gate" },
+              { id: "recovery", label: "Tracking Loss" },
+            ] as const
+          ).map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={mode === item.id ? "btn-primary" : "btn-secondary"}
+              style={{ minHeight: "40px", padding: "0.35rem 0.75rem", fontSize: "0.78rem" }}
+              aria-pressed={mode === item.id}
+              onClick={() => {
+                clearDrillTimers();
+                updateDrillPhase("idle");
+                setMode(item.id);
+                setOcclusionForced(false);
+                if (item.id === "recovery") {
+                  setActiveGesture("occlusion");
+                  setSampleFps(60);
+                  setSourceKind("replay");
+                  setFrameIndex(Math.floor(replayTimeline.length * 0.5));
+                }
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
       </div>
 
       {/* Main grid */}
-      <div className="grid min-w-0 gap-4 p-4 lg:grid-cols-[1.32fr_0.68fr] lg:p-5">
-        {/* Left column: Stage + Replay Transport + 3-Tracker Consequence Strip */}
+      <div className="grid min-w-0 gap-5 p-4 lg:grid-cols-[1.35fr_0.65fr] lg:p-5">
+        {/* Left column: Stage + Replay Transport + Hairline Metric Strip */}
         <div className="min-w-0 space-y-3">
           <div ref={stageRef} className="interactive-stage relative overflow-hidden p-2.5 sm:p-3">
             <canvas
@@ -954,7 +919,7 @@ export function MovementProof({
                 aria-pressed={slowMo}
                 onClick={() => setSlowMo((v) => !v)}
               >
-                0.25× Slow-mo
+                0.25×
               </button>
 
               <div className="flex min-w-[160px] flex-1 items-center gap-2">
@@ -989,8 +954,8 @@ export function MovementProof({
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-[0.7rem] text-[#c7d7cd]">
               <span>
                 {sourceKind === "live"
-                  ? "Live pointer = true hand (tap Play loop for replay)"
-                  : "Drag inside frame anytime to test live"}
+                  ? "Live pointer = true hand"
+                  : "Drag inside frame to test live"}
               </span>
               <span className="flex flex-wrap items-center gap-3">
                 <span>
@@ -1015,119 +980,69 @@ export function MovementProof({
             </div>
           </div>
 
-          {/* 3-Tracker Consequence Strip */}
-          <div
-            className="grid gap-2.5 sm:grid-cols-3"
+          {/* Hairline 3-Tracker Metric Strip */}
+          <dl
+            className="grid gap-3 border-t border-[var(--rule)] pt-3 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[var(--rule)]"
             aria-label="Side-by-side tracker consequences"
           >
-            <div className="rounded-[var(--radius-bezel)] border border-[var(--rule)] bg-[var(--paper)] p-3">
-              <p className="font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[#9c3121]">
-                Raw camera stream
-              </p>
-              <p className="mt-1 font-mono text-sm font-bold tabular-nums text-[var(--ink)]">
+            <div className="sm:pr-3">
+              <dt className="font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[#9c3121]">
+                Raw camera
+              </dt>
+              <dd className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[var(--ink)]">
                 ±{wobbleDisplay} px wobble
-              </p>
-              <p className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
+              </dd>
+              <dd className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
                 {activePhantoms > 0
                   ? `${activePhantoms} phantom guard trigger${activePhantoms === 1 ? "" : "s"}`
-                  : "Unfiltered joint jitter passes straight through"}
-              </p>
+                  : "Unfiltered jitter passes straight through"}
+              </dd>
             </div>
 
-            <div className="rounded-[var(--radius-bezel)] border border-[var(--rule)] bg-[var(--paper)] p-3">
-              <p className="font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[#8a5d08]">
+            <div className="sm:px-3">
+              <dt className="font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[#8a5d08]">
                 Fixed-alpha EMA
-              </p>
-              <p className="mt-1 font-mono text-sm font-bold tabular-nums text-[var(--ink)]">
-                {emaLagMsDisplay} ms behind ({emaLagPxDisplay} px)
-              </p>
-              <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+              </dt>
+              <dd className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[var(--ink)]">
+                {emaLagMsDisplay} ms lag ({emaLagPxDisplay} px)
+              </dd>
+              <dd className="mt-0.5 text-xs text-[var(--ink-muted)]">
                 {emaLagMsDisplay > 35
-                  ? "Rubber-band lag arrives late to fast punches"
-                  : "Steady in guard, waits too long to open up"}
-              </p>
+                  ? "Arrives late on fast punches"
+                  : "Steady in guard, slow to accelerate"}
+              </dd>
             </div>
 
-            <div className="rounded-[var(--radius-bezel)] border border-[var(--forest)]/45 bg-[var(--forest-tint)] p-3">
-              <p className="font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[var(--forest)]">
+            <div className="sm:pl-3">
+              <dt className="font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[var(--forest)]">
                 1-Euro (adaptive)
-              </p>
-              <p className="mt-1 font-mono text-sm font-bold tabular-nums text-[var(--forest)]">
+              </dt>
+              <dd className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[var(--forest)]">
                 ±{smoothWobbleDisplay} px · {smoothLagMsDisplay} ms lag
-              </p>
-              <p className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
+              </dd>
+              <dd className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
                 {mode === "gate"
                   ? `${activeHits} scored · ${activeRejects} slow rejected`
                   : mode === "recovery"
                     ? `${watchdogPhase} · 0 phantom hits`
-                    : `${sampleFps} fps dt-aware adaptive cutoff`}
-              </p>
+                    : `${sampleFps} fps · ${cutoffHz.toFixed(1)} Hz cutoff`}
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
 
-        {/* Right column: Plain-English Narrator + Bandwidth Meter + Presets + Controls */}
-        <div className="flex min-w-0 flex-col justify-between gap-3 border-t border-[var(--rule)] pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
-          <div className="space-y-3">
-            {/* Plain-English Live Narrator */}
-            <div className="rounded-[var(--radius-bezel)] border border-[var(--rule)] bg-[var(--paper)] p-3">
-              <p className="font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[var(--forest)]">
-                What the filter is doing right now
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--ink)]" role="status" aria-live="polite">
-                {narratorText}
-              </p>
-
-              {/* Visual Bandwidth Gauge */}
-              <div className="mt-2.5 border-t border-[var(--rule)] pt-2">
-                <div className="flex items-center justify-between font-mono text-[0.68rem] text-[var(--ink-subtle)]">
-                  <span>Calm (filters wobble)</span>
-                  <span className="font-bold tabular-nums text-[var(--ink)]">
-                    {cutoffHz.toFixed(1)} Hz
-                  </span>
-                  <span>Snappy (0-lag punch)</span>
-                </div>
-                <div
-                  className="mt-1 h-2 w-full overflow-hidden rounded-full bg-[var(--paper-recessed)]"
-                  aria-hidden="true"
-                >
-                  <div
-                    className="h-full rounded-full bg-[var(--forest)] transition-[width] duration-150 ease-out"
-                    style={{ width: `${bandwidthPct}%` }}
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* "Break It" Failure Mode Presets */}
-            <div>
-              <p className="font-mono text-[0.68rem] font-semibold uppercase tracking-wider text-[var(--ink-subtle)]">
-                Try breaking it (presets)
-              </p>
-              <div className="mt-1.5 grid grid-cols-2 gap-1.5">
-                {TUNING_PRESETS.map((preset) => (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    title={preset.detail}
-                    className={activePreset === preset.id ? "btn-primary" : "btn-secondary"}
-                    style={{
-                      minHeight: "40px",
-                      padding: "0.25rem 0.5rem",
-                      fontSize: "0.73rem",
-                      justifyContent: "flex-start",
-                    }}
-                    aria-pressed={activePreset === preset.id}
-                    onClick={() => applyTuningPreset(preset)}
-                  >
-                    {preset.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+        {/* Right column: Live status + Mode controls + Replay selection */}
+        <div className="flex min-w-0 flex-col justify-between gap-4 border-t border-[var(--rule)] pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
+          <div className="space-y-4">
+            <p className="text-xs leading-relaxed text-[var(--ink)]" role="status" aria-live="polite">
+              <span className="font-mono font-bold text-[var(--forest)] tabular-nums">
+                {cutoffHz.toFixed(1)} Hz ·{" "}
+              </span>
+              {narratorText}
+            </p>
 
             {/* Filter Sliders */}
-            <div className="space-y-2 border-t border-[var(--rule)] pt-2.5">
+            <div className="space-y-3 border-t border-[var(--rule)] pt-3">
               <div>
                 <div className="flex items-center justify-between font-mono text-xs text-[var(--ink-muted)]">
                   <label htmlFor={minCutoffId}>Guard steadiness (min cutoff)</label>
@@ -1144,10 +1059,7 @@ export function MovementProof({
                   max={4.0}
                   step={0.2}
                   value={minCutoff}
-                  onChange={(e) => {
-                    setMinCutoff(Number(e.target.value));
-                    setActivePreset("custom");
-                  }}
+                  onChange={(e) => setMinCutoff(Number(e.target.value))}
                   className="mt-1 w-full cursor-pointer accent-[var(--forest)]"
                 />
               </div>
@@ -1168,10 +1080,7 @@ export function MovementProof({
                   max={0.05}
                   step={0.005}
                   value={beta}
-                  onChange={(e) => {
-                    setBeta(Number(e.target.value));
-                    setActivePreset("custom");
-                  }}
+                  onChange={(e) => setBeta(Number(e.target.value))}
                   className="mt-1 w-full cursor-pointer accent-[var(--forest)]"
                 />
               </div>
@@ -1183,7 +1092,7 @@ export function MovementProof({
                       key={lvl}
                       type="button"
                       className={noiseLevel === lvl ? "btn-primary" : "btn-secondary"}
-                      style={{ minHeight: "40px", padding: "0.25rem 0.45rem", fontSize: "0.73rem", flex: 1 }}
+                      style={{ minHeight: "38px", padding: "0.2rem 0.45rem", fontSize: "0.73rem", flex: 1 }}
                       aria-pressed={noiseLevel === lvl}
                       onClick={() => setNoiseLevel(lvl)}
                     >
@@ -1194,7 +1103,7 @@ export function MovementProof({
                 <button
                   type="button"
                   className={showEma ? "btn-primary" : "btn-secondary"}
-                  style={{ minHeight: "40px", padding: "0.25rem 0.6rem", fontSize: "0.73rem" }}
+                  style={{ minHeight: "38px", padding: "0.2rem 0.6rem", fontSize: "0.73rem" }}
                   aria-pressed={showEma}
                   onClick={() => setShowEma((v) => !v)}
                 >
@@ -1205,7 +1114,7 @@ export function MovementProof({
 
             {/* Mode-specific controls */}
             {mode === "gate" && (
-              <div className="space-y-2.5 border-t border-[var(--rule)] pt-2.5">
+              <div className="space-y-3 border-t border-[var(--rule)] pt-3">
                 <div>
                   <div className="flex items-center justify-between font-mono text-xs text-[var(--ink-muted)]">
                     <label htmlFor={thresholdId}>Strike speed gate</label>
@@ -1227,10 +1136,10 @@ export function MovementProof({
                   />
                 </div>
 
-                <div className="rounded-[var(--radius-bezel)] border border-[var(--rule)] bg-[var(--paper-recessed)] p-2.5">
+                <div className="border-t border-[var(--rule)] pt-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <p className="font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[var(--ink)]">
-                      Beat-the-window drill
+                      Timing drill
                     </p>
                     <button
                       type="button"
@@ -1262,7 +1171,7 @@ export function MovementProof({
             )}
 
             {mode === "recovery" && (
-              <div className="space-y-2 border-t border-[var(--rule)] pt-2.5">
+              <div className="space-y-3 border-t border-[var(--rule)] pt-3">
                 <dl className="grid grid-cols-3 divide-x divide-[var(--rule)] border-y border-[var(--rule)] py-2 tabular-nums">
                   <div className="pr-2">
                     <dt className="font-mono text-[0.68rem] text-[var(--ink-subtle)]">Confidence</dt>
@@ -1293,44 +1202,46 @@ export function MovementProof({
                   aria-pressed={occlusionForced}
                   onClick={() => setOcclusionForced((v) => !v)}
                 >
-                  {occlusionForced ? "Restore camera landmarks" : "Force camera occlusion"}
+                  {occlusionForced ? "Restore camera landmarks" : "Simulate occlusion"}
                 </button>
               </div>
             )}
           </div>
 
           {/* Replay Gestures Footer */}
-          <div className="border-t border-[var(--rule)] pt-2.5">
+          <div className="border-t border-[var(--rule)] pt-3">
             <p className="font-mono text-[0.68rem] font-semibold uppercase tracking-wider text-[var(--ink-subtle)]">
-              Looping motion replays
+              Motion replays
             </p>
             <div className="mt-1.5 grid grid-cols-2 gap-1.5">
               {(
                 [
-                  { id: "combo", label: "Jab-cross" },
-                  { id: "guard", label: "Guard jitter" },
-                  { id: "baseball", label: "Baseball swing" },
-                  { id: "occlusion", label: "Occlusion" },
+                  { id: "combo", label: "Jab-cross", gesture: "combo" as PresetGesture, fps: 60 as SampleRateHz },
+                  { id: "baseball", label: "Baseball swing", gesture: "baseball" as PresetGesture, fps: 60 as SampleRateHz },
+                  { id: "throttled", label: "15 fps phone lag", gesture: "combo" as PresetGesture, fps: 15 as SampleRateHz },
+                  { id: "occlusion", label: "Occlusion", gesture: "occlusion" as PresetGesture, fps: 60 as SampleRateHz },
                 ] as const
-              ).map((g) => (
-                <button
-                  key={g.id}
-                  type="button"
-                  className={
-                    sourceKind === "replay" && activeGesture === g.id
-                      ? "btn-primary"
-                      : "btn-secondary"
-                  }
-                  style={{ minHeight: "40px", padding: "0.25rem 0.5rem", fontSize: "0.73rem" }}
-                  aria-pressed={sourceKind === "replay" && activeGesture === g.id}
-                  onClick={() => {
-                    if (g.id === "occlusion") setMode("recovery");
-                    selectReplayGesture(g.id);
-                  }}
-                >
-                  {g.label}
-                </button>
-              ))}
+              ).map((g) => {
+                const active =
+                  sourceKind === "replay" &&
+                  activeGesture === g.gesture &&
+                  (g.id === "throttled" ? sampleFps === 15 : g.id === "combo" ? sampleFps === 60 : true);
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    className={active ? "btn-primary" : "btn-secondary"}
+                    style={{ minHeight: "38px", padding: "0.25rem 0.5rem", fontSize: "0.73rem" }}
+                    aria-pressed={active}
+                    onClick={() => {
+                      if (g.id === "occlusion") setMode("recovery");
+                      selectReplayGesture(g.gesture, g.fps);
+                    }}
+                  >
+                    {g.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

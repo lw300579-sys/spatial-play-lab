@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { BASELINE_SURFACE_BENTO } from "@/data/baseline-media";
-import { licenseBadgeClass } from "./baseline-badge";
 
 export function BaselineSurfaceBento() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -52,16 +51,11 @@ export function BaselineSurfaceBento() {
     >
       <div className="portfolio-container">
         <div className="portfolio-section-heading">
-          <div>
-            <p className="eyebrow text-[var(--forest)]">
-              Baseline OS · Retina UI &amp; comparison kit
-            </p>
-            <h2 id="platform-surfaces-heading" className="mt-2">
-              Specialized surfaces &amp; before/after frames
-            </h2>
-          </div>
+          <h2 id="platform-surfaces-heading">
+            Workspace surfaces &amp; comparison frames
+          </h2>
           <p>
-            Every workspace tab, athlete roster, club edge hub, and 50/50 split banner—inspectable at full resolution.
+            Each tab, player roster, club hub, and split comparison opens at full resolution.
           </p>
         </div>
 
@@ -94,16 +88,11 @@ export function BaselineSurfaceBento() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-4 text-left">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className={licenseBadgeClass(item.license, "light")}>
-                      {item.licenseLabel}
-                    </span>
-                    <span className="font-mono text-[0.7rem] text-[var(--ink-subtle)]">
-                      {item.badge}
-                    </span>
-                  </div>
+                  <span className="font-mono text-[0.7rem] text-[var(--ink-subtle)]">
+                    {item.badge}
+                  </span>
 
-                  <h3 className="mt-2.5 font-display text-lg font-bold leading-snug text-[var(--ink)]">
+                  <h3 className="mt-2 font-display text-lg font-bold leading-snug text-[var(--ink)]">
                     {item.title}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">

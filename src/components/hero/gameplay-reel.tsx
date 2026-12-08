@@ -192,7 +192,6 @@ export function GameplayReel({ game, priority = false }: { game: GameplayCapture
   const activeChapterIndex = playing
     ? game.chapters.reduce((acc, ch, idx) => (currentTime >= ch.time - 0.15 ? idx : acc), 0)
     : -1;
-  const audioLive = playing && !paused && !muted && volume > 0;
 
   return (
     <div className="gameplay-reel">
@@ -250,17 +249,8 @@ export function GameplayReel({ game, priority = false }: { game: GameplayCapture
         <div className="gameplay-meta-row">
           <p className="gameplay-capture tabular-nums">
             {isLiveIphone && <span className="live-dot" aria-hidden="true" />}
-            <span>{game.capture} · {Math.round(safeDuration)} sec</span>
+            <span>{game.capture} · {Math.round(safeDuration)}s</span>
           </p>
-
-          <span className="gameplay-sound-pill" data-active={audioLive ? "true" : "false"}>
-            <span className="audio-eq" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span>{muted ? "Muted" : audioLive ? "Sound live" : "Sound on"}</span>
-          </span>
         </div>
 
         <p className="gameplay-description">{game.description}</p>

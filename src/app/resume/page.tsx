@@ -25,7 +25,7 @@ const projects = [
   {
     title: "Jiku Baseball",
     role: "Game and pose systems",
-    body: "Built a dual Camera + Tap three-inning baseball game with a centered X = 0.00m sweet spot, 3-station swept barrel arc, 16-slot 120Hz latency-compensated coyote buffer, and scaled Rookie–Boss thresholds.",
+    body: "Built a dual Camera + Tap three-inning baseball game with a recentered sweet spot, swept barrel contact, 16-slot 120Hz timing buffer, and scaled Rookie–Boss thresholds.",
     proof: METRICS.resumeHighlights.baseballProof,
   },
   {
@@ -62,8 +62,8 @@ export default function ResumePage() {
               Product engineer / applied computer vision
             </p>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#d7e2db] print:text-[9px]">
-              Browser products where movement becomes input - built for noisy signals, real
-              devices, clear recovery, and evidence that states its limits.
+              Browser products where movement becomes input: built for noisy camera signals,
+              ordinary phones, and clear state recovery.
             </p>
           </div>
         </div>
@@ -109,11 +109,10 @@ export default function ResumePage() {
               WebGL, Python, FastAPI, Playwright, deterministic simulation.
             </p>
           </section>
-          <section className="rounded-[var(--radius-control)] border border-[var(--rule)] bg-[var(--paper-recessed)] p-3">
-            <h2 className="resume-heading text-[var(--forest)]">Current focus</h2>
-            <p className="resume-copy">
-              Available for product engineering and applied computer vision work where software must
-              understand the physical world.
+          <section className="border-t border-[var(--rule)] pt-4 print:pt-3">
+            <h2 className="resume-heading text-[var(--forest)]">Availability</h2>
+            <p className="resume-copy mt-1">
+              Available for product engineering and applied computer vision roles.
             </p>
           </section>
         </aside>
@@ -123,9 +122,9 @@ export default function ResumePage() {
             <h2 className="resume-heading text-[var(--forest)]">
               Selected product work / 2025-2026
             </h2>
-            <div className="mt-3 space-y-4 print:space-y-2.5">
+            <div className="mt-3 divide-y divide-[var(--rule)] border-t border-[var(--rule)] print:mt-2">
               {projects.map((project) => (
-                <article key={project.title} className="border-l-2 border-[var(--forest)] pl-3">
+                <article key={project.title} className="py-3 first:pt-2.5 print:py-2">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="font-display text-xl font-bold print:text-[14px]">
                       {project.title}
@@ -154,11 +153,11 @@ export default function ResumePage() {
 
           <section>
             <h2 className="resume-heading text-[var(--forest)]">Engineering validation snapshot</h2>
-            <dl className="mt-2 grid grid-cols-3 gap-2 tabular-nums">
-              {METRICS.resumeHighlights.snapshotStats.map(([value, label]) => (
+            <dl className="mt-2 grid grid-cols-3 divide-x divide-[var(--rule)] border-y border-[var(--rule)] py-2.5 tabular-nums print:py-2">
+              {METRICS.resumeHighlights.snapshotStats.map(([value, label], idx) => (
                 <div
                   key={label}
-                  className="rounded-[var(--radius-control)] border border-[var(--rule)] bg-[var(--paper)] p-2"
+                  className={idx === 0 ? "pr-3" : idx === 1 ? "px-3" : "pl-3"}
                 >
                   <dd className="font-display text-2xl font-bold print:text-[19px]">{value}</dd>
                   <dt className="font-mono text-[0.58rem] uppercase text-[var(--ink-subtle)] print:text-[7px]">
@@ -168,40 +167,11 @@ export default function ResumePage() {
               ))}
             </dl>
           </section>
-
-          <section>
-            <h2 className="resume-heading text-[var(--forest)]">What I can do for your team</h2>
-            <div className="mt-2 grid gap-2 sm:grid-cols-3 print:grid-cols-3">
-              {[
-                [
-                  "Prototype the hard input",
-                  "Turn gesture, pose, video, or physical motion into a legible interaction loop.",
-                ],
-                [
-                  "Make it trustworthy",
-                  "Design confidence, failure, privacy, and recovery as product states.",
-                ],
-                [
-                  "Ship with evidence",
-                  "Use replay, simulation, browser gates, and honest metrics to protect the journey.",
-                ],
-              ].map(([title, body]) => (
-                <article
-                  key={title}
-                  className="rounded-[var(--radius-control)] border border-[var(--rule)] p-2.5"
-                >
-                  <h3 className="text-sm font-bold print:text-[8.5px]">{title}</h3>
-                  <p className="resume-copy mt-1">{body}</p>
-                </article>
-              ))}
-            </div>
-          </section>
         </div>
       </div>
 
       <footer className="border-t border-[var(--rule)] px-7 py-4 text-center font-mono text-[0.65rem] text-[var(--ink-subtle)] sm:px-10 print:px-9 print:py-2 print:text-[7px]">
-        Engineering metrics, not user-outcome claims. Methods and open evidence gaps:
-        ari-swerdlow.vercel.app/evidence
+        Methods and test gaps: ari-swerdlow.vercel.app/evidence
       </footer>
 
       <nav aria-label="Résumé actions" className="flex justify-center gap-3 px-4 pb-10 print:hidden">

@@ -65,20 +65,15 @@ export function BaselineVideoShowcase() {
     >
       <div className="portfolio-container">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow" style={{ color: "var(--volt)" }}>
-              Baseline OS · Video demonstrations
-            </p>
-            <h2
-              id="baseline-demos-heading"
-              className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl"
-            >
-              Live CV tracking &amp; full platform demos
-            </h2>
-          </div>
+          <h2
+            id="baseline-demos-heading"
+            className="font-display text-3xl font-bold tracking-tight sm:text-4xl"
+          >
+            Live tracking &amp; platform walkthroughs
+          </h2>
           <p className="max-w-md text-sm leading-relaxed text-[#cfdcd3]">
-            Muted H.264 streams with instant poster frames. CC0 hard-court clips anchor public demos;
-            broadcast clay clips are marked as technical examples.
+            CC0 hard-court footage anchors public demos; broadcast clay clips are marked as
+            technical examples.
           </p>
         </div>
 
@@ -94,11 +89,11 @@ export function BaselineVideoShowcase() {
 
         <div className="mt-10 border-t border-white/15 pt-8">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <p className="eyebrow" style={{ color: "var(--volt)" }}>
-              Technical product examples · Broadcast clay-court footage
-            </p>
+            <h3 className="font-display text-xl font-bold text-[#f4f6ec]">
+              Broadcast clay technical examples
+            </h3>
             <p className="font-mono text-xs text-[#c5d6cc]">
-              Evaluation &amp; technical walkthrough clips (not CC0 commercial stock)
+              Evaluation walkthrough clips (not CC0 commercial stock)
             </p>
           </div>
 
@@ -109,18 +104,10 @@ export function BaselineVideoShowcase() {
           </div>
         </div>
 
-        <aside
-          className="mt-8 flex items-start gap-3 rounded-[var(--radius-bezel)] border border-[var(--terracotta)]/45 bg-[#191515] px-4 py-3.5 text-sm leading-relaxed text-[#f2dad5]"
-          aria-label="Evidence and licensing boundary"
-        >
-          <span className="live-dot mt-1.5 shrink-0" aria-hidden="true" />
-          <p>
-            <strong className="font-semibold text-white">Honest evidence &amp; licensing boundary:</strong>{" "}
-            Court wireframe overlays and single-clip image-line registration describe image-space alignment on
-            these recordings—not general tracking accuracy, automated line-calling precision, or calibrated SI speed.
-            CC0 hard-court assets are cleared for public commercial surfaces; clay broadcast clips are shown strictly as technical product examples.
-          </p>
-        </aside>
+        <p className="mt-8 border-t border-white/15 pt-4 font-mono text-xs leading-relaxed text-[#c5d6cc]">
+          Overlays show single-clip image-space alignment on these recordings, not holdout tracking
+          accuracy, automated line-calling precision, or calibrated SI speed.
+        </p>
       </div>
     </section>
   );

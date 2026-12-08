@@ -64,7 +64,7 @@ export function GameMatrix() {
     >
       <div className="portfolio-section-heading">
         <h2 id="directory-heading">Try the products</h2>
-        <p>Play a browser game, practice a sign, or get feedback on your swing.</p>
+        <p>Every shipped demo. Most run on your phone camera; tap mode works on desktop.</p>
       </div>
       <div className="directory-filters" role="group" aria-label="Filter products">
         {filters.map((item) => (

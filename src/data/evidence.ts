@@ -16,21 +16,21 @@ export const publishedBenchmarks = flagshipCaseStudies.flatMap((caseStudy) =>
 export const humanOutcomeGaps = [
   {
     product: "Jiku Boxing & Jiku Fitness",
-    metric: "Post-overhaul high/low guard & KO replay session check",
-    status: "Offline-verified; hardware QA queued",
-    nextSample: "iPhone Safari check on 40 MB build verifying 3s KO replay & poises",
+    metric: "High/low guard transitions and 3s KO replay on phone",
+    status: "Offline-verified; device QA queued",
+    nextSample: "iPhone Safari check on the 40 MB build verifying KO replay and poise states",
   },
   {
     product: "Jiku Tennis",
     metric: "Clay/Grass/Hard surface feel & down-the-line steering on phone",
-    status: "Nov 23 60/60 FPS verified; post-overhaul hardware check queued",
-    nextSample: "Physical iPhone capture reel on Paris Clay & London Grass vs Boss Matt",
+    status: "Nov 23 60/60 FPS verified; multi-surface check queued",
+    nextSample: "iPhone capture on Paris Clay and London Grass vs. Boss Matt",
   },
   {
     product: "Jiku Baseball",
-    metric: "Centered X = 0.00m sweet spot & Rookie–Boss timing feedback",
+    metric: "Recentered sweet spot & Rookie–Boss timing feedback",
     status: "36/36 tests + 250k sim passed; iPhone Sunny reel captured",
-    nextSample: "Physical iPhone check across Rookie Sunny & left/right/Auto stances",
+    nextSample: "iPhone check across Rookie Sunny and left/right/Auto batting stances",
   },
   {
     product: "Baseline OS",
@@ -51,13 +51,13 @@ export const goldenRallyStages = [
     step: "02",
     title: "Calibration",
     requirement: "Court anchors, confidence, player tracks, and visible failure flags on the shared timeline.",
-    status: "Prototype capability",
+    status: "Prototype",
   },
   {
     step: "03",
     title: "Reconstruction",
     requirement: "Synchronized source frames, court coordinates, and a 3D replay that can be scrubbed together.",
-    status: "Prototype capability",
+    status: "Prototype",
   },
   {
     step: "04",
@@ -83,12 +83,12 @@ export const evidenceDownloads = [
   {
     label: "Baseball physical-run record",
     href: "/evidence/baseball-physical-acceptance-template.json",
-    description: "Validator-ready BB01–BB04 record with exact deployment, checkpoints, defects, and pass blockers.",
+    description: "Machine-checkable four-stage record covering deployment, checkpoints, defects, and pass blockers.",
   },
   {
     label: "Baseball observation sheet",
     href: "/evidence/baseball-physical-acceptance-template.csv",
-    description: "Timestamped action-by-action annotation rows for permission, tracking, modes, and thermal evidence.",
+    description: "Timestamped action-by-action annotation rows for permission, tracking, modes, and thermal notes.",
   },
   {
     label: "Usability observation sheet",

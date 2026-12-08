@@ -52,6 +52,7 @@ export function GameCard({
               src={project.preview.src}
               alt={project.preview.alt}
               fill
+              loading="eager"
               sizes={isWideRatio ? "(max-width: 700px) 44vw, 200px" : "(max-width: 700px) 40vw, 172px"}
               className="object-contain"
             />
@@ -66,7 +67,24 @@ export function GameCard({
             <h3>{project.title}</h3>
           </div>
           <p className="project-description">{project.narrative}</p>
-          <p className="project-requirements">{project.requirements}</p>
+          <p className="project-requirements">
+            {project.requirements}
+            {project.id === "jiku-boxing" && (
+              <>
+                {" · "}
+                <TrackedLink
+                  href={JIKU_GLOVEWORK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  eventName="live_product_open"
+                  eventTarget="jiku-glovework"
+                  className="underline underline-offset-4 hover:text-[var(--forest)]"
+                >
+                  Glovework drills
+                </TrackedLink>
+              </>
+            )}
+          </p>
 
           <div className="project-actions">
             {project.liveUrl && (
@@ -80,23 +98,6 @@ export function GameCard({
               >
                 {actionById[project.id] ?? "Open product"}
               </TrackedLink>
-            )}
-            {project.id === "jiku-boxing" && (
-              <>
-                <TrackedLink
-                  href={JIKU_GLOVEWORK_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  eventName="live_product_open"
-                  eventTarget="jiku-glovework"
-                  className="project-subchip"
-                >
-                  Glovework
-                </TrackedLink>
-                <Link href="/work/jiku" className="project-subchip">
-                  Case study
-                </Link>
-              </>
             )}
             {project.liveUrl && project.launchMode === "camera" && (
               <button
@@ -129,55 +130,54 @@ export function GameCard({
 
       <div id={detailsId} hidden={!expanded} className="project-breakdown">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule)] pb-3">
-          <a
-            className="project-capture-link"
-            href={project.preview.src}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View the full-size capture →
-          </a>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              className="project-capture-link"
+              href={project.preview.src}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Full-size capture →
+            </a>
+            {project.id === "jiku-boxing" && (
+              <Link href="/work/jiku" className="project-capture-link">
+                Read case study →
+              </Link>
+            )}
+          </div>
           <span className="font-mono text-xs text-[var(--ink-subtle)]">
-            Last verified {project.lastVerified} · {project.verificationLabel}.{" "}
-            <a href="/evidence">Methods and limitations</a>
+            Verified {project.lastVerified} · {project.verificationLabel}.{" "}
+            <a href="/evidence">Methods &amp; limits</a>
           </span>
         </div>
 
-        {project.id !== "asl-hero" && (
-          <p className="mt-3 text-xs text-[var(--ink-muted)]">{project.privacyNote}</p>
-        )}
+        <div className="project-breakdown-grid">
+          <div>
+            <h4>How it works</h4>
+            <p>{project.spatialMechanics}</p>
+            <ul>
+              {project.challenges.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="project-requirements mt-3">{project.techSpecs.join(" / ")}</p>
+          </div>
 
-        {proof && (
-          <div className="project-breakdown-grid">
+          {proof && (
             <div>
-              <h4>What I built</h4>
-              <p>{proof.built}</p>
-            </div>
-            <div>
-              <h4>What changed</h4>
+              <h4>What changed &amp; verification</h4>
               <p>{proof.changed}</p>
-            </div>
-            <div>
-              <h4>Why it matters</h4>
-              <p>{proof.impact}</p>
+              <p className="mt-2">{proof.impact}</p>
               <ul>
                 {proof.validation.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
+              {project.id !== "asl-hero" && (
+                <p className="mt-3 text-xs text-[var(--ink-subtle)]">{project.privacyNote}</p>
+              )}
             </div>
-          </div>
-        )}
-
-        <div className="mt-4 border-t border-[var(--rule)] pt-4">
-          <h4>Under the hood</h4>
-          <p>{project.spatialMechanics}</p>
-          <ul>
-            {project.challenges.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <p className="project-requirements mt-3">{project.techSpecs.join(" / ")}</p>
+          )}
         </div>
       </div>
 

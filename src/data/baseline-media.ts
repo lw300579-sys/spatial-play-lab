@@ -144,10 +144,10 @@ export const BASELINE_SCREENSHOTS = {
     badge: "2× Retina · 60 fps",
     license: "cc0",
     licenseLabel: "CC0 Public Domain",
-    alt: "Baseline OS workspace playing the 60 fps CC0 hard-court demo beside the Epistemic Gate TIER_1_SELF_SUPERVISED sidebar, Synced Frame Clock, and explicit What This Does Not Claim boundaries.",
-    caption: "Match Workspace (CC0) · Synced 60 fps playback with epistemic gate sidebar",
+    alt: "Baseline OS workspace playing the 60 fps CC0 hard-court demo beside the evidence tier sidebar, Synced Frame Clock, and explicit non-claim boundaries.",
+    caption: "Match Workspace (CC0) · Synced 60 fps playback with evidence sidebar",
     detail:
-      "Retina workspace capture showing Clean Broadcast vs. Annotated Tracking toggles, Synced Frame Clock, and explicit non-claims (no unvalidated SI speed or 3D joint depth from 2D projection).",
+      "Retina workspace capture showing Clean Broadcast vs. Annotated Tracking toggles, Synced Frame Clock, and explicit boundaries on uncalibrated speed or 3D joint depth.",
     stepMeta: {
       stepCode: "02",
       timeLabel: "00:02.0",
@@ -165,14 +165,14 @@ export const BASELINE_SCREENSHOTS = {
     badge: "2× Retina · Matches Hub",
     license: "ui-capture",
     licenseLabel: "Baseline OS UI",
-    alt: "Baseline OS Match Film and Telemetry Catalog showing sport filters, Video Ready and Parquet Ready badges, epistemic tier tags, and the MP4/MOV upload intake panel.",
+    alt: "Baseline OS Match Film and Telemetry Catalog showing sport filters, Video Ready and Parquet Ready badges, evidence tier tags, and the MP4/MOV upload intake panel.",
     caption: "Match Catalog · Sport filters, Video Ready / Parquet Ready badges, and MP4/MOV intake",
     detail:
-      "Multi-sport match library indexing Video Ready and Parquet Ready streams alongside self-serve MP4/MOV upload intake that emits Tier 0 observable coordinates without fabricating uncalibrated SI claims.",
+      "Multi-sport match library indexing Video Ready and Parquet Ready streams alongside self-serve MP4/MOV upload intake that emits observable court coordinates.",
     stepMeta: {
       stepCode: "01",
       timeLabel: "00:00.0",
-      question: "How are matches indexed and uploaded without losing epistemic status?",
+      question: "How are matches indexed and uploaded without losing calibration status?",
     },
   },
   overviewTacticalBoard: {
@@ -187,13 +187,13 @@ export const BASELINE_SCREENSHOTS = {
     license: "ui-capture",
     licenseLabel: "Baseline OS UI",
     alt: "Baseline OS Overview tab showing clickable Shot / Stroke timestamp jump chips above a canonical 23.77m by 10.97m 2D Match Tactical Surface with Near, Far, and Ball markers.",
-    caption: "Overview Tab · Clickable Shot / Stroke chips synced to 23.77m × 10.97m 2D court",
+    caption: "Overview Tab · Clickable stroke chips synced to 23.77m × 10.97m 2D court",
     detail:
-      "Detected rally and Shot / Stroke jump chips synchronized to Near, Far, and Ball positions on canonical court_x (0–23.77m) and court_y (0–10.97m) axes.",
+      "Detected rally and stroke jump chips synchronized to Near, Far, and Ball positions on regulation court X (0–23.77m) and Y (0–10.97m) axes.",
     stepMeta: {
       stepCode: "03",
       timeLabel: "00:04.2",
-      question: "How do coaches jump directly from a detected stroke to canonical court space?",
+      question: "How do coaches jump directly from a detected stroke to regulation court space?",
     },
   },
   parquetInspector: {
@@ -207,10 +207,10 @@ export const BASELINE_SCREENSHOTS = {
     badge: "Tracking Tab · Zstd Parquet",
     license: "ui-capture",
     licenseLabel: "Baseline OS UI",
-    alt: "Baseline OS Tracking tab showing Windowed Parquet Telemetry with 151 frames loaded on demand, Frame Inspector for f0, and Frame-Synced Tactical Court.",
-    caption: "Tracking Tab · Windowed Zstd Parquet Telemetry (151 frames on demand, zero monolithic JSON)",
+    alt: "Baseline OS Tracking tab showing Windowed Parquet Telemetry with 151 frames loaded on demand, Frame Inspector, and Frame-Synced Tactical Court.",
+    caption: "Tracking Tab · Windowed Zstd Parquet Telemetry (151 frames loaded on demand)",
     detail:
-      "Loads windowed Zstd Parquet slices (f0–f150, 151 frames on demand) with per-frame slot coordinates, detection confidence, and film seek controls without loading 36MB monolithic JSON.",
+      "Loads windowed Zstd Parquet slices (151 frames on demand) with per-frame slot coordinates, detection confidence, and film seek controls without loading a 36 MB JSON file.",
     stepMeta: {
       stepCode: "04",
       timeLabel: "00:06.0",
@@ -225,13 +225,13 @@ export const BASELINE_SCREENSHOTS = {
     width: 1024,
     height: 640,
     aspectRatio: "1024/640",
-    badge: "Tactics Tab · Filtered unverified: 0",
+    badge: "Tactics Tab · Grounded SQL",
     license: "ui-capture",
     licenseLabel: "Tier 0 Observable",
-    alt: "Baseline OS Tactics tab showing Ask Your Film natural-language query returning a grounded SQL answer with 6 clickable shot_impact timestamp chips and Filtered unverified: 0.",
-    caption: "Tactics Tab · Grounded SQL Ask Your Film returning 6 clickable [shot_impact] citations",
+    alt: "Baseline OS Tactics tab showing Ask Your Film natural-language query returning a grounded SQL answer with 6 clickable shot impact timestamp chips.",
+    caption: "Tactics Tab · Grounded SQL Ask Your Film returning 6 clickable shot impact citations",
     detail:
-      "Deterministic Ask Your Film query anchored to SQL/Parquet tables (Tier 0 observable, VLM: not_requested, Filtered unverified: 0), returning 6 clickable [shot_impact] frame timestamps.",
+      "Deterministic Ask Your Film query anchored to SQL and Parquet match tables, returning 6 clickable impact timestamps with unverified claims filtered out.",
     stepMeta: {
       stepCode: "05",
       timeLabel: "00:08.5",
@@ -273,7 +273,7 @@ export const BASELINE_SCREENSHOTS = {
     alt: "Baseline OS workspace mid-rally on a broadcast clay court showing cyan court wireframe, Near and Far pose skeletons, yellow ball trail, HUD bar, Synced Frame Clock, and explicit non-claims.",
     caption: "Technical example · Mid-rally clay workspace with burned-in wireframe & Synced Frame Clock",
     detail:
-      "Mid-rally playback view pairing burned-in court geometry, Near/Far pose overlays, ball trail, and HUD readouts with the Synced Frame Clock and epistemic non-claims panel.",
+      "Mid-rally playback view pairing burned-in court geometry, Near/Far pose overlays, ball trail, and HUD readouts with the Synced Frame Clock and calibration boundaries.",
   },
   biomechanicsStrokeDna: {
     id: "biomechanics-stroke-dna",
@@ -283,13 +283,13 @@ export const BASELINE_SCREENSHOTS = {
     width: 1024,
     height: 640,
     aspectRatio: "1024/640",
-    badge: "Biomechanics Tab · 2d_projected",
+    badge: "Biomechanics Tab · 2D Projected",
     license: "ui-capture",
     licenseLabel: "Tier 0 Observable",
-    alt: "Baseline OS Biomechanics tab showing 2d_projected Pose and Kinetic Summary with zero fabricated Z depth, sample joint angles, and contact-aligned technique review disclosures.",
-    caption: "Biomechanics Tab · 2d_projected kinematics with explicit zero-fabricated-Z disclosure",
+    alt: "Baseline OS Biomechanics tab showing 2D projected Pose and Kinetic Summary with zero fabricated Z depth, sample joint angles, and contact-aligned technique review disclosures.",
+    caption: "Biomechanics Tab · 2D projected kinematics with explicit depth-boundary disclosure",
     detail:
-      "Presents 2D projected joint angles (z = 0.0, no fabricated 3D depth or synthetic torque) alongside research_review_only disclosures for contact-aligned technique review.",
+      "Presents 2D projected joint angles without fabricated 3D depth or synthetic torque alongside clear review disclosures for contact-aligned technique checks.",
   },
   playersAthleteOs: {
     id: "players-athlete-os",

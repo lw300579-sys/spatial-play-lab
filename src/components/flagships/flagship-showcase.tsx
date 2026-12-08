@@ -17,28 +17,25 @@ export function FlagshipShowcase() {
         <div className="flagship-grid">
           {flagshipCaseStudies.map((caseStudy) => {
             const capture = getFlagshipGameplay(caseStudy.slug);
-            const stills = capture?.stills ?? [caseStudy.preview];
+            const stills = capture ? capture.stills.slice(0, 2) : [caseStudy.preview];
             const isJiku = caseStudy.slug === "jiku";
             const isBaselineOs = caseStudy.slug === "baseline-os";
 
             return (
               <article
                 key={caseStudy.slug}
-                className={`flagship-article ${capture ? "" : "flagship-article-wide"}`}
+                className="flagship-article"
               >
                 {isBaselineOs ? (
                   <BaselineWipeStage />
                 ) : (
                   <CaptureStage
                     stills={stills}
-                    sizes={capture ? "(max-width: 700px) 78vw, 220px" : "(max-width: 960px) 92vw, 620px"}
+                    sizes="(max-width: 700px) 78vw, 220px"
                     className={`flagship-stage flagship-stage-${caseStudy.slug}`}
                   />
                 )}
                 <div className="flagship-story">
-                  <p className="eyebrow">
-                    {capture?.capture ?? "Spatial Sports OS · Film-anchored telemetry"}
-                  </p>
                   <h3>{caseStudy.title}</h3>
                   <p className="flagship-decision">{caseStudy.leadDecision.title}</p>
                   <p className="flagship-explanation">{caseStudy.leadDecision.explanation}</p>
@@ -51,7 +48,7 @@ export function FlagshipShowcase() {
                       className="btn-primary"
                       aria-label={`Read the case study for ${caseStudy.title}`}
                     >
-                      Read the case study
+                      Read case study
                     </TrackedLink>
                     {caseStudy.liveUrl && (
                       <TrackedLink
@@ -62,7 +59,7 @@ export function FlagshipShowcase() {
                         eventTarget={isJiku ? "jiku-boxing" : caseStudy.productId}
                         className="studio-text-link"
                       >
-                        {isJiku ? "Play Boxing" : `Play ${caseStudy.title}`}
+                        {isJiku ? "Play Boxing" : `Play ${caseStudy.title.replace(/^Jiku /, "")}`}
                       </TrackedLink>
                     )}
                   </div>

@@ -74,7 +74,7 @@ export const OCCLUSION_RECT = {
 export const TUNING_PRESETS = [
   {
     id: "tuned",
-    label: "Tuned (Jiku r23)",
+    label: "Default tuning",
     detail: "Calm guard (1.2 Hz) + instant punch snap (β 0.015)",
     minCutoff: 1.2,
     beta: 0.015,

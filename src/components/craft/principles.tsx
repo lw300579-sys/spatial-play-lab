@@ -2,16 +2,16 @@ import { MovementProof } from "@/components/interactive/movement-proof";
 
 const principles = [
   {
-    title: "Keep the input loop local",
-    body: "The core sports games read pose or hand position in the browser. Boxing can score the first eligible frame without waiting for a server round trip.",
+    title: "Run tracking on the device",
+    body: "Pose and hand tracking stay inside a browser Web Worker. Boxing scores the first deliberate punch frame locally without a server round trip.",
   },
   {
-    title: "Give each action a readable result",
-    body: "Baseball waits for a ready stance before pitching. Boxing keeps guard movement separate from a punch and gives a successful slip a counter window.",
+    title: "Separate intent from jitter",
+    body: "Baseball holds the pitch until the batter settles into a stance. Boxing ignores guard wobble and opens counter windows only on clean slips.",
   },
   {
-    title: "Budget for the player’s phone",
-    body: "Tracking, rendering, and feedback share the same frame budget. I use repeatable motion replays and phone runs to tell which changes help the interaction.",
+    title: "Budget for mid-range phones",
+    body: "Inference, rendering, and feedback share one 16 ms frame budget. Recorded motion replays and real iPhone captures verify every change.",
   },
 ] as const;
 

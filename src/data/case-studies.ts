@@ -34,6 +34,9 @@ export interface FlagshipCaseStudy {
     measuredAt: string;
     method: string;
   }[];
+  problemHeading: string;
+  systemHeading: string;
+  decisionsHeading: string;
   problem: string;
   built: string;
   system: {
@@ -59,12 +62,12 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
     slug: "jiku",
     productId: "jiku-boxing",
     title: "Jiku Boxing",
-    label: "Embodied training",
+    label: "Camera boxing & training",
     thesis: "A standalone camera-controlled boxing game built on the Jiku Fitness pose engine.",
     summary:
-      "Jiku Boxing ships as its own standalone game (with Glovework drills) landing straight on Fight Setup, while sharing the on-device MediaPipe pose worker and recovery architecture with Jiku Fitness (posture assessment, weekly plans, push-ups, and pull-ups). The product work is not just recognizing motion—it is building a session that recovers when tracking gets messy and still gives the athlete a clear beginning, middle, and end.",
+      "Jiku Boxing ships as its own standalone game with Glovework drills, landing straight on Fight Setup while sharing an on-device MediaPipe pose worker and recovery layer with Jiku Fitness (posture assessment, weekly plans, push-ups, and pull-ups). The core problem is keeping sessions coherent when tracking gets noisy, so every round has a clear start, rest, and finish.",
     outcome:
-      "A standalone camera-first boxing arcade and shared training engine with explicit rounds, planned rest, results, tracking-loss recovery, and rep-quality state machines.",
+      "A standalone camera-first boxing arcade and shared training engine with explicit rounds, planned rest, tracking-loss recovery, and timed rep state machines.",
     role:
       "Product design, interaction engineering, pose integration, game systems, and release validation",
     team: "Independent product build",
@@ -100,7 +103,7 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
     liveUrl: JIKU_BOXING_URL,
     technologies: [
       "MediaPipe pose",
-      "Unified LiveGloveTracking",
+      "Unified glove tracking",
       "Three.js",
       "Poise & 2-punch rival combos",
       "90-frame KO Replay",
@@ -112,56 +115,59 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
       METRICS.jikuBoxing.tests,
       METRICS.jikuBoxing.occupancy,
     ],
+    problemHeading: "Pose detection is only half the round.",
+    systemHeading: "How tracking holds up mid-round.",
+    decisionsHeading: "Tradeoffs that shaped the ring.",
     problem:
-      "Camera fitness fails quickly when the product treats pose detection as the whole experience. Real sessions include low-confidence joints, temporary tracking loss, intentional rest, delayed targets, and users who cannot tell whether the game is still running. Those failure states feel like judgment from the product, even when the real problem is a noisy camera pipeline.",
+      "Camera fitness breaks down when an app treats raw pose detection as the entire game. Real rooms bring low-confidence joints, brief occlusion, intentional pauses between combos, and delayed targets. Without explicit session states, noisy frames feel like unfair misses.",
     leadDecision: {
       title: "Score the contact the player sees.",
-      explanation: "I made Boxing score a deliberate punch as soon as the glove crosses an open target on screen. The opponent and gloves still render in 3D. On a slip, the rival’s attack gives way to a brief counter opening.",
-      verification: "The player-approved iPhone build set the feel reference. A controlled replay checked that each glove follows its own wrist through guard, lowering, occlusion, and return, with zero credit for guard movement. The iPhone clip shows a player’s movement, the in-game gloves, and scoring feedback together.",
+      explanation: "Boxing scores a deliberate punch the moment the glove crosses an open target plane on screen, while keeping opponents and gloves in full 3D. Slipping an incoming swing opens a brief counter window.",
+      verification: "The approved iPhone build set the feel baseline. Controlled replays verify each glove tracks its own wrist through guard, lowering, occlusion, and return with zero false credit for guard movement.",
     },
     built:
-      "I separated Jiku Boxing into a direct standalone entry (jiku-boxing.vercel.app) landing straight on Fight Setup alongside Glovework drills, while sharing the MediaPipe pose worker and recovery layer with Jiku Fitness. Target phrases use a liveness watchdog rather than one fragile timer chain, and Fitness push-up/pull-up machines pair timed phases with confidence gates.",
+      "I split Jiku Boxing into a standalone entry landing directly on Fight Setup alongside Glovework drills, sharing the MediaPipe pose worker and recovery layer with Jiku Fitness. Target queues use a liveness watchdog rather than brittle timers, while Fitness push-up and pull-up drills pair timed phases with confidence gates.",
     system: [
       {
         step: "01",
-        title: "Establish a trustworthy body signal",
+        title: "Treat landmark confidence as product state",
         body:
-          "Pose confidence, landmark freshness, and tracking loss are treated as product state. The athlete receives a recoverable pause instead of an unexplained miss.",
+          "Pose confidence, landmark freshness, and occlusion drive explicit UI states. Low confidence pauses cleanly and resumes when tracking returns.",
       },
       {
         step: "02",
-        title: "Separate rhythm from recovery",
+        title: "Separate workout rhythm from queue stalls",
         body:
-          "Intentional spaces between combinations remain part of the workout rhythm. A separate watchdog intervenes only when the phrase queue has actually stalled.",
+          "Intentional rests between combinations stay intact while a separate watchdog repairs genuinely stalled target queues.",
       },
       {
         step: "03",
-        title: "Make every round legible",
+        title: "Make every round transition explicit",
         body:
-          "Round, rest, completion, and results are explicit transitions. Finishing the final round cannot leave the athlete in a visually frozen arena.",
+          "Round start, rest, completion, and scorecards use explicit state transitions so a finished round never stalls the arena.",
       },
       {
         step: "04",
-        title: "Count movement quality, not an angle",
+        title: "Measure full movement quality",
         body:
-          "Rep state machines use body alignment, confidence, phase timing, range, and tracking recovery to distinguish complete, partial, and unverified movement.",
+          "Rep machines combine body alignment, confidence, phase timing, and range of motion to separate complete reps from partials.",
       },
     ],
     decisions: [
       {
         title: "Recovery is part of game feel",
         body:
-          "A watchdog should repair a genuine stall without deleting the quiet beats that make combinations readable.",
+          "A watchdog repairs real stalls without erasing the quiet beats that give combinations rhythm.",
       },
       {
         title: "Time beats frame counts",
         body:
-          "Phase dwell is measured in milliseconds so a rep means the same thing on a slow phone and a fast one.",
+          "Phase dwell is measured in milliseconds so a rep feels identical on a 15 fps phone and a 60 fps desktop.",
       },
       {
-        title: "Uncertain input stays uncertain",
+        title: "Keep uncertain input ungraded",
         body:
-          "Low-confidence landmarks pause or downgrade the judgment instead of being promoted into a successful rep.",
+          "Low-confidence landmarks pause or downgrade the judgment until the player is clearly back in frame.",
       },
     ],
     limitations: [
@@ -239,40 +245,43 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
       verification:
         "Nov 23 on-device iPhone telemetry confirmed locked 60/60 FPS at 17.0ms p95 with 0 hitches; 169/169 Vitest cases verify Magnus math, portrait clamping, surface trajectories, and Boss Matt's 4-shot circular tracker; the Dec 5 iPhone clip captures warm-up graduation, drop shots, and 92 mph topspin.",
     },
+    problemHeading: "Why mobile AR tennis usually feels floaty.",
+    systemHeading: "From wrist motion to court bounce.",
+    decisionsHeading: "Physics and framing calls.",
     problem:
-      "Mobile AR tennis feels floaty when ball physics clamps heavy spin, bounces balls off narrow phone bezels, or ignores where the player timed contact relative to the body.",
+      "Mobile AR tennis feels floaty when ball physics clamps heavy spin, bounces balls off narrow phone bezels, or ignores where the player timed contact relative to their body.",
     built:
-      "I wired computeBallisticVel for spinX across [-1.5, 5.0], clamped Endless/Gauntlet/Ghost shots inside portrait frustums, scaled segmentation freshness to 8x pose frame cadence (min 350ms), tightened stationary blocks to 0.28x radius capped at GOOD, and built a zero-GC AdaptiveShotTracker for Boss Matt.",
+      "I opened up lateral Magnus spin ranges, clamped Endless, Gauntlet, and Ghost targets inside portrait viewports, scaled body segmentation to pose cadence, tightened stationary blocks to 28% racket radius capped at GOOD, and built a 4-shot ring buffer for Boss Matt.",
     system: [
       {
         step: "01",
         title: "Keep render and pose decoupled at 60/60 FPS",
-        body: "Pose inference and body segmentation run in Web Workers while the R3F court steps physics in fixed 1/120s increments with zero per-frame allocations.",
+        body: "Pose inference and body segmentation run in Web Workers while the 3D court steps physics in fixed 1/120s increments with zero per-frame allocations.",
       },
       {
         step: "02",
-        title: "Translate real timing into court geometry",
-        body: "computeGroundstrokeAimVx maps early timing01 cross-court and crosses zero smoothly for down-the-line strikes, while computeVerticalAssistVy caps assist velocity at +/-6.0 m/s.",
+        title: "Translate swing timing into court geometry",
+        body: "Early timing angles shots cross-court, passing smoothly through zero for down-the-line strikes while capping vertical assist cleanly.",
       },
       {
         step: "03",
         title: "Differentiate venue surfaces",
-        body: "Paris Clay (0.82 restitution, 0.80 paceRetention, 1.25x spin kick) and London Grass (0.67 restitution, 1.00 paceRetention) alter both live bounces and AI prediction.",
+        body: "Paris Clay (0.82 restitution, 1.25x spin kick) and London Grass (0.67 restitution, full pace retention) reshape both live bounces and AI prediction.",
       },
       {
         step: "04",
         title: "Adapt to player habits",
-        body: "Boss Matt records your last 4 placements into a fixed-size Float32Array ring buffer, shading his split-step recovery toward your favored corner and attacking open space.",
+        body: "Boss Matt stores your last 4 placements in a fixed ring buffer, shading his split-step recovery toward your favored corner and attacking open space.",
       },
     ],
     decisions: [
       {
         title: "Keep portrait phones inside the bezels",
-        body: "Clamping Endless, Gauntlet, and Ghost lateral targets to [-0.78, +0.78] when viewport aspect < 0.7 ensures every ball stays trackable on a handheld iPhone.",
+        body: "Clamping lateral targets inside narrow portrait viewports ensures every incoming ball stays trackable on a handheld iPhone.",
       },
       {
         title: "Require motion for winners",
-        body: "Shrinking stationary sweetSpotBlock from 0.62 to 0.28x racket radius capped at GOOD prevents statue blocking while keeping emergency saves fair.",
+        body: "Shrinking stationary blocks to 0.28x racket radius capped at GOOD stops statue blocking while keeping emergency saves fair.",
       },
       {
         title: "Guard mid-match resume",
@@ -350,51 +359,54 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
       METRICS.arBaseball.innings,
       METRICS.arBaseball.tests,
     ],
+    problemHeading: "Separating a real swing from camera noise.",
+    systemHeading: "From ready stance to three full innings.",
+    decisionsHeading: "Keeping contact fair.",
     problem:
-      "A pose-driven bat can look convincing while responding to the wrong signal. The first implementation smoothed motion so aggressively that real swings nearly disappeared, and render-frame duplication made the detector reason about stale input. A stationary or jittering bat could be easier to recognize than the committed motion the player intended.",
+      "A pose-driven bat can look convincing while reacting to the wrong signal. Early smoothing hid quick swings, while duplicated render frames fed stale timestamps into the detector—making jitter almost as easy to score as a real swing.",
     built:
-      "I moved detection onto fresh camera inference frames, corrected the timestamp units, combined wrist and grip tracking for occlusion resilience, and added explicit T-pose calibration, dominant-hand selection, camera retry, and tracking-loss recovery before competitive pitches begin. Contact now considers body-normalized velocity and a coherent path instead of a single noisy threshold.",
+      "I tied swing detection directly to fresh camera inference frames, combined wrist and grip tracking for occlusion resilience, and added T-pose calibration, handedness selection, and tracking recovery before live pitches begin. Contact now checks body-normalized velocity and a coherent path.",
     system: [
       {
         step: "01",
-        title: "Calibrate the person, not the room",
+        title: "Calibrate the player before the first pitch",
         body:
-          "A clean T-pose establishes body scale, reach, dominant hand, and readiness before a live pitch is released; a timed fallback is labeled as a default profile rather than measured calibration.",
+          "A brief T-pose captures body scale, reach, and dominant hand before a pitch is thrown; timed fallbacks use an explicit default profile.",
       },
       {
         step: "02",
-        title: "Track a resilient two-hand signal",
+        title: "Track a resilient two-hand grip",
         body:
-          "Multiple wrist and grip estimates reduce the chance that one occluded joint freezes the bat or turns noise into intent.",
+          "Combining wrist and grip estimates prevents a single occluded joint from freezing the bat or firing on jitter.",
       },
       {
         step: "03",
-        title: "Recognize a path, not a spike",
+        title: "Require a committed swing path",
         body:
-          "Fresh inference timestamps, normalized velocity, direction, and coherent travel establish that the player committed to a swing.",
+          "Fresh inference timestamps, body-normalized speed, and coherent travel confirm the player actually swung.",
       },
       {
         step: "04",
-        title: "Carry contact through a whole game",
+        title: "Play out a full three-inning game",
         body:
-          "Seeded rules turn timing and placement into fielding, runners, runs, rival pressure, and a deterministic ending.",
+          "Seeded rules turn contact timing and exit angle into fielding plays, runners, rival runs, and a deterministic finish.",
       },
     ],
     decisions: [
       {
         title: "Pitches wait for readiness",
         body:
-          "The pitcher does not begin simply because the page loaded. Camera, pose, calibration, and the swing system must all be ready.",
+          "The pitcher holds until the camera, pose worker, calibration, and swing detector are all ready.",
       },
       {
         title: "Forgiveness is bounded",
         body:
-          "Contact assists timing without allowing a stationary bat or incoherent camera jitter to produce a hit.",
+          "Timing forgiveness helps real swings connect cleanly while guaranteeing 0% hits from stationary camera jitter.",
       },
       {
         title: "Simulation protects the loop",
         body:
-          "Seeded outcomes make rare state-machine failures reproducible and expose distributions that a few manual at-bats would miss.",
+          "250,000 seeded games expose rare state-machine bugs and validate difficulty scaling across Rookie to Boss.",
       },
     ],
     limitations: [
@@ -404,7 +416,7 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
       "Fielding and replay cameras can make cause-and-effect clearer after very large contact.",
     ],
     nextMove:
-      "Run the BB01–BB04 physical-device protocol across handedness and room setups, then use measured onset latency, sustained frame time, recovery behavior, and thermal evidence to choose the next tuning or code-splitting change.",
+      "Run the four-stage physical-device checklist across handedness and room lighting, then tune onset latency and code splitting from measured device numbers.",
   },
   {
     slug: "baseline-os",
@@ -462,58 +474,61 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
       METRICS.baselineOs.timelineFrames,
       METRICS.baselineOs.sharedTimeline,
     ],
+    problemHeading: "Match video is easy to watch and hard to measure.",
+    systemHeading: "How video turns into queryable match data.",
+    decisionsHeading: "Architecture tradeoffs.",
     problem:
-      "Match footage is easy to watch and hard to audit. Moving cameras distort pixel distances, monolithic JSON tracking dumps stall browser scrubbing, and opaque AI summaries invent tactical claims that cannot be traced back to the film.",
+      "Moving cameras distort pixel distances, giant JSON tracking dumps freeze browser scrubbing, and opaque AI summaries invent tactical claims that cannot be traced back to the film.",
     built:
-      "I built Baseline OS around strict epistemic boundaries: observable CV overlays (ITF court wireframe, WASB ball trail, Near/Far pose skeletons, and Court Radar), on-demand 151-frame Zstd Parquet slices, deterministic Ask Your Film SQL queries with zero unverified claims, 2d_projected kinematics disclosures, HMAC-SHA256 signed export bundles, cross-match player identity, and RTSP/QR club edge provisioning.",
+      "I built Baseline OS around clear data boundaries: observable CV overlays (court wireframe, ball trail, player pose skeletons, and Court Radar), on-demand 151-frame Zstd Parquet slices, deterministic SQL queries with zero unverified claims, 2D projected kinematics disclosures, HMAC-SHA256 signed export bundles, cross-match player identity, and RTSP edge provisioning.",
     system: [
       {
         step: "01",
-        title: "Register the court and label uncertainty",
+        title: "Register the court and mark uncertainty",
         body:
-          "Visible court lines anchor an ITF court wireframe to regulation 23.77m × 10.97m geometry, while the workspace surfaces Tier 0 observable and Tier 1 self-supervised boundaries alongside explicit non-claims.",
+          "Visible lines lock a regulation 23.77m × 10.97m wireframe onto the court while the sidebar separates direct observations from self-supervised model outputs.",
       },
       {
         step: "02",
-        title: "Stream windowed Parquet instead of giant JSON",
+        title: "Load windowed Parquet on demand",
         body:
-          "Tracked Near, Far, and ball observations live in Zstd-compressed Parquet windows loaded on demand (151 frames per slice), keeping frame-by-frame inspection responsive in the browser.",
+          "Near, Far, and ball coordinates live in 151-frame Zstd Parquet slices loaded on demand, keeping frame-by-frame inspection fast in the browser.",
       },
       {
         step: "03",
         title: "Query film with grounded SQL citations",
         body:
-          "Ask Your Film executes deterministic queries against indexed match tables and returns clickable [shot_impact] frame timestamps with Filtered unverified: 0.",
+          "Ask Your Film executes deterministic queries against indexed match tables and returns clickable shot-impact timestamps with unverified claims filtered out.",
       },
       {
         step: "04",
         title: "Export verifiable match provenance",
         body:
-          "Every match dossier can be exported as a standalone HTML report alongside Signed Parquet/JSON artifacts sealed by a canonical SHA-256 digest and HMAC-SHA256 manifest.",
+          "Match dossiers export as standalone HTML reports paired with Parquet/JSON bundles sealed by SHA-256 digests and an HMAC-SHA256 manifest.",
       },
     ],
     decisions: [
       {
-        title: "Epistemic tiers belong in the UI",
+        title: "Put confidence boundaries in the UI",
         body:
-          "Tier 0 observable coordinates and Tier 1 self-supervised representations are labeled explicitly alongside What This Does Not Claim—never disguised as automated line-calling or calibrated 3D force.",
+          "Observable court coordinates and model estimates are labeled separately alongside explicit non-claims, never disguised as automated line-calling or 3D force.",
       },
       {
         title: "Columnar windows beat monolithic dumps",
         body:
-          "Serving Zstd Parquet frame slices on demand keeps scrubbing and the Frame Inspector fast without pulling tens of megabytes of JSON into memory.",
+          "Fetching Zstd Parquet frame slices on demand keeps scrubbing and the Frame Inspector smooth without pulling 36 MB JSON blobs into browser memory.",
       },
       {
         title: "Every claim ends at a frame timestamp",
         body:
-          "Ask Your Film and Shot / Stroke chips jump directly to the exact video frame and 23.77m × 10.97m tactical position so a coach can verify the clip before acting.",
+          "Ask Your Film and stroke chips jump straight to the exact video frame and 23.77m × 10.97m court position so a coach can check the clip first.",
       },
     ],
     limitations: [
-      "Visual overlays and single-clip court line registration do not establish general tracking accuracy or automated line-calling precision across unseen courts.",
-      "Pose kinematics in the current workspace are 2d_projected (z = 0.0, research_review_only); world-grounded 3D skeletal lift requires independent validation.",
+      "Single-clip court wireframe registration shows image-space alignment on these recordings, not general tracking accuracy across unseen courts.",
+      "Workspace pose kinematics are 2D projected for technique review only; world-grounded 3D skeletal lift requires separate validation.",
       "Uncalibrated player and ball speeds remain labeled provisional outside cleared physical holdout windows.",
-      "Broadcast clay-court clips shown in the walkthrough are technical product examples only; public commercial hero surfaces use CC0 hard-court footage.",
+      "Broadcast clay clips are shown strictly as technical examples; public commercial hero surfaces use CC0 hard-court footage.",
     ],
     nextMove:
       "Complete independent physical-holdout evaluation for SI speed and world-grounded 3D lift while keeping every unverified layer clearly gated inside Baseline OS.",

@@ -80,10 +80,10 @@ export interface ProjectProof {
 export const SITE = {
   name: "Ari Swerdlow",
   shortName: "AS",
-  tagline: "Camera-first products powered by movement",
+  tagline: "Camera-first games, training tools, and match analysis",
   email: "aswerd2@gmail.com",
   currentFocus:
-    "Available for product engineering and applied computer vision work where software has to understand the physical world.",
+    "Available for product engineering and applied computer vision roles.",
   socials: [
     { label: "X", href: "https://x.com/2Swerdy" },
     {
@@ -98,19 +98,19 @@ export const projectGroups: ProjectGroup[] = [
     id: "camera-play",
     label: "Camera sports & play",
     description:
-      "Browser AR and court-side coaching where your body drives the session.",
+      "Browser AR and court-side coaching driven by body movement.",
   },
   {
     id: "hands-learn",
     label: "Hands & language",
     description:
-      "Computer vision that checks handshape and motion for learning, not sport.",
+      "Computer vision checking handshape and motion for ASL lessons.",
   },
   {
     id: "browser-arcade",
     label: "Browser arcade",
     description:
-      "Desktop-friendly games that do not need a camera. Still built for feel and timing.",
+      "Desktop-friendly arcade timing games with no camera required.",
   },
 ];
 
@@ -118,74 +118,74 @@ export const projectGroups: ProjectGroup[] = [
 export const projectProofById: Record<string, ProjectProof> = {
   "jiku-tennis": {
     built:
-      "Body-tracked browser tennis with Clay, Grass, and Hard surface physics, signed down-the-line steering, and adaptive Boss Matt AI.",
+      "3D browser tennis with Clay, Grass, and Hard surface physics, timing-based shot placement, and adaptive Boss Matt AI.",
     changed:
-      "Unclamped Magnus spin compensation, added portrait frustum clamping, dynamic 8x segmentation freshness, signed down-the-line timing, and venue bounce physics.",
+      "Removed spin clamping on topspin and slice, added portrait bezel clamping, dynamic segmentation cadence, and surface-specific bounce physics.",
     impact:
-      "Measured 60/60 FPS (17.0ms p95, 0 hitches) on physical iPhone hardware; 166/166 automated Vitest cases verify every trajectory and AI branch.",
-    validation: [METRICS.catalogCounts.tennisTests, "60/60 FPS · 17.0ms p95", "Clay/Grass/Hard surfaces"],
+      "Runs at a locked 60 FPS (17.0ms p95, 0 hitches) on physical iPhone hardware, with 169 automated tests covering trajectories and AI branches.",
+    validation: [METRICS.catalogCounts.tennisTests, "60/60 FPS · 17.0ms p95", "Clay, Grass, and Hard surfaces"],
   },
   "jiku-boxing": {
     built:
-      "A standalone camera-controlled boxing game landing directly on Fight Setup alongside Glovework drills, sharing the pose/camera worker layer with Jiku Fitness.",
+      "A standalone camera-controlled boxing game launching straight into Fight Setup alongside Glovework drills, sharing the pose worker with Jiku Fitness.",
     changed:
-      "Unified cosmetic reach inside LiveGloveTracking, reduced standalone dist/ from 235 MB to 40 MB, and added high/low guard rotation, poise/daze, 2-punch combos, and 3s KO replay.",
+      "Unified glove reach tracking, cut standalone bundle size from 235 MB to 40 MB, and added high/low guard rotation, poise breaks, 2-punch combos, and 3-second KO replays.",
     impact:
-      "Preserves r23 continuous 1:1 glove feel and zero-dwell double-jab recall across 464/464 automated tests and 23/23 standalone service tests.",
-    validation: ["464/464 automated tests", "235 MB → 40 MB standalone dist", "r23 iPhone feel preserved"],
+      "Keeps continuous 1:1 wrist tracking and instant double-jab recall across 468 automated tests and 23 standalone service tests.",
+    validation: ["468 automated tests", "235 MB → 40 MB standalone build", "Continuous 1:1 wrist tracking"],
   },
   "jiku-fitness": {
     built:
-      "A camera training system for posture assessment, weekly programming, push-ups, and pull-ups, sharing its on-device MediaPipe pose worker with standalone Jiku Boxing.",
+      "A browser trainer for posture assessment, weekly programming, push-ups, and pull-ups, sharing an on-device pose worker with Jiku Boxing.",
     changed:
-      "Assessment, Plan & history, timed rep phases, full-body confidence gates, and tracking-loss recovery were rebuilt around explicit legible states.",
+      "Rebuilt posture assessment, weekly plans, timed rep phases, confidence gates, and tracking-loss recovery around clear session states.",
     impact:
-      "A lost landmark or finished set no longer leaves the athlete guessing whether the session is still running.",
+      "A dropped landmark or finished set pauses cleanly so the athlete always knows whether the workout is active.",
     validation: [METRICS.catalogCounts.fitnessQuickScan, "Timed rep phases", "Tracking-loss recovery"],
   },
   "form-pickleball": {
     built:
-      "Side-view biomechanics coaching and endline court analysis with shot events, debriefs, player DNA, and drill recommendations.",
+      "Side-view biomechanics coaching and endline court analysis with shot events, debriefs, and drill recommendations.",
     changed:
-      "Capture modes, shot types, metrics, debrief coverage, and the new wall-target workflow now share complete typed mappings.",
+      "Unified capture modes, shot types, metrics, debrief coverage, and the wall-target workflow onto shared typed mappings.",
     impact:
-      "Every supported workflow reaches a useful explanation instead of dropping data between capture and coaching.",
+      "Every supported capture angle reaches a complete coaching debrief without dropping shot data between stages.",
     validation: [METRICS.catalogCounts.formTests, METRICS.catalogCounts.formE2E, "Mode-aware analysis"],
   },
   "ar-baseball": {
     built:
-      "A dual Camera + Tap three-inning baseball game with pitching, 3-station swept barrel contact, runners, fielding outcomes, and Boss Matt.",
+      "A dual Camera and Tap three-inning baseball game with pitching, swept barrel contact, fielding outcomes, and Boss Matt.",
     changed:
-      "Recentered the bat sweet spot onto X = 0.00m, added a 16-slot 120Hz latency-compensated coyote buffer, lowered Rookie Sunny thresholds, and added Early/Late timing feedback.",
+      "Recentered the bat sweet spot, added a 16-slot 120Hz timing buffer, tuned Rookie Sunny difficulty, and added Early/Late swing cues.",
     impact:
-      "Dead-center swings grade PERFECT (29 deg launches) with 0% stationary false positives across 250k simulated at-bats while Rookie–Boss difficulty scales smoothly.",
-    validation: ["34/34 source tests", "250k seeded outcomes", "3-inning + extras rules"],
+      "Square swings grade PERFECT (29-degree launches) with 0% stationary false hits across 250k simulated at-bats.",
+    validation: ["36/36 source tests", "250k seeded outcomes", "Full 3-inning rules"],
   },
   "ar-slicer": {
     built:
-      "A hand-tracked slicing game with combos, bombs, particle feedback, daily challenges, and on-device vision.",
+      "A hand-tracked slicing game with combos, bombs, particle breakups, and on-device vision.",
     changed:
-      "The camera is isolated from WebGL, startup and stream interruptions recover cleanly, and quality now steps down under sustained load.",
+      "Isolated the camera feed from WebGL, added clean stream recovery, and stepped visual quality down automatically under load.",
     impact:
-      "A renderer or model problem can no longer silently replace the player with a black screen.",
-    validation: [METRICS.catalogCounts.slicerTests, "Independent camera layer", "Bounded settlement"],
+      "A renderer or model hiccup can no longer leave the player staring at a blank screen.",
+    validation: [METRICS.catalogCounts.slicerTests, "Isolated camera layer", "Bounded recovery"],
   },
   "asl-hero": {
     built:
-      "A paced ASL lesson loop that evaluates handshape and motion with geometric rules plus a learned-model fallback.",
+      "A paced ASL lesson loop that scores handshape and motion with geometric rules and a learned fallback model.",
     changed:
-      "MediaPipe and ONNX assets are self-hosted, and the lesson, server-inference, and final decision paths are exercised together.",
+      "Self-hosted MediaPipe and ONNX runtimes and tested the lesson, server-inference, and final decision paths together.",
     impact:
-      "Core lessons no longer depend on a third-party runtime CDN, making repeat sessions faster and more dependable.",
-    validation: [METRICS.catalogCounts.aslGestures, METRICS.catalogCounts.aslReplays, "Decision-path tests"],
+      "Core lessons load locally with zero third-party runtime CDN dependency, making repeat practice faster and more reliable.",
+    validation: [METRICS.catalogCounts.aslGestures, METRICS.catalogCounts.aslReplays, "End-to-end decision tests"],
   },
   "arcade-runner": {
     built:
-      "A one-input arcade runner with procedural courses, unlockable skins, replay data, and shareable ghost challenges.",
+      "A one-input arcade runner with procedural courses, skins, replays, and shareable ghost challenges.",
     changed:
-      "Course generation is seeded and pure, render-time randomness is gone, and death, restart, and frame-loop state are guarded.",
+      "Made course generation pure and deterministic, removed render-time randomness, and guarded death and restart states.",
     impact:
-      "The same seed now means the same course, so scores and ghost races can be compared fairly.",
+      "Identical seeds produce identical courses, making scores and ghost races directly comparable.",
     validation: [METRICS.catalogCounts.orbitapSeeds, METRICS.catalogCounts.orbitapRng, "Lint + production build"],
   },
 };
@@ -326,7 +326,7 @@ export const matrixGames: PortfolioProject[] = [
     narrative:
       "A pickleball coach that reads your swing from court video and turns it into clear, useful feedback. Use a side view to work on form or an endline view to study placement.",
     spatialMechanics:
-      "Two capture modes share the same pipeline: Decision mode for side-angle pose coaching, and Court Cam from the endline. Background subtraction, object detection, and audio fusion pin swing events to wrist velocity peaks, then place trajectories on a court model for heatmaps that map to real space instead of abstract joint charts.",
+      "Two capture modes share one pipeline: Decision mode for side-angle pose coaching, and Court Cam from the endline. Background subtraction, object detection, and audio fusion pin swing events to wrist velocity peaks, placing trajectories directly on a 2D court map.",
     challenges: [
       "Fusing pose + YOLO + audio for exact swing event timing",
       "Dual-mode capture (Decision vs Court Cam) without UX thrash",
@@ -378,7 +378,7 @@ export const matrixGames: PortfolioProject[] = [
     availabilityLabel: "Live demo · best on phone",
     privacyNote: "Pose inference runs in the browser; the core batting loop does not require uploading camera frames.",
     lastVerified: "2026-12-06",
-    verificationLabel: "36/36 tests + 250k sim verified (X = 0.00m sweet spot, 0% stationary hits) + iPhone reel",
+    verificationLabel: "36/36 tests + 250k sim verified (recentered sweet spot, 0% stationary hits) + iPhone reel",
     techSpecs: [
       "React-Three-Fiber",
       "Custom 120Hz Ballistics & Swept Arc",
@@ -447,7 +447,7 @@ export const matrixGames: PortfolioProject[] = [
     narrative:
       "Watch a sign guide, then practice the handshape and motion with your camera. You can open the guide while the camera is getting ready.",
     spatialMechanics:
-      "A geometric template engine scores 3D handshapes and motion paths first, including awkward cases like reverse-axis paths, depth squashing, and wrist gaps. When templates are uncertain, a 400-class ONNX WLASL model acts as fallback. Failed attempts flow into Firestore telemetry so hitboxes get tighter over time instead of staying frozen to the first draft.",
+      "A geometric template engine scores 3D handshapes and motion paths first, catching reverse-axis paths, depth squashing, and wrist gaps. When templates are uncertain, a 400-class ONNX WLASL model acts as fallback, and failed attempts feed telemetry to tighten hitboxes.",
     challenges: [
       "Geometric templates vs. ML fallback without false rejects",
       "Depth squashing & wrist-gap edge cases in real rooms",
@@ -527,37 +527,37 @@ export const caseStudies: PortfolioProject[] = [
     narrative:
       "I built a sports analysis system that turns ordinary match footage into a measured, searchable 3D record of what happened on the court. It is designed to give coaches useful spatial and tactical answers without asking an athlete to wear a sensor or a team to install a special camera rig.",
     spatialMechanics:
-      "Broadcast video is easy to watch and surprisingly hard to measure. The camera moves, the zoom changes, players overlap, and a few pixels near the far baseline represent a very different real distance than the same pixels near the camera. I wanted to turn that moving picture into a stable model of the point: where every athlete was, how far they moved, which space was open, and what options were available next.\n\nThe system rebuilds the court beneath the video, projects tracked movement into real court coordinates, and keeps the video, data, and 3D replay synchronized on one timeline. Instead of only reporting that a player hit a forehand, it can show the movement that created the forehand, the recovery that followed it, and the next decision that recovery made possible—or took away.",
+      "Broadcast video is easy to watch and hard to measure. Cameras pan and zoom, players cross paths, and pixels near the far baseline cover far more real court distance than pixels near the lens. Reconstructing court geometry beneath the video lets tracked movement live in real meters.\n\nThe workspace keeps source film, court coordinates, metrics, and 3D replay locked to one timeline so a coach can inspect the positioning that created a forehand, the recovery step, and the open court angles.",
     caseStudySections: [
       {
         step: "01",
         title: "Start with footage teams already have",
         body:
-          "The input can be a normal HD or 4K broadcast feed. The pipeline finds the court, players, ball, and body landmarks frame by frame. There is no wearable setup and no requirement to film the match again from a fixed research camera.",
+          "Input can be an ordinary HD or 4K broadcast feed. The pipeline detects court lines, players, ball, and pose frame by frame with no wearables or fixed research cameras.",
       },
       {
         step: "02",
         title: "Hold the court still while the camera moves",
         body:
-          "Court lines become the measuring frame. When the broadcast camera pans, tilts, or zooms, the system continually re-locks the image to known court geometry. That converts screen pixels into real positions and distances instead of treating the television frame as a flat map.",
+          "Visible court lines act as a continuous calibration frame. As the broadcast camera pans or zooms, homography locks screen pixels back into regulation court meters.",
       },
       {
         step: "03",
         title: "Turn movement into usable measurements",
         body:
-          "Once the geometry is stable, each player path can be measured in court space. The timeline surfaces distance covered, acceleration, recovery time, spacing, workload, and repeated movement patterns. A coach can move from a broad match view down to the exact frames behind one difficult recovery.",
+          "With court geometry stabilized, each player path yields distance covered, acceleration, recovery time, and spacing across the match.",
       },
       {
         step: "04",
-        title: "Replay the decision, not just the shot",
+        title: "Replay tactical choices in 3D",
         body:
-          "A synchronized Three.js court recreates the point in 3D. It shows the position a player actually chose, a stronger recovery position based on the available angles, and a range of likely next shots. The prediction is presented as a set of possibilities—not a fake claim that sport has one certain answer.",
+          "A synchronized Three.js court compares where a player recovered with the angle-of-bisection position and shows a distribution of likely next shots.",
       },
       {
         step: "05",
-        title: "Find the pattern and share the evidence",
+        title: "Find patterns and export signed reports",
         body:
-          "An analyst can search in ordinary language for moments such as long defensive recoveries, late contact after extended rallies, or repeated attacks into one zone. The result links back to the relevant clips and can be turned into a scouting view or a one-click PDF dossier for a coach or athlete.",
+          "Analysts search in plain English for long defensive recoveries or late contact, jump straight to supporting frames, and export a signed match dossier.",
       },
     ],
     caseStudyQuestions: [
@@ -565,7 +565,7 @@ export const caseStudies: PortfolioProject[] = [
       "Did the player recover to the best space, or leave the next court open?",
       "Which shot options were available from that body position?",
       "Where does movement quality start to drop during long rallies?",
-      "Which patterns repeat under pressure, not just across the whole match?",
+      "Which patterns repeat under pressure across key points?",
       "Can I jump directly to every clip that supports the conclusion?",
     ],
     challenges: [
@@ -573,7 +573,7 @@ export const caseStudies: PortfolioProject[] = [
       "Combining noisy player, ball, and body detections without letting one bad frame create impossible speed or distance.",
       "Projecting more than 30,000 telemetry frames quickly enough for scrubbing and comparison to feel immediate.",
       "Rendering smooth 60 FPS skeletal and court replays without creating garbage or stalling the browser.",
-      "Predicting several realistic next-shot paths while communicating uncertainty instead of presenting one guess as fact.",
+      "Predicting several realistic next-shot paths while communicating uncertainty honestly.",
       "Turning dense spatial data into plain-English search results and scouting reports a coach can use immediately.",
     ],
     requirements: "Broadcast HD/4K Feed · GPU Accelerated Inference · Real-Time WebSockets",
@@ -603,7 +603,7 @@ export const caseStudies: PortfolioProject[] = [
       {
         label: "Next-shot diffusion model",
         explanation:
-          "Produces a distribution of plausible next shots from court position and striker movement instead of forcing one brittle prediction.",
+          "Produces a distribution of plausible next shots from court position and striker movement to show open options.",
       },
       {
         label: "Angle-of-bisection kinematics",
