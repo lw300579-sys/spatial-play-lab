@@ -20,15 +20,11 @@ targets:
       - sdk: UserNotifications.framework
       - sdk: WebKit.framework
       - sdk: AVKit.framework
-    entitlements:
-      path: JikuSports.entitlements
-      properties:
-        com.apple.developer.healthkit: true
-        aps-environment: development
     settings:
       base:
         DEVELOPMENT_TEAM: 97LKS6F6ZW
         PRODUCT_BUNDLE_IDENTIFIER: com.ariswerdlow.jiku.sports
+        TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "1"
