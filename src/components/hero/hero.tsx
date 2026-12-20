@@ -1,4 +1,5 @@
 import { getFlagshipCaseStudy } from "@/data/case-studies";
+import { IntentRouter } from "./intent-router";
 import { ProductViewer } from "./product-viewer";
 
 export function Hero() {
@@ -25,6 +26,7 @@ export function Hero() {
               All 8 products
             </a>
           </div>
+          <IntentRouter />
         </div>
         <ProductViewer matchViews={matchViews} />
       </div>

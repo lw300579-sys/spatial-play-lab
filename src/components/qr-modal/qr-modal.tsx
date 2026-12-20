@@ -3,6 +3,7 @@
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useId, useRef } from "react";
 import { useCopyToClipboard } from "@/hooks/use-copy";
+import { trackPortfolioEvent } from "@/lib/track-event";
 
 interface QrModalProps {
   open: boolean;
@@ -26,6 +27,7 @@ export function QrModal({ open, onClose, url, title }: QrModalProps) {
       previousFocusRef.current = document.activeElement as HTMLElement | null;
       if (!dialog.open) {
         dialog.showModal();
+        trackPortfolioEvent("qr_open", title.toLowerCase());
       }
       requestAnimationFrame(() => {
         closeIconRef.current?.focus({ preventScroll: true });
@@ -33,7 +35,7 @@ export function QrModal({ open, onClose, url, title }: QrModalProps) {
     } else if (dialog.open) {
       dialog.close();
     }
-  }, [open]);
+  }, [open, title]);
 
   function handleDialogClose() {
     onClose();

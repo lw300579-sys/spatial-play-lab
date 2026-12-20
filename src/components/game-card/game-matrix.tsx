@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { matrixGames, type PortfolioProject } from "@/data/games";
+import { DailySeedsRail } from "./daily-seeds-rail";
 import { GameCard } from "./game-card";
 
 export interface LiveProjectStatus {
@@ -66,6 +67,7 @@ export function GameMatrix() {
         <h2 id="directory-heading">Try the products</h2>
         <p>Every shipped demo. Most run on your phone camera; tap mode works on desktop.</p>
       </div>
+      <DailySeedsRail />
       <div className="directory-filters" role="group" aria-label="Filter products">
         {filters.map((item) => (
           <button

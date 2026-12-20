@@ -1,0 +1,16 @@
+{
+  "name": "Jiku Sports",
+  "short_name": "Jiku Sports",
+  "description": "One camera sports app uniting Boxing, Tennis, and Baseball with a Daily 3-Sport Kinetic Ring.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101d17",
+  "theme_color": "#101d17",
+  "orientation": "portrait",
+  "shortcuts": [
+    { "name": "Daily Triathlon", "short_name": "Triathlon", "url": "/?tab=home" },
+    { "name": "Play Boxing Daily 90s", "short_name": "Boxing", "url": "/?sport=boxing" },
+    { "name": "Play Tennis Gauntlet", "short_name": "Tennis", "url": "/?sport=tennis" },
+    { "name": "Play Baseball Derby", "short_name": "Baseball", "url": "/?sport=baseball" }
+  ]
+}

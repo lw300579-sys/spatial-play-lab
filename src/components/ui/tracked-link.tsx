@@ -3,12 +3,9 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes, MouseEvent } from "react";
 
-export type PortfolioEvent =
-  | "case_study_open"
-  | "live_product_open"
-  | "contact_intent"
-  | "resume_download"
-  | "evidence_open";
+import type { PortfolioEventName } from "@/lib/track-event";
+
+export type PortfolioEvent = PortfolioEventName;
 
 type TrackedLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   eventName: PortfolioEvent;

@@ -3,6 +3,7 @@
 import { useCallback, useId, useRef, useState } from "react";
 import Image from "next/image";
 import type { GameplayCapture } from "@/data/gameplay";
+import { trackPortfolioEvent } from "@/lib/track-event";
 
 function formatClock(seconds: number) {
   const safe = Math.max(0, Number.isFinite(seconds) ? seconds : 0);
@@ -114,6 +115,9 @@ export function GameplayReel({ game, priority = false }: { game: GameplayCapture
     if (typeof seekSeconds === "number") {
       pendingSeekRef.current = seekSeconds;
     }
+    if (!playing) {
+      trackPortfolioEvent("reel_play", game.title.toLowerCase());
+    }
     setPlaying(true);
   }
 
@@ -127,6 +131,7 @@ export function GameplayReel({ game, priority = false }: { game: GameplayCapture
 
   function handleChapterClick(seconds: number) {
     setError(false);
+    trackPortfolioEvent("reel_chapter", `${game.title.toLowerCase()}-${Math.round(seconds)}s`);
     if (!playing) {
       startPlayback(seconds);
       return;

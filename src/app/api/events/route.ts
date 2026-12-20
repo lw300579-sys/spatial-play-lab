@@ -4,6 +4,13 @@ const allowedEvents = new Set([
   "contact_intent",
   "resume_download",
   "evidence_open",
+  "reel_play",
+  "reel_chapter",
+  "qr_open",
+  "sandbox_complete",
+  "intent_selected",
+  "daily_seed_launch",
+  "ics_download",
 ]);
 
 const tokenPattern = /^[a-z0-9][a-z0-9-]{0,79}$/i;

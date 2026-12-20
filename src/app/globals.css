@@ -1929,6 +1929,293 @@ dialog.portfolio-dialog::backdrop {
   line-height: 1.4;
 }
 
+/* ───────────────────────────────────────────────────────────────────────────
+   Hero Intent Router, Daily Seeds Rail & Interactive Lab Checklist (DESIGN.md)
+   ─────────────────────────────────────────────────────────────────────────── */
+
+.intent-router {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+}
+
+.intent-router-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-subtle);
+  margin-bottom: 0.625rem;
+}
+
+.intent-router-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.intent-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.intent-pill:hover {
+  border-color: var(--forest);
+  background: var(--paper-recessed);
+}
+
+.intent-pill:active {
+  transform: scale(0.97);
+}
+
+.intent-pill[aria-pressed="true"] {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #f6f7f5;
+}
+
+.intent-panel {
+  margin-top: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-bezel);
+  background: var(--surface-raised);
+}
+
+.intent-panel-summary {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.intent-panel-links {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.intent-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.intent-link:hover {
+  border-color: var(--forest);
+  background: var(--paper-recessed);
+}
+
+.intent-link:active {
+  transform: scale(0.97);
+}
+
+.intent-link-primary {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #f6f7f5;
+}
+
+.intent-link-primary:hover {
+  background: var(--forest-hover);
+  border-color: var(--forest-hover);
+}
+
+.daily-seeds-rail {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  background: var(--stage);
+  color: #f4f6ec;
+}
+
+.daily-seeds-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.daily-seeds-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--volt);
+}
+
+.daily-seeds-sub {
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #cfdcd3;
+}
+
+.daily-seeds-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.daily-seeds-countdown {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #dce6df;
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-control);
+  border: 1px solid oklch(1 0 0 / 0.14);
+  background: var(--stage-raised);
+}
+
+.daily-seeds-ics-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-control);
+  border: 1px solid color-mix(in srgb, var(--volt) 45%, transparent);
+  background: var(--stage-raised);
+  color: var(--volt);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.daily-seeds-ics-btn:hover {
+  background: color-mix(in srgb, var(--volt) 12%, var(--stage-raised));
+  border-color: var(--volt);
+}
+
+.daily-seeds-ics-btn:active {
+  transform: scale(0.97);
+}
+
+.daily-seeds-grid {
+  margin-top: 0.85rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+  gap: 0.55rem;
+}
+
+.daily-seed-chip {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-bezel);
+  border: 1px solid oklch(1 0 0 / 0.12);
+  background: var(--stage-raised);
+  text-decoration: none;
+  color: #f4f6ec;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.daily-seed-chip:hover {
+  border-color: var(--volt);
+  background: color-mix(in srgb, var(--volt) 8%, var(--stage-raised));
+}
+
+.daily-seed-chip:active {
+  transform: scale(0.97);
+}
+
+.daily-seed-title {
+  font-weight: 650;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.daily-seed-meta {
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #b7c7bd;
+}
+
+.lab-checklist {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-recessed);
+  padding: 0.65rem 1rem;
+}
+
+.lab-checklist-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.lab-checklist-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.lab-check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--rule);
+  background: var(--surface-raised);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.lab-check-pill[data-done="true"] {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: #f6f7f5;
+  font-weight: 600;
+}
+
+.lab-complete-link {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media print {
   @page {
     size: letter;

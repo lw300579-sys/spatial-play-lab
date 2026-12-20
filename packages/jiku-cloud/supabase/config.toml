@@ -1,0 +1,18 @@
+project_id = "jiku-cloud"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+
+[functions.cohort-ingest]
+verify_jwt = false
+
+[functions.daily-leaderboard]
+verify_jwt = false
+
+[functions.passport-sync]
+verify_jwt = false
+
+[functions.web-push-dispatch]
+verify_jwt = false

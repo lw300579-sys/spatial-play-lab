@@ -1,0 +1,368 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		41A64B34EB335EEADCAF085A /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B1596143717B8D50965E76E8 /* HealthKit.framework */; };
+		6726E19FB35D3C16B15AB791 /* JikuSportsNative in Frameworks */ = {isa = PBXBuildFile; productRef = 0C6592BE3AE5A4D384635B11 /* JikuSportsNative */; };
+		8F108E549E9F53F5E7D93A6A /* AVKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B0325B4FDD8DE654ABD2D7DE /* AVKit.framework */; };
+		A17850F5660AE3BF06362B5A /* JikuSportsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E29C34B614BCA763EA246100 /* JikuSportsApp.swift */; };
+		AD89B8D5B573133C682B924C /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 49FEA41B4E592EB5787B2055 /* StoreKit.framework */; };
+		BFEB83F66CAE900B13586C15 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 916BB327D7C75BC601A767A5 /* WebKit.framework */; };
+		D88AAA223FD0EFD37179D294 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AC81D14F05602199D6EEEE70 /* UserNotifications.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		49FEA41B4E592EB5787B2055 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
+		5F09C44ABE72133916196B13 /* JikuSports.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JikuSports.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		916BB327D7C75BC601A767A5 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		AC81D14F05602199D6EEEE70 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
+		B0325B4FDD8DE654ABD2D7DE /* AVKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVKit.framework; path = System/Library/Frameworks/AVKit.framework; sourceTree = SDKROOT; };
+		B1596143717B8D50965E76E8 /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
+		DA03E06753A9A034651B33D7 /* JikuSportsNative */ = {isa = PBXFileReference; lastKnownFileType = folder; path = JikuSportsNative; sourceTree = SOURCE_ROOT; };
+		E29C34B614BCA763EA246100 /* JikuSportsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JikuSportsApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A363D4B080F55F8BC7AEFCAF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6726E19FB35D3C16B15AB791 /* JikuSportsNative in Frameworks */,
+				41A64B34EB335EEADCAF085A /* HealthKit.framework in Frameworks */,
+				AD89B8D5B573133C682B924C /* StoreKit.framework in Frameworks */,
+				D88AAA223FD0EFD37179D294 /* UserNotifications.framework in Frameworks */,
+				BFEB83F66CAE900B13586C15 /* WebKit.framework in Frameworks */,
+				8F108E549E9F53F5E7D93A6A /* AVKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		245D516DF476324E34D077F5 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E29C34B614BCA763EA246100 /* JikuSportsApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5F67FF4D7F30FEFED6C03DC7 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B0325B4FDD8DE654ABD2D7DE /* AVKit.framework */,
+				B1596143717B8D50965E76E8 /* HealthKit.framework */,
+				49FEA41B4E592EB5787B2055 /* StoreKit.framework */,
+				AC81D14F05602199D6EEEE70 /* UserNotifications.framework */,
+				916BB327D7C75BC601A767A5 /* WebKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		9EFDEAE2A6821AD8D236169F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5F09C44ABE72133916196B13 /* JikuSports.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A7EA8B74E0904B79A028F047 = {
+			isa = PBXGroup;
+			children = (
+				245D516DF476324E34D077F5 /* App */,
+				DB074F505FBF5B714388664F /* Packages */,
+				5F67FF4D7F30FEFED6C03DC7 /* Frameworks */,
+				9EFDEAE2A6821AD8D236169F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DB074F505FBF5B714388664F /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				DA03E06753A9A034651B33D7 /* JikuSportsNative */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		554DA68E4AA4174E7028BBEB /* JikuSports */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1FB9573D4D400B3CA9530FC /* Build configuration list for PBXNativeTarget "JikuSports" */;
+			buildPhases = (
+				1411AC3844C141E43D3079F5 /* Sources */,
+				A363D4B080F55F8BC7AEFCAF /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JikuSports;
+			packageProductDependencies = (
+				0C6592BE3AE5A4D384635B11 /* JikuSportsNative */,
+			);
+			productName = JikuSports;
+			productReference = 5F09C44ABE72133916196B13 /* JikuSports.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B1C3358A5C8083D629FBFD77 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					554DA68E4AA4174E7028BBEB = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = B2071B76E56D0D09C5CDE834 /* Build configuration list for PBXProject "JikuSports" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A7EA8B74E0904B79A028F047;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				001E0B75B799A151FB25D51C /* XCLocalSwiftPackageReference "JikuSportsNative" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9EFDEAE2A6821AD8D236169F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				554DA68E4AA4174E7028BBEB /* JikuSports */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1411AC3844C141E43D3079F5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A17850F5660AE3BF06362B5A /* JikuSportsApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		00B6BE2968C62D342E8F0DA5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		93600BBBD2E156DE7C1E3720 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E05C118A020FCAECC1FD8660 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = JikuSports.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 97LKS6F6ZW;
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = JikuSportsNative/Info.plist.template;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ariswerdlow.jiku.sports;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		EA8B03B5A6A4D22147690F62 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = JikuSports.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 97LKS6F6ZW;
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = JikuSportsNative/Info.plist.template;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ariswerdlow.jiku.sports;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B1FB9573D4D400B3CA9530FC /* Build configuration list for PBXNativeTarget "JikuSports" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EA8B03B5A6A4D22147690F62 /* Debug */,
+				E05C118A020FCAECC1FD8660 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B2071B76E56D0D09C5CDE834 /* Build configuration list for PBXProject "JikuSports" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				93600BBBD2E156DE7C1E3720 /* Debug */,
+				00B6BE2968C62D342E8F0DA5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		001E0B75B799A151FB25D51C /* XCLocalSwiftPackageReference "JikuSportsNative" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = JikuSportsNative;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0C6592BE3AE5A4D384635B11 /* JikuSportsNative */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JikuSportsNative;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = B1C3358A5C8083D629FBFD77 /* Project object */;
+}

@@ -1,0 +1,25 @@
+{
+  "name": "jiku-sports",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5180",
+    "bundle:sports": "node scripts/bundle-sports.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/jiku-sports.test.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5180"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  }
+}

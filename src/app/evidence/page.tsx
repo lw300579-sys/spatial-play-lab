@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LiveRetentionDashboard } from "@/components/evidence/live-retention-dashboard";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteNav } from "@/components/ui/site-nav";
 import {
@@ -6,7 +7,9 @@ import {
   evidenceUpdatedAt,
   goldenRallyStages,
   humanOutcomeGaps,
+  plannedRetentionExperiments,
   publishedBenchmarks,
+  retentionProtocolMetrics,
 } from "@/data/evidence";
 
 export const metadata: Metadata = {
@@ -125,6 +128,91 @@ export default function EvidencePage() {
                   <p className="mt-2 font-medium text-[var(--ink)]">{gap.metric}</p>
                   <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]">
                     Next sample: {gap.nextSample}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-b border-[var(--rule)] py-12 sm:py-16">
+          <div className="portfolio-container">
+            <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+              Behavioral retention &amp; experiment protocol
+            </h2>
+            <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--ink-muted)]">
+              Engineering benchmarks prove the computer vision works; cohort retention proves people
+              choose to come back. Every shipped app uses the shared cookie-free cohort kernel to
+              measure repeated core actions rather than vanity opens.
+            </p>
+
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {retentionProtocolMetrics.map((item) => (
+                <article
+                  key={item.metric}
+                  className="rounded-[var(--radius-card)] border border-[var(--rule)] bg-[var(--surface-raised)] p-5"
+                >
+                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--forest)]">
+                    {item.status}
+                  </p>
+                  <h3 className="mt-2 font-display text-lg font-bold">{item.metric}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+                    {item.definition}
+                  </p>
+                  <p className="mt-2.5 border-t border-[var(--rule)] pt-2 font-mono text-xs text-[var(--ink-subtle)]">
+                    Guardrail: {item.guardrail}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            <LiveRetentionDashboard />
+
+            <div className="mt-8 hidden overflow-x-auto rounded-[var(--radius-card)] border border-[var(--rule)] bg-[var(--surface-raised)] md:block">
+              <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+                <thead className="bg-[var(--stage)] text-[#f4f6ec]">
+                  <tr>
+                    {["Product", "Controlled hypothesis", "Primary outcome", "Guardrail"].map((heading) => (
+                      <th key={heading} className="px-4 py-3 font-mono text-xs uppercase tracking-wider">
+                        {heading}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {plannedRetentionExperiments.map((exp) => (
+                    <tr key={exp.product} className="border-t border-[var(--rule)] align-top">
+                      <th scope="row" className="px-4 py-4 font-semibold text-[var(--ink)]">
+                        {exp.product}
+                      </th>
+                      <td className="max-w-md px-4 py-4 text-[var(--ink-muted)]">
+                        {exp.hypothesis}
+                      </td>
+                      <td className="px-4 py-4 font-medium text-[var(--forest)]">{exp.primary}</td>
+                      <td className="px-4 py-4 font-mono text-xs text-[var(--ink-subtle)]">
+                        {exp.guardrail}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="mt-6 grid gap-3 md:hidden" aria-label="Controlled retention experiments">
+              {plannedRetentionExperiments.map((exp) => (
+                <article
+                  key={exp.product}
+                  className="rounded-[var(--radius-bezel)] border border-[var(--rule)] bg-[var(--surface-raised)] p-4"
+                >
+                  <h3 className="font-display text-lg font-bold">{exp.product}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+                    {exp.hypothesis}
+                  </p>
+                  <p className="mt-2 text-xs font-semibold text-[var(--forest)]">
+                    Primary: {exp.primary}
+                  </p>
+                  <p className="mt-1 font-mono text-xs text-[var(--ink-subtle)]">
+                    Guardrail: {exp.guardrail}
                   </p>
                 </article>
               ))}

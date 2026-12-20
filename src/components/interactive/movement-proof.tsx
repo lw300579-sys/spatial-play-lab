@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { trackPortfolioEvent } from "@/lib/track-event";
 import {
   buildReplayTimeline,
   CONTACT_PLANE_X,
@@ -113,6 +114,8 @@ export function MovementProof({
     "Hold steady inside the Guard Box, then snap across the plane when the target flashes.",
   );
   const [drillVerdict, setDrillVerdict] = useState<DrillVerdict | null>(null);
+  const [occlusionInspected, setOcclusionInspected] = useState(false);
+  const labCompletedSentRef = useRef(false);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -831,6 +834,18 @@ export function MovementProof({
         ? "Velocity contact gate (guard vs. strike)"
         : "Tracking-loss occlusion & liveness watchdog";
 
+  const guardTested = consequences.smoothRejects > 0 || consequences.rawPhantoms > 0;
+  const snapHit = consequences.smoothHits > 0;
+  const occlusionDone = occlusionInspected || mode === "recovery" || occlusionForced;
+  const labProgressCount = Number(guardTested) + Number(snapHit) + Number(occlusionDone);
+
+  useEffect(() => {
+    if (labProgressCount === 3 && !labCompletedSentRef.current) {
+      labCompletedSentRef.current = true;
+      trackPortfolioEvent("sandbox_complete", "movement-proof");
+    }
+  }, [labProgressCount]);
+
   return (
     <div className="interactive-panel mt-8" aria-label="Movement proof simulation">
       {/* Header bar */}
@@ -857,6 +872,7 @@ export function MovementProof({
                 setMode(item.id);
                 setOcclusionForced(false);
                 if (item.id === "recovery") {
+                  setOcclusionInspected(true);
                   setActiveGesture("occlusion");
                   setSampleFps(60);
                   setSourceKind("replay");
@@ -868,6 +884,29 @@ export function MovementProof({
             </button>
           ))}
         </div>
+      </div>
+
+      {/* 3-Step Lab Verification Progress */}
+      <div className="lab-checklist" aria-label="Interactive lab milestones">
+        <span className="lab-checklist-count tabular-nums">
+          Lab check {labProgressCount} / 3
+        </span>
+        <div className="lab-checklist-items">
+          <span className="lab-check-pill" data-done={guardTested ? "true" : "false"}>
+            {guardTested ? "✓" : "1."} Test guard rejection
+          </span>
+          <span className="lab-check-pill" data-done={snapHit ? "true" : "false"}>
+            {snapHit ? "✓" : "2."} Snap a 1-Euro hit
+          </span>
+          <span className="lab-check-pill" data-done={occlusionDone ? "true" : "false"}>
+            {occlusionDone ? "✓" : "3."} Inspect occlusion recovery
+          </span>
+        </div>
+        {labProgressCount === 3 && (
+          <a href="#games" className="lab-complete-link">
+            Lab complete — play the live apps ↑
+          </a>
+        )}
       </div>
 
       {/* Main grid */}

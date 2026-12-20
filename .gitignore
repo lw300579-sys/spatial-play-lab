@@ -43,3 +43,11 @@ scripts/captures/
 /tmp/
 /.artifacts/
 /.lighthouseci/
+
+# jiku-sports generated bundles & local builds
+apps/jiku-sports/node_modules/
+apps/jiku-sports/dist/
+apps/jiku-sports/public/sports/
+apps/jiku-sports/public/mediapipe/
+apps/jiku-sports/public/pose-runtime/
+apps/jiku-sports/ios/JikuSportsNative/.build/
