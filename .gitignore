@@ -51,3 +51,9 @@ apps/jiku-sports/public/sports/
 apps/jiku-sports/public/mediapipe/
 apps/jiku-sports/public/pose-runtime/
 apps/jiku-sports/ios/JikuSportsNative/.build/
+
+# local CLI & Xcode user state
+supabase/.temp/
+packages/jiku-cloud/supabase/.temp/
+**/xcuserdata/
+*.xcuserstate
