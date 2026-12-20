@@ -87,6 +87,7 @@ function rewriteIndexHtml(htmlPath, sportId) {
   html = html
     .replaceAll('src="/assets/', `src="${prefix}/assets/`)
     .replaceAll('href="/assets/', `href="${prefix}/assets/`)
+    .replaceAll("'/assets/", `'${prefix}/assets/`)
     .replaceAll('href="/favicon', `href="${prefix}/favicon`)
     .replaceAll('href="/manifest.webmanifest"', `href="${prefix}/manifest.webmanifest"`)
     .replaceAll('href="/apple-touch-icon', `href="${prefix}/apple-touch-icon`);
