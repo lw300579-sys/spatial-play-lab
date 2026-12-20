@@ -16,6 +16,7 @@ public enum JikuNativeAction: Codable, Equatable {
     case scheduleHabitPush(hour: Int, minute: Int, title: String, body: String)
     case triggerHaptic(style: JikuHapticStyle)
     case requestProPurchase(productId: JikuStoreProduct)
+    case restorePurchases
     case presentAirPlayPicker
 
     private enum CodingKeys: String, CodingKey {
@@ -44,6 +45,8 @@ public enum JikuNativeAction: Codable, Equatable {
             self = .triggerHaptic(style: try c.decode(JikuHapticStyle.self, forKey: .style))
         case "requestProPurchase":
             self = .requestProPurchase(productId: try c.decode(JikuStoreProduct.self, forKey: .productId))
+        case "restorePurchases":
+            self = .restorePurchases
         case "presentAirPlayPicker":
             self = .presentAirPlayPicker
         default:
@@ -72,6 +75,8 @@ public enum JikuNativeAction: Codable, Equatable {
         case let .requestProPurchase(productId):
             try c.encode("requestProPurchase", forKey: .type)
             try c.encode(productId, forKey: .productId)
+        case .restorePurchases:
+            try c.encode("restorePurchases", forKey: .type)
         case .presentAirPlayPicker:
             try c.encode("presentAirPlayPicker", forKey: .type)
         }

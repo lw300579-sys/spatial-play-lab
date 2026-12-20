@@ -524,6 +524,7 @@ html, body {
   text-align: center;
 }
 .jk-studio-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.jk-studio-btn-row-3 { grid-template-columns: 1.4fr 0.8fr 0.9fr; }
 .jk-compact-notice { margin: 0.35rem 0 0; text-align: center; font-size: 0.76rem; }
 
 .jk-panel.jk-passport-panel {
@@ -604,8 +605,27 @@ html, body {
 }
 .jk-pro-card h3 { margin: 0.16rem 0; font-size: 1.02rem; }
 .jk-pro-copy { margin: 0.2rem 0 0; line-height: 1.35; font-size: 0.78rem; }
-.jk-pro-actions { display: flex; gap: 0.45rem; margin-top: 0.6rem; }
+.jk-pro-actions { display: flex; gap: 0.45rem; margin-top: 0.55rem; }
 .jk-pro-cta { flex: 1; }
+.jk-legal-row {
+  margin-top: 0.48rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+.jk-legal-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--ink-muted);
+  font-size: 0.7rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
 
 .jk-bottom-nav {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;

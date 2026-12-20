@@ -12,19 +12,23 @@
 		8F108E549E9F53F5E7D93A6A /* AVKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B0325B4FDD8DE654ABD2D7DE /* AVKit.framework */; };
 		A17850F5660AE3BF06362B5A /* JikuSportsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E29C34B614BCA763EA246100 /* JikuSportsApp.swift */; };
 		AD89B8D5B573133C682B924C /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 49FEA41B4E592EB5787B2055 /* StoreKit.framework */; };
+		ADE1736B7F6E278CECEA1672 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = FA779C03838634F4C59F835B /* LaunchScreen.storyboard */; };
+		B83ADBB97810713216C3F192 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6880AE3111043204AF9EEE3E /* Assets.xcassets */; };
 		BFEB83F66CAE900B13586C15 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 916BB327D7C75BC601A767A5 /* WebKit.framework */; };
 		D88AAA223FD0EFD37179D294 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AC81D14F05602199D6EEEE70 /* UserNotifications.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		49FEA41B4E592EB5787B2055 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
-		5F09C44ABE72133916196B13 /* JikuSports.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JikuSports.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F09C44ABE72133916196B13 /* JikuSports.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = JikuSports.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6880AE3111043204AF9EEE3E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		916BB327D7C75BC601A767A5 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 		AC81D14F05602199D6EEEE70 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
 		B0325B4FDD8DE654ABD2D7DE /* AVKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVKit.framework; path = System/Library/Frameworks/AVKit.framework; sourceTree = SDKROOT; };
 		B1596143717B8D50965E76E8 /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
-		DA03E06753A9A034651B33D7 /* JikuSportsNative */ = {isa = PBXFileReference; lastKnownFileType = folder; path = JikuSportsNative; sourceTree = SOURCE_ROOT; };
+		DA03E06753A9A034651B33D7 /* JikuSportsNative */ = {isa = PBXFileReference; lastKnownFileType = folder; name = JikuSportsNative; path = JikuSportsNative; sourceTree = SOURCE_ROOT; };
 		E29C34B614BCA763EA246100 /* JikuSportsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JikuSportsApp.swift; sourceTree = "<group>"; };
+		FA779C03838634F4C59F835B /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -47,7 +51,9 @@
 		245D516DF476324E34D077F5 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				6880AE3111043204AF9EEE3E /* Assets.xcassets */,
 				E29C34B614BCA763EA246100 /* JikuSportsApp.swift */,
+				FA779C03838634F4C59F835B /* LaunchScreen.storyboard */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -98,6 +104,7 @@
 			buildConfigurationList = B1FB9573D4D400B3CA9530FC /* Build configuration list for PBXNativeTarget "JikuSports" */;
 			buildPhases = (
 				1411AC3844C141E43D3079F5 /* Sources */,
+				FCA54941FFF08F7243663E2E /* Resources */,
 				A363D4B080F55F8BC7AEFCAF /* Frameworks */,
 			);
 			buildRules = (
@@ -122,6 +129,7 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					554DA68E4AA4174E7028BBEB = {
+						DevelopmentTeam = 97LKS6F6ZW;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -147,6 +155,18 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		FCA54941FFF08F7243663E2E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B83ADBB97810713216C3F192 /* Assets.xcassets in Resources */,
+				ADE1736B7F6E278CECEA1672 /* LaunchScreen.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		1411AC3844C141E43D3079F5 /* Sources */ = {

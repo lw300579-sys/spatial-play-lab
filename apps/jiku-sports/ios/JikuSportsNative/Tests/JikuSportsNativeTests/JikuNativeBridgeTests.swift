@@ -31,4 +31,9 @@ final class JikuNativeBridgeTests: XCTestCase {
         XCTAssertEqual(comps.hour, 23)
         XCTAssertEqual(comps.minute, 0)
     }
+
+    func testDecodesRestorePurchases() throws {
+        let json = #"{"type":"restorePurchases"}"#
+        XCTAssertEqual(try JikuNativeBridge.decodeAction(from: json), .restorePurchases)
+    }
 }

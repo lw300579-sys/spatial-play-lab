@@ -158,6 +158,40 @@ export function PassportModal({ passport, onUpdatePassport }: PassportModalProps
             AirPlay TV
           </button>
         </div>
+        <div className="jk-legal-row">
+          <button
+            type="button"
+            className="jk-legal-link"
+            onClick={() => {
+              const sent = postNativeMessage({ type: "restorePurchases" });
+              setNotice(
+                sent
+                  ? "Syncing StoreKit purchases…"
+                  : "Restore Purchases runs inside the iOS Jiku Sports app.",
+              );
+            }}
+          >
+            Restore Purchases
+          </button>
+          <span aria-hidden="true">·</span>
+          <a
+            href="https://jiku-boxing.vercel.app/privacy.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="jk-legal-link"
+          >
+            Privacy
+          </a>
+          <span aria-hidden="true">·</span>
+          <a
+            href="https://jiku-boxing.vercel.app/terms.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="jk-legal-link"
+          >
+            Terms
+          </a>
+        </div>
       </article>
 
       {notice && <p className="jk-success jk-compact-notice">{notice}</p>}

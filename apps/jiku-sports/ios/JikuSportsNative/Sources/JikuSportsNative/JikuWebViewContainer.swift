@@ -31,6 +31,8 @@ public final class JikuWebBridgeCoordinator: NSObject, WKScriptMessageHandler {
             logHealthKitWorkout(sport: sport, durationSeconds: durationSeconds, calories: caloriesEstimate)
         case let .requestProPurchase(productId):
             Task { await purchasePro(productId: productId) }
+        case .restorePurchases:
+            Task { try? await AppStore.sync() }
         case .presentAirPlayPicker:
             let picker = AVRoutePickerView(frame: .zero)
             for sub in picker.subviews {

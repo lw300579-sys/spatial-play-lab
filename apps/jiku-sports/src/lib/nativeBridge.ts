@@ -8,6 +8,7 @@ export type NativeBridgeAction =
   | { type: "scheduleHabitPush"; hour: number; minute: number; title: string; body: string }
   | { type: "triggerHaptic"; style: "light" | "medium" | "heavy" | "success" }
   | { type: "requestProPurchase"; productId: "com.jiku.sports.pro.monthly" | "com.jiku.sports.pro.yearly" }
+  | { type: "restorePurchases" }
   | { type: "presentAirPlayPicker" };
 
 interface WebkitHost {

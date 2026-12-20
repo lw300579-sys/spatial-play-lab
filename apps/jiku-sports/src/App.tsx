@@ -10,7 +10,7 @@ import {
   type JikuPassportState,
   type JikuSportId,
 } from "./lib/habitCore.ts";
-import { postNativeMessage, triggerCrossPlatformHaptic } from "./lib/nativeBridge.ts";
+import { isNativeIosShell, postNativeMessage, triggerCrossPlatformHaptic } from "./lib/nativeBridge.ts";
 import {
   completeSportSession,
   hydratePassportFromVault,
@@ -86,6 +86,19 @@ export function App() {
   }
 
   function handleSaveReminder() {
+    if (isNativeIosShell()) {
+      const sent = postNativeMessage({
+        type: "scheduleHabitPush",
+        hour: 18,
+        minute: 0,
+        title: "Jiku Sports · Daily 3-Sport Ring",
+        body: "90s Boxing, Tennis, or Baseball keeps your streak alive.",
+      });
+      if (sent) {
+        flash("Daily 6pm iOS reminder scheduled ✓");
+        return;
+      }
+    }
     const ok = downloadHabitIcs(
       {
         title: "Jiku Daily 3-Sport Kinetic Ring",
