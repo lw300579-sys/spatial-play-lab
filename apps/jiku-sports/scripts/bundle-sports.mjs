@@ -5,9 +5,11 @@
  * WITHOUT regressing any frozen standalone builds.
  *
  * Strategy:
- *   - Shared runtimes (`pose-runtime` & `mediapipe`) live ONCE at root `public/`.
- *   - Boxing & Fitness copy their verified `dist/` with copy-time HTML/JS `/assets/` rewrites
- *     (skipping optional 144 MB `coach-speech` local TTS unless `--with-local-tts`).
+ *   - Isolated version-matched MediaPipe runtimes so zero WASM collisions occur:
+ *       * Boxing (`0.10.32`): versioned `public/pose-runtime/<hash>/`
+ *       * Tennis (`0.10.35`): `public/mediapipe/`
+ *       * Baseball (`1.0.1`): `public/sports/baseball/mediapipe/`
+ *   - Boxing copies its verified `dist/` with copy-time HTML/JS `/assets/` rewrites.
  *   - Tennis builds natively via `vite build --base=/sports/tennis/` so dynamic chunks and
  *     MediaPipe workers resolve cleanly under `/sports/tennis/`.
  *   - Baseball exports statically via `JIKU_STATIC_EXPORT=1 next build` (`basePath: '/sports/baseball'`)
@@ -61,11 +63,11 @@ if (fs.existsSync(boxingPoseSrc)) {
   console.log("[runtime] pose-runtime -> public/pose-runtime/");
 }
 
-const fitnessMpSrc = path.join(repoRoot, ".artifacts/ar-implementation/apps/boxing/dist/mediapipe");
-if (fs.existsSync(fitnessMpSrc)) {
+const tennisMpSrc = path.join(repoRoot, ".artifacts/ar-implementation/apps/tennis-current/public/mediapipe");
+if (fs.existsSync(tennisMpSrc)) {
   fs.rmSync(rootMediapipe, { recursive: true, force: true });
-  fs.cpSync(fitnessMpSrc, rootMediapipe, { recursive: true });
-  console.log("[runtime] mediapipe -> public/mediapipe/");
+  fs.cpSync(tennisMpSrc, rootMediapipe, { recursive: true });
+  console.log("[runtime] tennis mediapipe (0.10.35) -> public/mediapipe/");
 }
 
 // 2. Copy pre-built Boxing dist/ with copy-time HTML + JS asset path rewrites (purge stale fitness bundle)
@@ -176,10 +178,9 @@ if (fs.existsSync(baseballDir)) {
       const rel = path.relative(baseballOut, srcPath);
       if (!rel) return true;
       const top = rel.split(path.sep)[0];
-      return top !== "mediapipe" && top !== "sw.js";
+      return top !== "sw.js";
     },
   });
-  const merged = mergeMissingDir(path.join(baseballDir, "public/mediapipe"), rootMediapipe);
   fs.rmSync(baseballOut, { recursive: true, force: true });
-  console.log(`[bundled] baseball -> public/sports/baseball/ (merged ${merged} missing mediapipe file(s))`);
+  console.log(`[bundled] baseball -> public/sports/baseball/ (isolated mediapipe 1.0.1)`);
 }
