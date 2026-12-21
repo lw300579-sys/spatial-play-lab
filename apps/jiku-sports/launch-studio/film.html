@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Jiku Sports — Deterministic 60 FPS Launch Film</title>
+<title>Jiku Sports — Deterministic 60 FPS Launch Film v2 (Cinema Cut)</title>
 <style>
   html, body {
     margin: 0;
@@ -48,27 +48,41 @@
   canvas.height = H;
   const ctx = canvas.getContext("2d");
 
-  // Brand Palette — Precision Sport-Science / Editorial Hardware
+  // Precision Sport-Science / Editorial Hardware Palette
   const C = {
     bg: "#101d17",
+    bgDeep: "#09110d",
     surface: "#172921",
-    surfaceHi: "#1f372c",
+    surfaceHi: "#1e352b",
     ink: "#f4f6ec",
     muted: "#b7c7bd",
     volt: "#c8f06a",
+    voltSoft: "rgba(200, 240, 106, 0.14)",
     rule: "rgba(255,255,255,0.12)",
-    grid: "rgba(255,255,255,0.045)",
+    grid: "rgba(255,255,255,0.042)",
     bezel: "#0b1410",
   };
 
-  // Frame counts extracted by ffmpeg into ./frames/{sport}/f_0001.jpg ...
+  // Exact inner user camera PiP crop inside 540x890 gameplay captures (zero green border bleed)
+  const PIP_CROP = {
+    boxing:   { sx: 18, sy: 753, sw: 86, sh: 118 },
+    tennis:   { sx: 16, sy: 745, sw: 94, sh: 122 },
+    baseball: { sx: 18, sy: 753, sw: 86, sh: 118 },
+  };
+  // Approximate PiP center normalized inside phone screen for leader curve origin
+  const PIP_NORM = {
+    boxing:   { x: 0.113, y: 0.912, w: 0.174, h: 0.142 },
+    tennis:   { x: 0.117, y: 0.906, w: 0.200, h: 0.150 },
+    baseball: { x: 0.113, y: 0.912, w: 0.178, h: 0.144 },
+  };
+
+  // Preload extracted JPEG gameplay frames
   const COUNTS = { boxing: 225, tennis: 210, baseball: 210 };
   const frames = { boxing: [], tennis: [], baseball: [] };
   let totalImgs = 0;
   let loadedImgs = 0;
   window.ASSETS_READY = false;
 
-  // Deterministic loader: preload all extracted JPEG gameplay frames
   Object.entries(COUNTS).forEach(([sport, count]) => {
     for (let i = 1; i <= count; i++) {
       totalImgs++;
@@ -87,24 +101,24 @@
     }
   });
 
-  // Pure easing & spring helpers (zero timers, zero Math.random)
+  // Pure easing & spring helpers
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const easeOutExp = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t)));
   const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
+  const easeInOutCubic = (t) => {
+    const x = clamp(t);
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  };
   const springUI = (t) => {
     const x = clamp(t);
     if (x === 0 || x === 1) return x;
-    return 1 - Math.exp(-7.5 * x) * Math.cos(10.5 * x);
+    return 1 - Math.exp(-7.6 * x) * Math.cos(10.2 * x);
   };
   const progress = (t, t0, dur) => clamp((t - t0) / dur);
 
-  // Beat grid (128 BPM)
   const BEAT = 60 / 128; // 0.46875s
-  const beatPulse = (t) => {
-    const frac = (t / BEAT) % 1;
-    return Math.exp(-frac * 9.0);
-  };
+  const beatPulse = (t) => Math.exp(-((t / BEAT) % 1) * 9.0);
 
   function getSportFrame(sport, localSec, startOffset = 0, speed = 1.0) {
     const arr = frames[sport];
@@ -121,7 +135,11 @@
   }
 
   function drawHardwareGrid(t, accentAlpha = 0.08) {
-    ctx.fillStyle = C.bg;
+    // Deep studio vignette floor depth
+    const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.42, 60, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+    bgGrad.addColorStop(0, "#15261e");
+    bgGrad.addColorStop(1, C.bgDeep);
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
     // Subtle engineering grid
@@ -130,17 +148,15 @@
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     for (let x = step; x < W; x += step) {
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, H);
+      ctx.moveTo(x, 0); ctx.lineTo(x, H);
     }
     for (let y = step; y < H; y += step) {
-      ctx.moveTo(0, y);
-      ctx.lineTo(W, y);
+      ctx.moveTo(0, y); ctx.lineTo(W, y);
     }
     ctx.stroke();
 
-    // Crisp hairline corner ticks
-    const m = IS_PORTRAIT ? 52 : 56;
+    // Corner calibration ticks
+    const m = IS_PORTRAIT ? 48 : 54;
     const tick = 22;
     ctx.strokeStyle = `rgba(200, 240, 106, ${0.28 + beatPulse(t) * accentAlpha})`;
     ctx.lineWidth = 3;
@@ -153,17 +169,15 @@
   }
 
   function drawTopBar(t, tagLeft, tagRight) {
-    const m = IS_PORTRAIT ? 60 : 72;
-    const y = IS_PORTRAIT ? 84 : 76;
+    const m = IS_PORTRAIT ? 56 : 72;
+    const y = IS_PORTRAIT ? 80 : 68;
     ctx.save();
-    ctx.font = `700 ${IS_PORTRAIT ? 30 : 28}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+    ctx.font = `700 ${IS_PORTRAIT ? 28 : 26}px ui-monospace, SFMono-Regular, Menlo, monospace`;
     ctx.textBaseline = "middle";
-    // Tiny Volt live indicator dot
     ctx.fillStyle = C.volt;
     ctx.beginPath();
     ctx.arc(m + 8, y, 7 + beatPulse(t) * 2.5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = C.volt;
     ctx.textAlign = "left";
     ctx.fillText(tagLeft, m + 28, y);
 
@@ -173,24 +187,45 @@
     ctx.restore();
   }
 
-  function drawPhoneBezel(x, y, w, h, img, labelBadge) {
+  // @vfxproxima #02 & #04: Swept rim-lit hardware phone bezel — 100% UNOBSTRUCTED SCREEN!
+  function drawPhoneBezel(x, y, w, h, img, t, sport) {
     ctx.save();
-    // Concentric hardware shadow & bezel
-    roundRect(x - 10, y - 10, w + 20, h + 20, 46);
+
+    // Soft studio floor contact shadow
+    const sh = ctx.createRadialGradient(x + w * 0.5, y + h + 26, w * 0.08, x + w * 0.5, y + h + 26, w * 0.72);
+    sh.addColorStop(0, "rgba(0, 0, 0, 0.62)");
+    sh.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = sh;
+    ctx.beginPath();
+    ctx.ellipse(x + w * 0.5, y + h + 24, w * 0.58, 30, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Animated orbiting specular rim light around bezel edge
+    const ang = t * 1.15;
+    const gx0 = x + w * 0.5 + Math.cos(ang) * w * 0.8;
+    const gy0 = y + h * 0.5 + Math.sin(ang) * h * 0.6;
+    const gx1 = x + w * 0.5 - Math.cos(ang) * w * 0.8;
+    const gy1 = y + h * 0.5 - Math.sin(ang) * h * 0.6;
+    const rimGrad = ctx.createLinearGradient(gx0, gy0, gx1, gy1);
+    rimGrad.addColorStop(0.0, "rgba(200, 240, 106, 0.88)");
+    rimGrad.addColorStop(0.28, "rgba(255, 255, 255, 0.34)");
+    rimGrad.addColorStop(0.65, "rgba(255, 255, 255, 0.09)");
+    rimGrad.addColorStop(1.0, "rgba(200, 240, 106, 0.42)");
+
+    roundRect(x - 11, y - 11, w + 22, h + 22, 46);
     ctx.fillStyle = C.bezel;
     ctx.fill();
-    ctx.lineWidth = 3.5;
-    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.lineWidth = 4.2;
+    ctx.strokeStyle = rimGrad;
     ctx.stroke();
 
-    // Inner clipped screen
-    roundRect(x, y, w, h, 36);
+    // Inner clipped screen — ZERO badges covering ANY pixel of gameplay or user camera!
+    roundRect(x, y, w, h, 35);
     ctx.save();
     ctx.clip();
     ctx.fillStyle = "#08110d";
     ctx.fillRect(x, y, w, h);
     if (img) {
-      // Aspect-fill cleanly (540x890 portrait capture)
       const ir = img.naturalWidth / img.naturalHeight;
       const br = w / h;
       let dw, dh, dx, dy;
@@ -201,42 +236,171 @@
       }
       ctx.drawImage(img, dx, dy, dw, dh);
     }
-    // Subtle top pill island
-    const islandW = Math.max(96, w * 0.28);
-    roundRect(x + (w - islandW) / 2, y + 12, islandW, 20, 10);
-    ctx.fillStyle = "rgba(8, 17, 13, 0.88)";
-    ctx.fill();
 
-    // Crisp bottom sport badge inside screen
-    if (labelBadge) {
-      const bw = Math.min(w - 36, 360);
-      roundRect(x + 18, y + h - 68, bw, 46, 12);
-      ctx.fillStyle = "rgba(16, 29, 23, 0.9)";
-      ctx.fill();
-      ctx.strokeStyle = C.volt;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.fillStyle = C.volt;
-      ctx.font = `700 ${Math.round(Math.max(22, w * 0.048))}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
-      ctx.fillText(labelBadge, x + 36, y + h - 45);
-    }
+    // Subtle diagonal glass specular sweep (very low opacity so footage stays vivid)
+    const sheenU = ((t * 0.38) % 1.8) - 0.4;
+    const sheenX = x + sheenU * w;
+    const sg = ctx.createLinearGradient(sheenX - w * 0.25, y, sheenX + w * 0.25, y + h);
+    sg.addColorStop(0, "rgba(255,255,255,0)");
+    sg.addColorStop(0.5, "rgba(255,255,255,0.065)");
+    sg.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = sg;
+    ctx.fillRect(x, y, w, h);
+
+    // Highlight ring right around the tiny built-in corner camera PiP so viewer links it to the loupe
+    const pn = PIP_NORM[sport] || PIP_NORM.boxing;
+    const rx = x + (pn.x - pn.w * 0.5) * w;
+    const ry = y + (pn.y - pn.h * 0.5) * h;
+    const rw = pn.w * w;
+    const rh = pn.h * h;
+    ctx.strokeStyle = `rgba(200, 240, 106, ${0.72 + beatPulse(t) * 0.28})`;
+    ctx.lineWidth = 3;
+    roundRect(rx, ry, rw, rh, 12);
+    ctx.stroke();
+
     ctx.restore();
     ctx.restore();
   }
 
-  function drawKineticLines(lines, x, yStart, lineH, fontSize, align, color, t, t0, stagger = 0.075) {
+  // @vfxproxima #11: Magnified 2.8x "● YOUR CAMERA" live tracking loupe + glowing Bezier photon trail
+  function drawCameraLoupe(img, phoneRect, loupeRect, sport, t, t0) {
+    const p = springUI(progress(t, t0, 0.34));
+    if (p <= 0.01 || !img) return;
+    const crop = PIP_CROP[sport] || PIP_CROP.boxing;
+    const pn = PIP_NORM[sport] || PIP_NORM.boxing;
+
+    // Leader curve origin (right edge of corner PiP inside phone)
+    const ox = phoneRect.x + (pn.x + pn.w * 0.5) * phoneRect.w;
+    const oy = phoneRect.y + pn.y * phoneRect.h;
+
+    // Target edge on loupe facing phone
+    const loupeIsLeft = loupeRect.x + loupeRect.w * 0.5 < phoneRect.x + phoneRect.w * 0.5;
+    const tx = loupeIsLeft ? loupeRect.x + loupeRect.w : loupeRect.x;
+    const ty = loupeRect.y + loupeRect.h * 0.5;
+    const cx1 = lerp(ox, tx, 0.45);
+    const cy1 = oy;
+    const cx2 = lerp(ox, tx, 0.55);
+    const cy2 = ty;
+
+    // Glowing Bezier connector curve
+    ctx.save();
+    ctx.globalAlpha = clamp(p * 1.4);
+    ctx.shadowColor = C.volt;
+    ctx.shadowBlur = 16;
+    ctx.strokeStyle = "rgba(200, 240, 106, 0.78)";
+    ctx.lineWidth = 3.5;
+    ctx.setLineDash([10, 7]);
+    ctx.lineDashOffset = -t * 68;
+    ctx.beginPath();
+    ctx.moveTo(ox, oy);
+    ctx.bezierCurveTo(cx1, cy1, cx2, cy2, tx, ty);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Travelling glowing photon dot along the Bezier curve
+    const u = (t * 0.95) % 1;
+    const inv = 1 - u;
+    const dotX = inv * inv * inv * ox + 3 * inv * inv * u * cx1 + 3 * inv * u * u * cx2 + u * u * u * tx;
+    const dotY = inv * inv * inv * oy + 3 * inv * inv * u * cy1 + 3 * inv * u * u * cy2 + u * u * u * ty;
+    ctx.fillStyle = "#f4f6ec";
+    ctx.beginPath();
+    ctx.arc(dotX, dotY, 6, 0, Math.PI * 2);
+    ctx.fill();
+    // Anchor origin dot on PiP
+    ctx.fillStyle = C.volt;
+    ctx.beginPath();
+    ctx.arc(ox, oy, 6 + beatPulse(t) * 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Magnified Camera Loupe Card
+    const lx = loupeRect.x;
+    const ly = loupeRect.y + (1 - p) * 26;
+    const lw = loupeRect.w;
+    const lh = loupeRect.h;
+
+    ctx.save();
+    ctx.globalAlpha = clamp(p * 1.6);
+
+    // Hardware drop shadow
+    ctx.shadowColor = "rgba(0,0,0,0.55)";
+    ctx.shadowBlur = 32;
+    roundRect(lx - 6, ly - 6, lw + 12, lh + 12, 24);
+    ctx.fillStyle = C.bezel;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = C.volt;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Magnified live user camera image with clarity boost
+    roundRect(lx, ly, lw, lh, 18);
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = "#0a120e";
+    ctx.fillRect(lx, ly, lw, lh);
+    ctx.filter = "brightness(1.26) contrast(1.16) saturate(1.1)";
+    ctx.drawImage(img, crop.sx, crop.sy, crop.sw, crop.sh, lx, ly, lw, lh);
+    ctx.filter = "none";
+
+    // Top scrim for crystal-clear label
+    const topScrim = ctx.createLinearGradient(0, ly, 0, ly + 54);
+    topScrim.addColorStop(0, "rgba(8, 17, 13, 0.88)");
+    topScrim.addColorStop(1, "rgba(8, 17, 13, 0)");
+    ctx.fillStyle = topScrim;
+    ctx.fillRect(lx, ly, lw, 54);
+
+    // Bottom scrim for on-device caption
+    const botScrim = ctx.createLinearGradient(0, ly + lh - 52, 0, ly + lh);
+    botScrim.addColorStop(0, "rgba(8, 17, 13, 0)");
+    botScrim.addColorStop(1, "rgba(8, 17, 13, 0.92)");
+    ctx.fillStyle = botScrim;
+    ctx.fillRect(lx, ly + lh - 52, lw, 52);
+
+    // Subtle CV tracking corner brackets inside loupe
+    const br = 14;
+    const pad = 12;
+    ctx.strokeStyle = "rgba(200, 240, 106, 0.65)";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(lx + pad, ly + 44 + br); ctx.lineTo(lx + pad, ly + 44); ctx.lineTo(lx + pad + br, ly + 44);
+    ctx.moveTo(lx + lw - pad - br, ly + 44); ctx.lineTo(lx + lw - pad, ly + 44); ctx.lineTo(lx + lw - pad, ly + 44 + br);
+    ctx.moveTo(lx + pad, ly + lh - 40 - br); ctx.lineTo(lx + pad, ly + lh - 40); ctx.lineTo(lx + pad + br, ly + lh - 40);
+    ctx.moveTo(lx + lw - pad - br, ly + lh - 40); ctx.lineTo(lx + lw - pad, ly + lh - 40); ctx.lineTo(lx + lw - pad, ly + lh - 40 - br);
+    ctx.stroke();
+
+    // Top-left live dot + "YOUR CAMERA"
+    const fsLabel = Math.max(15, Math.round(lw * 0.082));
+    ctx.fillStyle = C.volt;
+    ctx.beginPath();
+    ctx.arc(lx + 18, ly + 22, 5 + beatPulse(t) * 1.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.font = `800 ${fsLabel}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("YOUR CAMERA", lx + 30, ly + 22);
+
+    // Bottom readout
+    ctx.fillStyle = C.ink;
+    ctx.font = `700 ${Math.max(13, Math.round(lw * 0.068))}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+    ctx.textAlign = "center";
+    ctx.fillText("DRIVING 3D ON-DEVICE", lx + lw * 0.5, ly + lh - 19);
+
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function drawKineticLines(lines, x, yStart, lineH, fontSize, align, color, t, t0, stagger = 0.07) {
     ctx.save();
     ctx.font = `800 ${fontSize}px -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "SF Pro Display", sans-serif`;
     ctx.textAlign = align;
     ctx.textBaseline = "alphabetic";
     lines.forEach((line, i) => {
-      const p = easeOutExp(progress(t, t0 + i * stagger, 0.36));
-      const slideY = (1 - p) * 44;
+      const p = easeOutExp(progress(t, t0 + i * stagger, 0.34));
+      const slideY = (1 - p) * 40;
       const text = typeof line === "string" ? line : line.text;
       const col = typeof line === "string" ? color : (line.color || color);
-      ctx.globalAlpha = clamp(p * 1.4);
+      ctx.globalAlpha = clamp(p * 1.45);
       ctx.fillStyle = col;
       ctx.fillText(text, x, yStart + i * lineH + slideY);
     });
@@ -244,14 +408,14 @@
   }
 
   function drawTelemetryChip(x, y, w, h, eyebrow, value, t, t0, highlight = false) {
-    const p = springUI(progress(t, t0, 0.34));
+    const p = springUI(progress(t, t0, 0.32));
     if (p <= 0.01) return;
     ctx.save();
-    const ox = (1 - p) * 32;
+    const ox = (1 - p) * 28;
     ctx.translate(x + ox, y);
     ctx.globalAlpha = clamp(p * 1.6);
     roundRect(0, 0, w, h, 18);
-    ctx.fillStyle = highlight ? "rgba(200, 240, 106, 0.14)" : C.surface;
+    ctx.fillStyle = highlight ? C.voltSoft : C.surface;
     ctx.fill();
     ctx.lineWidth = highlight ? 3 : 2;
     ctx.strokeStyle = highlight ? C.volt : C.rule;
@@ -260,38 +424,167 @@
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
     ctx.fillStyle = highlight ? C.volt : C.muted;
-    ctx.font = `700 ${IS_PORTRAIT ? 26 : 24}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-    ctx.fillText(eyebrow, 28, 22);
+    ctx.font = `700 ${Math.max(18, Math.round(h * 0.20))}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+    ctx.fillText(eyebrow, 24, 18);
 
     ctx.fillStyle = highlight ? C.volt : C.ink;
-    ctx.font = `800 ${IS_PORTRAIT ? 44 : 42}px -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", sans-serif`;
-    ctx.fillText(value, 28, 58);
+    const maxTextW = w - 48;
+    let valFs = Math.max(24, Math.round(h * 0.34));
+    ctx.font = `800 ${valFs}px -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", sans-serif`;
+    while (valFs > 18 && ctx.measureText(value).width > maxTextW) {
+      valFs -= 2;
+      ctx.font = `800 ${valFs}px -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", sans-serif`;
+    }
+    ctx.fillText(value, 24, Math.round(h * 0.46));
+    ctx.restore();
+  }
+
+  // @vfxproxima #03, #07, #08, #11: Animated Canvas data viz card (axes first -> glowing curve -> live counter!)
+  function drawAnimatedVizCard(x, y, w, h, mode, lt) {
+    const pCard = springUI(progress(lt, 0.3, 0.34));
+    if (pCard <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = clamp(pCard * 1.6);
+    roundRect(x, y, w, h, 20);
+    ctx.fillStyle = C.surface;
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "rgba(200, 240, 106, 0.42)";
+    ctx.stroke();
+
+    // Header + ticking headline stat
+    const countP = easeOutCubic(progress(lt, 0.55, 1.9));
+    let eyebrow = "", bigVal = "", subRight = "";
+    if (mode === "boxing") {
+      eyebrow = "LIVE COMBO SURGE";
+      bigVal = `${Math.round(18450 * countP).toLocaleString()} PTS`;
+      subRight = "SLIP → CRIT";
+    } else if (mode === "tennis") {
+      eyebrow = "FRAME TIME (p95)";
+      bigVal = `${lerp(24.0, 17.0, countP).toFixed(1)} ms`;
+      subRight = "60/60 FPS LOCK";
+    } else {
+      eyebrow = "STATCAST LAUNCH ARC";
+      bigVal = `${Math.round(489 * countP)} FT`;
+      subRight = "29° · HR";
+    }
+
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.fillStyle = C.muted;
+    ctx.font = `700 ${Math.max(18, Math.round(h * 0.105))}px ui-monospace, Menlo, monospace`;
+    ctx.fillText(eyebrow, x + 26, y + 18);
+
+    ctx.fillStyle = C.volt;
+    ctx.font = `800 ${Math.max(34, Math.round(h * 0.22))}px -apple-system, BlinkMacSystemFont, sans-serif`;
+    ctx.fillText(bigVal, x + 26, y + 46);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = C.volt;
+    ctx.font = `700 ${Math.max(18, Math.round(h * 0.105))}px ui-monospace, Menlo, monospace`;
+    ctx.fillText(subRight, x + w - 26, y + 22);
+
+    // Chart plot bounds
+    const px = x + 30;
+    const py = y + Math.round(h * 0.44);
+    const pw = w - 60;
+    const ph = h - Math.round(h * 0.56);
+
+    // 1. Axes draw FIRST (@vfxproxima #03)
+    const axP = easeOutExp(progress(lt, 0.42, 0.36));
+    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(px, py + ph);
+    ctx.lineTo(px + pw * axP, py + ph);
+    ctx.moveTo(px, py + ph);
+    ctx.lineTo(px, py + ph - ph * axP);
+    ctx.stroke();
+
+    // Subtle baseline reference dashed line
+    ctx.strokeStyle = "rgba(255,255,255,0.12)";
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    ctx.moveTo(px, py + ph * 0.5);
+    ctx.lineTo(px + pw * axP, py + ph * 0.5);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 2. Glowing animated curve + moving spark (@vfxproxima #07 & #11)
+    const lineP = easeOutCubic(progress(lt, 0.72, 1.8));
+    if (lineP > 0.01) {
+      const steps = 48;
+      const maxI = Math.max(1, Math.floor(steps * lineP));
+      ctx.save();
+      ctx.shadowColor = C.volt;
+      ctx.shadowBlur = 14;
+      ctx.strokeStyle = C.volt;
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      let tipX = px, tipY = py + ph;
+      for (let i = 0; i <= maxI; i++) {
+        const u = i / steps;
+        const cx = px + u * pw;
+        let ny = 0.5;
+        if (mode === "boxing") {
+          ny = 0.14 + 0.16 * u + 0.52 * Math.exp(-Math.pow((u - 0.62) / 0.14, 2)) + 0.2 * Math.exp(-Math.pow((u - 0.30) / 0.10, 2));
+        } else if (mode === "tennis") {
+          // Flat rock-solid 17.0ms line (60 FPS locked!)
+          ny = 0.52 + 0.03 * Math.sin(u * 26.0);
+        } else {
+          // Smooth parabolic Statcast home-run launch trajectory (zero top-clamp plateau)
+          const peak = 0.78;
+          ny = 0.10 + peak * 4.0 * u * (1.0 - u) * (0.94 + 0.12 * u);
+        }
+        const cy = py + ph - clamp(ny, 0.04, 0.96) * ph;
+        if (i === 0) ctx.moveTo(cx, cy);
+        else ctx.lineTo(cx, cy);
+        tipX = cx;
+        tipY = cy;
+      }
+      ctx.stroke();
+
+      // Bright leading spark dot
+      ctx.fillStyle = "#f4f6ec";
+      ctx.beginPath();
+      ctx.arc(tipX, tipY, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
     ctx.restore();
   }
 
   function drawProgressRail(t) {
     const m = IS_PORTRAIT ? 52 : 72;
-    const y = H - (IS_PORTRAIT ? 48 : 38);
+    const y = H - (IS_PORTRAIT ? 44 : 34);
     const rw = W - m * 2;
     ctx.save();
     ctx.fillStyle = "rgba(255,255,255,0.12)";
-    roundRect(m, y, rw, 6, 3);
+    roundRect(m, y, rw, 5, 3);
     ctx.fill();
     ctx.fillStyle = C.volt;
-    roundRect(m, y, rw * clamp(t / DURATION), 6, 3);
+    roundRect(m, y, rw * clamp(t / DURATION), 5, 3);
     ctx.fill();
     ctx.restore();
   }
 
-  // SCENE 1 (0.00 -> 2.8125s): INSTANT SHOCK HOOK — REAL BOXING FOOTAGE AT FRAME 0
+  // SCENE 1 (0.00 -> 2.8125s): LOCKED-CENTER 3-SPORT FLASH-CUT HOOK + MAGNIFIED LIVE CAMERA LOUPE
   function sceneHook(t) {
-    drawHardwareGrid(t, 0.14);
-    drawTopBar(t, "JIKU SPORTS · LIVE CAMERA AR", "00:00 / 00:24");
-    const boxImg = getSportFrame("boxing", t, 1.0, 1.15);
-    const pulseScale = 1 + beatPulse(t) * 0.014;
+    drawHardwareGrid(t, 0.16);
+    // Flash-cut every 2 beats (0.9375s) across ALL 3 SPORTS while keeping the phone locked in place!
+    const segIdx = t < 0.9375 ? 0 : t < 1.875 ? 1 : 2;
+    const sport = ["boxing", "tennis", "baseball"][segIdx];
+    const sportTag = ["01 / BOXING", "02 / TENNIS", "03 / BASEBALL"][segIdx];
+    const segStart = segIdx * 0.9375;
+    const img = getSportFrame(sport, t - segStart, segIdx === 0 ? 1.5 : 1.0, 1.2);
+    const punchScale = 1 + 0.032 * easeOutCubic(progress(t, segStart, 0.9375));
+
+    drawTopBar(t, `JIKU SPORTS · ${sportTag}`, "REAL iPHONE CAMERA AR");
 
     if (FMT === "16x9") {
-      // Giant left-side shock headline + right live iPhone bezel
       drawKineticLines(
         [
           { text: "YOUR", color: C.ink },
@@ -299,47 +592,100 @@
           { text: "IS NOW", color: C.ink },
           { text: "A WII.", color: C.volt },
         ],
-        88, 300, 142, 138, "left", C.ink, t, 0.0, 0.055
+        84, 290, 134, 130, "left", C.ink, t, 0.0, 0.05
       );
       ctx.save();
-      ctx.font = `700 40px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx.font = `700 32px ui-monospace, Menlo, monospace`;
       ctx.fillStyle = C.muted;
-      ctx.globalAlpha = easeOutCubic(progress(t, 0.25, 0.35));
-      ctx.fillText("NO CONTROLLERS. JUST CAMERA.", 92, 845);
+      ctx.globalAlpha = easeOutCubic(progress(t, 0.2, 0.3));
+      ctx.fillText("ZERO CONTROLLERS · JUST YOU", 88, 800);
+
+      // Sport flash pill rail
+      ["BOXING", "TENNIS", "BASEBALL"].forEach((lbl, idx) => {
+        const active = idx === segIdx;
+        const bx = 88 + idx * 196;
+        roundRect(bx, 845, 178, 52, 26);
+        ctx.fillStyle = active ? C.volt : C.surface;
+        ctx.fill();
+        ctx.fillStyle = active ? C.bg : C.muted;
+        ctx.font = `800 22px ui-monospace, Menlo, monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(lbl, bx + 89, 871);
+      });
       ctx.restore();
 
-      const pw = 490;
-      const ph = 808;
-      const s = springUI(progress(t, 0.0, 0.36)) * pulseScale;
-      const px = W - pw - 140;
-      const py = (H - ph) / 2 + 12;
+      const pw = 480;
+      const ph = 790;
+      const px = W - pw - 96;
+      const py = (H - ph) / 2 + 22;
+      const loupeRect = { x: px - 285, y: py + ph - 365, w: 245, h: 332 };
+
       ctx.save();
+      const s = springUI(progress(t, 0.0, 0.34)) * punchScale;
       ctx.translate(px + pw / 2, py + ph / 2);
       ctx.scale(s, s);
-      drawPhoneBezel(-pw / 2, -ph / 2, pw, ph, boxImg, "● LIVE 1:1 GLOVES");
+      drawPhoneBezel(-pw / 2, -ph / 2, pw, ph, img, t, sport);
       ctx.restore();
+
+      drawCameraLoupe(img, { x: px, y: py, w: pw, h: ph }, loupeRect, sport, t, 0.08);
     } else if (IS_PORTRAIT) {
       drawKineticLines(
         [
           { text: "YOUR IPHONE", color: C.ink },
           { text: "IS NOW A WII.", color: C.volt },
         ],
-        W / 2, 265, 118, 108, "center", C.ink, t, 0.0, 0.055
+        W / 2, 240, 108, 100, "center", C.ink, t, 0.0, 0.05
       );
-      const pw = 640;
-      const ph = 1055;
-      const s = springUI(progress(t, 0.0, 0.36)) * pulseScale;
-      ctx.save();
-      ctx.translate(W / 2, 1060);
-      ctx.scale(s, s);
-      drawPhoneBezel(-pw / 2, -ph / 2, pw, ph, boxImg, "● LIVE 1:1 GLOVES");
-      ctx.restore();
+
+      // Unobstructed phone left-of-center + huge 290x390 live camera loupe on right!
+      const pw = 550;
+      const ph = 906;
+      const px = 68;
+      const py = 445;
+      const loupeRect = { x: 676, y: 760, w: 334, h: 452 };
+
+      // Flash sport pill above phone
+      ["BOXING", "TENNIS", "BASEBALL"].forEach((lbl, idx) => {
+        const active = idx === segIdx;
+        const bx = 68 + idx * 326;
+        roundRect(bx, 355, 296, 56, 28);
+        ctx.fillStyle = active ? C.volt : C.surface;
+        ctx.fill();
+        ctx.fillStyle = active ? C.bg : C.muted;
+        ctx.font = `800 24px ui-monospace, Menlo, monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(lbl, bx + 148, 383);
+      });
 
       ctx.save();
-      ctx.font = `700 40px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      const s = springUI(progress(t, 0.0, 0.34)) * punchScale;
+      ctx.translate(px + pw / 2, py + ph / 2);
+      ctx.scale(s, s);
+      drawPhoneBezel(-pw / 2, -ph / 2, pw, ph, img, t, sport);
+      ctx.restore();
+
+      // Context caption right above the loupe
+      ctx.save();
+      ctx.fillStyle = C.volt;
+      ctx.font = `700 24px ui-monospace, Menlo, monospace`;
+      ctx.textAlign = "left";
+      ctx.fillText("LIVE TRACKING", loupeRect.x, 635);
+      ctx.fillStyle = C.ink;
+      ctx.font = `800 42px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.fillText("YOU MOVE.", loupeRect.x, 682);
+      ctx.fillStyle = C.volt;
+      ctx.fillText("IT PLAYS.", loupeRect.x, 728);
+      ctx.restore();
+
+      drawCameraLoupe(img, { x: px, y: py, w: pw, h: ph }, loupeRect, sport, t, 0.08);
+
+      ctx.save();
+      ctx.font = `700 34px ui-monospace, Menlo, monospace`;
       ctx.fillStyle = C.muted;
       ctx.textAlign = "center";
-      ctx.fillText("NO CONTROLLERS. ZERO HEADSET.", W / 2, 1735);
+      ctx.fillText("NO CONTROLLERS · 0 DOWNLOADS · 60 FPS", W / 2, 1615);
       ctx.restore();
     } else {
       // 1x1 Square
@@ -349,16 +695,22 @@
           { text: "IS NOW", color: C.ink },
           { text: "A WII.", color: C.volt },
         ],
-        64, 340, 112, 98, "left", C.ink, t, 0.0, 0.055
+        64, 240, 96, 86, "left", C.ink, t, 0.0, 0.05
       );
-      const pw = 420;
-      const ph = 692;
-      const s = springUI(progress(t, 0.0, 0.36)) * pulseScale;
+      const pw = 390;
+      const ph = 642;
+      const px = W - pw - 68;
+      const py = 215;
+      const loupeRect = { x: 84, y: 580, w: 220, h: 295 };
+
       ctx.save();
-      ctx.translate(W - 265, H / 2 + 20);
+      const s = springUI(progress(t, 0.0, 0.34)) * punchScale;
+      ctx.translate(px + pw / 2, py + ph / 2);
       ctx.scale(s, s);
-      drawPhoneBezel(-pw / 2, -ph / 2, pw, ph, boxImg, "LIVE AR");
+      drawPhoneBezel(-pw / 2, -ph / 2, pw, ph, img, t, sport);
       ctx.restore();
+
+      drawCameraLoupe(img, { x: px, y: py, w: pw, h: ph }, loupeRect, sport, t, 0.08);
     }
   }
 
@@ -368,10 +720,9 @@
     drawHardwareGrid(t, 0.12);
     drawTopBar(t, "ONE APP · THREE FULL ARENAS", "DAILY KINETIC RING");
 
-    const ringPct = easeOutCubic(progress(lt, 0.35, 1.8));
+    const ringPct = easeOutCubic(progress(lt, 0.3, 1.8));
     const doneCount = ringPct < 0.33 ? 1 : ringPct < 0.67 ? 2 : 3;
 
-    // Animated ring drawer
     function drawRing(cx, cy, r, sw) {
       ctx.save();
       ctx.beginPath();
@@ -380,53 +731,48 @@
       ctx.lineWidth = sw;
       ctx.stroke();
 
+      ctx.shadowColor = C.volt;
+      ctx.shadowBlur = doneCount === 3 ? 22 : 8;
       ctx.beginPath();
       ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.05, ringPct));
       ctx.strokeStyle = C.volt;
       ctx.lineWidth = sw;
       ctx.lineCap = "round";
       ctx.stroke();
+      ctx.shadowBlur = 0;
 
       ctx.fillStyle = C.ink;
-      ctx.font = `800 ${Math.round(r * 0.62)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.font = `800 ${Math.round(r * 0.60)}px -apple-system, BlinkMacSystemFont, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(`${doneCount}/3`, cx, cy - r * 0.08);
       ctx.fillStyle = C.volt;
-      ctx.font = `700 ${Math.round(r * 0.18)}px ui-monospace, Menlo, monospace`;
+      ctx.font = `700 ${Math.round(r * 0.17)}px ui-monospace, Menlo, monospace`;
       ctx.fillText(doneCount === 3 ? "RING CLOSED" : "DAILY RING", cx, cy + r * 0.34);
       ctx.restore();
     }
 
     const cards = [
-      { n: "01", title: "BOXING", sub: "1:1 Glove Tracking · 3s KO Replay", t0: 0.35, done: ringPct > 0.25 },
-      { n: "02", title: "TENNIS", sub: "60 FPS Locked · Clay, Grass & Hard", t0: 0.85, done: ringPct > 0.58 },
-      { n: "03", title: "BASEBALL", sub: "Swept Barrel · 489 ft Moonshots", t0: 1.35, done: ringPct > 0.88 },
+      { n: "01", title: "BOXING", sub: "1:1 Glove Tracking · 3s KO Replay", t0: 0.3, done: ringPct > 0.25 },
+      { n: "02", title: "TENNIS", sub: "60 FPS Locked · Clay, Grass & Hard", t0: 0.8, done: ringPct > 0.58 },
+      { n: "03", title: "BASEBALL", sub: "Swept Barrel · 489 ft Moonshots", t0: 1.3, done: ringPct > 0.88 },
     ];
 
     if (FMT === "16x9") {
-      drawKineticLines(
-        [
-          { text: "3 SPORTS.", color: C.ink },
-          { text: "1 RING.", color: C.volt },
-        ],
-        88, 225, 110, 104, "left", C.ink, lt, 0.0, 0.06
-      );
+      drawKineticLines([{ text: "3 SPORTS.", color: C.ink }, { text: "1 RING.", color: C.volt }], 88, 225, 110, 104, "left", C.ink, lt, 0.0, 0.06);
       drawRing(340, 625, 210, 32);
-
       cards.forEach((c, i) => {
-        const p = springUI(progress(lt, c.t0, 0.38));
-        const cx = 740 + (1 - p) * 60;
+        const p = springUI(progress(lt, c.t0, 0.36));
+        const cx = 740 + (1 - p) * 56;
         const cy = 225 + i * 218;
         ctx.save();
         ctx.globalAlpha = clamp(p * 1.5);
         roundRect(cx, cy, 1060, 180, 26);
-        ctx.fillStyle = c.done ? "rgba(200, 240, 106, 0.1)" : C.surface;
+        ctx.fillStyle = c.done ? C.voltSoft : C.surface;
         ctx.fill();
         ctx.strokeStyle = c.done ? C.volt : C.rule;
         ctx.lineWidth = c.done ? 3.5 : 2;
         ctx.stroke();
-
         ctx.fillStyle = C.volt;
         ctx.font = `700 32px ui-monospace, Menlo, monospace`;
         ctx.fillText(c.n, cx + 44, cy + 72);
@@ -436,7 +782,6 @@
         ctx.fillStyle = C.muted;
         ctx.font = `600 34px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillText(c.sub, cx + 128, cy + 138);
-
         if (c.done) {
           ctx.fillStyle = C.volt;
           roundRect(cx + 870, cy + 58, 146, 62, 31);
@@ -450,26 +795,19 @@
         ctx.restore();
       });
     } else if (IS_PORTRAIT) {
-      drawKineticLines(
-        [
-          { text: "3 SPORTS.", color: C.ink },
-          { text: "1 DAILY RING.", color: C.volt },
-        ],
-        W / 2, 260, 106, 98, "center", C.ink, lt, 0.0, 0.06
-      );
+      drawKineticLines([{ text: "3 SPORTS.", color: C.ink }, { text: "1 DAILY RING.", color: C.volt }], W / 2, 260, 106, 98, "center", C.ink, lt, 0.0, 0.06);
       drawRing(W / 2, 650, 195, 30);
       cards.forEach((c, i) => {
-        const p = springUI(progress(lt, c.t0, 0.38));
+        const p = springUI(progress(lt, c.t0, 0.36));
         const cy = 960 + i * 245;
         ctx.save();
         ctx.globalAlpha = clamp(p * 1.5);
-        roundRect(74, cy + (1 - p) * 35, W - 148, 200, 26);
-        ctx.fillStyle = c.done ? "rgba(200, 240, 106, 0.1)" : C.surface;
+        roundRect(74, cy + (1 - p) * 32, W - 148, 200, 26);
+        ctx.fillStyle = c.done ? C.voltSoft : C.surface;
         ctx.fill();
         ctx.strokeStyle = c.done ? C.volt : C.rule;
         ctx.lineWidth = c.done ? 3.5 : 2;
         ctx.stroke();
-
         ctx.fillStyle = C.volt;
         ctx.font = `700 30px ui-monospace, Menlo, monospace`;
         ctx.fillText(`${c.n} / ${c.done ? "CLOSED ✓" : "READY"}`, 114, cy + 68);
@@ -482,15 +820,15 @@
         ctx.restore();
       });
     } else {
-      drawKineticLines([{ text: "3 SPORTS. 1 RING.", color: C.volt }], W / 2, 195, 90, 86, "center", C.volt, lt, 0.0, 0.05);
-      drawRing(W / 2, 425, 130, 24);
+      drawKineticLines([{ text: "3 SPORTS. 1 RING.", color: C.volt }], W / 2, 190, 90, 86, "center", C.volt, lt, 0.0, 0.05);
+      drawRing(W / 2, 415, 130, 24);
       cards.forEach((c, i) => {
-        const p = springUI(progress(lt, c.t0, 0.38));
-        const cy = 605 + i * 136;
+        const p = springUI(progress(lt, c.t0, 0.36));
+        const cy = 595 + i * 136;
         ctx.save();
         ctx.globalAlpha = clamp(p * 1.5);
         roundRect(72, cy, W - 144, 114, 20);
-        ctx.fillStyle = c.done ? "rgba(200, 240, 106, 0.1)" : C.surface;
+        ctx.fillStyle = c.done ? C.voltSoft : C.surface;
         ctx.fill();
         ctx.strokeStyle = c.done ? C.volt : C.rule;
         ctx.lineWidth = 2.5;
@@ -502,7 +840,7 @@
         ctx.font = `800 46px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillText(c.title, 178, cy + 68);
         ctx.fillStyle = C.muted;
-        ctx.font = `600 26px -apple-system, Menlo, monospace`;
+        ctx.font = `600 26px ui-monospace, Menlo, monospace`;
         ctx.textAlign = "right";
         ctx.fillText(c.done ? "DONE ✓" : "READY", W - 108, cy + 66);
         ctx.textAlign = "left";
@@ -511,78 +849,168 @@
     }
   }
 
-  // GENERIC SPORT FEATURE SCENE (Boxing, Tennis, Baseball)
+  // SCENES 3, 4, 5: SPORT DEEP DIVE WITH UNMASKED PHONE + 2.8x CAMERA LOUPE + ANIMATED DATA VIZ
   function sceneSport(t, tStart, config) {
     const lt = t - tStart;
-    drawHardwareGrid(t, 0.12);
+    drawHardwareGrid(t, 0.14);
     drawTopBar(t, config.tag, config.counter);
     const img = getSportFrame(config.sport, lt, config.frameOffset, config.speed);
-    const slide = springUI(progress(lt, 0.0, 0.35));
+    const slide = springUI(progress(lt, 0.0, 0.34));
 
     if (FMT === "16x9") {
-      // Alternate left/right phone side for dynamic visual variety
       const phoneRight = config.phoneSide === "right";
-      const pw = 505;
-      const ph = 832;
-      const px = phoneRight ? W - pw - 115 : 115;
-      const py = (H - ph) / 2 + 16;
+      const pw = 490;
+      const ph = 808;
+      const px = phoneRight ? W - pw - 92 : 92;
+      const py = (H - ph) / 2 + 22;
+
+      const loupeW = 248;
+      const loupeH = 336;
+      const loupeX = phoneRight ? px - loupeW - 44 : px + pw + 44;
+      const loupeY = py + ph - loupeH - 22;
+
+      const tx = phoneRight ? 88 : loupeX + loupeW + 64;
+      const cw = phoneRight ? loupeX - tx - 48 : W - tx - 88;
 
       ctx.save();
-      ctx.translate(px + pw / 2 + (1 - slide) * (phoneRight ? 120 : -120), py + ph / 2);
-      ctx.scale(0.95 + slide * 0.05 + beatPulse(t) * 0.008, 0.95 + slide * 0.05 + beatPulse(t) * 0.008);
-      drawPhoneBezel(-pw / 2, -ph / 2, pw, ph, img, config.badge);
+      ctx.translate(px + pw / 2 + (1 - slide) * (phoneRight ? 100 : -100), py + ph / 2);
+      ctx.scale(0.96 + slide * 0.04 + beatPulse(t) * 0.008, 0.96 + slide * 0.04 + beatPulse(t) * 0.008);
+      drawPhoneBezel(-pw / 2, -ph / 2, pw, ph, img, t, config.sport);
       ctx.restore();
 
-      const tx = phoneRight ? 96 : px + pw + 110;
-      const cw = 980;
-      drawKineticLines(config.headline, tx, 275, 114, 108, "left", C.ink, lt, 0.02, 0.06);
-      config.chips.forEach((chip, i) => {
-        drawTelemetryChip(tx, 460 + i * 148, cw - 60, 122, chip[0], chip[1], lt, 0.38 + i * 0.68, i === 2);
-      });
+      drawCameraLoupe(img, { x: px, y: py, w: pw, h: ph }, { x: loupeX, y: loupeY, w: loupeW, h: loupeH }, config.sport, t, tStart + 0.18);
+
+      drawKineticLines(config.headline, tx, 248, 108, 98, "left", C.ink, lt, 0.02, 0.06);
+      drawTelemetryChip(tx, 418, cw, 108, config.chips[0][0], config.chips[0][1], lt, 0.25, false);
+      drawTelemetryChip(tx, 544, cw, 108, config.chips[1][0], config.chips[1][1], lt, 0.55, false);
+      drawAnimatedVizCard(tx, 676, cw, 244, config.sport, lt);
     } else if (IS_PORTRAIT) {
-      drawKineticLines(config.headline, W / 2, 235, 100, 92, "center", C.ink, lt, 0.02, 0.06);
-      const pw = 570;
-      const ph = 940;
+      drawKineticLines(config.headline, W / 2, 232, 98, 90, "center", C.ink, lt, 0.02, 0.06);
+
+      // Left unobstructed phone + right magnified camera loupe + stacked chips above loupe!
+      const pw = 548;
+      const ph = 904;
+      const px = 64;
+      const py = 390;
+
+      const loupeRect = { x: 668, y: 785, w: 348, h: 472 };
+      drawTelemetryChip(668, 410, 348, 120, config.chips[0][0], config.chips[0][2] || config.chips[0][1], lt, 0.25, false);
+      drawTelemetryChip(668, 548, 348, 120, config.chips[1][0], config.chips[1][2] || config.chips[1][1], lt, 0.55, true);
+
       ctx.save();
-      ctx.translate(W / 2, 925 + (1 - slide) * 55);
-      ctx.scale(0.95 + slide * 0.05 + beatPulse(t) * 0.008, 0.95 + slide * 0.05 + beatPulse(t) * 0.008);
-      drawPhoneBezel(-pw / 2, -ph / 2, pw, ph, img, config.badge);
+      ctx.translate(px + pw / 2, py + ph / 2 + (1 - slide) * 44);
+      ctx.scale(0.96 + slide * 0.04 + beatPulse(t) * 0.008, 0.96 + slide * 0.04 + beatPulse(t) * 0.008);
+      drawPhoneBezel(-pw / 2, -ph / 2, pw, ph, img, t, config.sport);
       ctx.restore();
 
-      config.chips.forEach((chip, i) => {
-        drawTelemetryChip(84, 1445 + i * 130, W - 168, 112, chip[0], chip[1], lt, 0.32 + i * 0.62, i === 2);
-      });
+      drawCameraLoupe(img, { x: px, y: py, w: pw, h: ph }, loupeRect, config.sport, t, tStart + 0.18);
+
+      // Full-width animated data viz card cleanly below phone + loupe!
+      drawAnimatedVizCard(64, 1380, W - 128, 340, config.sport, lt);
     } else {
       // 1x1 Square
-      drawKineticLines(config.headline, 64, 210, 88, 82, "left", C.ink, lt, 0.02, 0.06);
-      const pw = 400;
-      const ph = 660;
+      drawKineticLines(config.headline, 64, 185, 82, 74, "left", C.ink, lt, 0.02, 0.06);
+      const pw = 378;
+      const ph = 622;
+      const px = W - pw - 64;
+      const py = 180;
+      const loupeRect = { x: 64, y: 470, w: 230, h: 310 };
+
       ctx.save();
-      ctx.translate(W - 262, H / 2 + 56);
-      ctx.scale(0.94 + slide * 0.06, 0.94 + slide * 0.06);
-      drawPhoneBezel(-pw / 2, -ph / 2, pw, ph, img, config.badge);
+      ctx.translate(px + pw / 2, py + ph / 2);
+      ctx.scale(0.95 + slide * 0.05, 0.95 + slide * 0.05);
+      drawPhoneBezel(-pw / 2, -ph / 2, pw, ph, img, t, config.sport);
       ctx.restore();
-      config.chips.forEach((chip, i) => {
-        drawTelemetryChip(64, 415 + i * 145, 515, 120, chip[0], chip[1], lt, 0.32 + i * 0.62, i === 2);
-      });
+
+      drawCameraLoupe(img, { x: px, y: py, w: pw, h: ph }, loupeRect, config.sport, t, tStart + 0.18);
+      drawTelemetryChip(64, 330, 500, 108, config.chips[0][0], config.chips[0][1], lt, 0.25, false);
+      drawAnimatedVizCard(330, 820, W - 394, 195, config.sport, lt);
     }
   }
 
-  // SCENE 6 (20.15625 -> 22.03125s): UNDENIABLE PROOF SLAM
+  // SCENE 6 (18.75 -> 20.15625s): @vfxproxima #12 — 3D Z-AXIS MOMENTUM FLY-THROUGH WALL
+  function sceneFlyThrough(t) {
+    const lt = t - 18.75;
+    drawHardwareGrid(t, 0.22);
+
+    const sportsList = ["boxing", "tennis", "baseball"];
+    const activeWord = lt < 0.46875 ? "BOXING." : lt < 0.9375 ? "TENNIS." : "BASEBALL.";
+
+    // 18 real gameplay cards flying smoothly past the camera along Z axis
+    ctx.save();
+    for (let i = 0; i < 18; i++) {
+      const sport = sportsList[i % 3];
+      const img = getSportFrame(sport, lt * 0.8 + i * 0.35, 0.5, 1.0);
+      if (!img) continue;
+      // Deterministic radial spread angle (golden angle)
+      const angle = i * 2.39996 + lt * 0.25;
+      const radiusBase = 0.28 + ((i * 37) % 100) / 140;
+      const z = ((1.0 - ((lt * 0.85 + i / 18) % 1.0)) * 2.2) + 0.25;
+      const persp = 1.0 / z;
+      const cx = W * 0.5 + Math.cos(angle) * radiusBase * Math.min(W, H) * 0.72 * persp;
+      const cy = H * 0.5 + Math.sin(angle) * radiusBase * Math.min(W, H) * 0.58 * persp;
+      const cw = 180 * persp;
+      const ch = 296 * persp;
+      const alpha = clamp((1 - (z - 0.25) / 2.2) * 0.95);
+      ctx.save();
+      ctx.globalAlpha = alpha * 0.72;
+      roundRect(cx - cw * 0.5, cy - ch * 0.5, cw, ch, 14 * persp);
+      ctx.save();
+      ctx.clip();
+      ctx.drawImage(img, cx - cw * 0.5, cy - ch * 0.5, cw, ch);
+      ctx.restore();
+      ctx.strokeStyle = "rgba(200, 240, 106, 0.4)";
+      ctx.lineWidth = 2;
+      roundRect(cx - cw * 0.5, cy - ch * 0.5, cw, ch, 14 * persp);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // Dark center halo for razor-sharp headline contrast
+    const halo = ctx.createRadialGradient(W * 0.5, H * 0.5, 40, W * 0.5, H * 0.5, Math.min(W, H) * 0.52);
+    halo.addColorStop(0, "rgba(10, 18, 14, 0.90)");
+    halo.addColorStop(1, "rgba(10, 18, 14, 0)");
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, W, H);
+
+    // Punching single word per beat
+    const wordStart = lt < 0.46875 ? 0 : lt < 0.9375 ? 0.46875 : 0.9375;
+    const wp = easeOutExp(progress(lt, wordStart, 0.16));
+    ctx.save();
+    ctx.translate(W * 0.5, H * 0.5);
+    ctx.scale(lerp(1.22, 1.0, wp), lerp(1.22, 1.0, wp));
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = C.volt;
+    ctx.font = `900 ${IS_PORTRAIT ? 156 : IS_SQUARE ? 148 : 196}px -apple-system, BlinkMacSystemFont, sans-serif`;
+    ctx.fillText(activeWord, 0, 0);
+    ctx.restore();
+  }
+
+  // SCENE 7 (20.15625 -> 21.84375s): @vfxproxima #08 — ZOOM-IN PROOF SLAM
   function sceneProof(t) {
     const lt = t - 20.15625;
-    drawHardwareGrid(t, 0.2);
+    drawHardwareGrid(t, 0.22);
     drawTopBar(t, "VERIFIED ON PHYSICAL iPHONE", "ZERO APP STORE WAIT");
+
+    const zoom = lerp(0.95, 1.05, easeInOutCubic(lt / 1.68));
+    const fpsTick = Math.round(lerp(0, 60, easeOutCubic(progress(lt, 0.52, 0.65))));
+
+    ctx.save();
+    ctx.translate(W * 0.5, H * 0.5);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-W * 0.5, -H * 0.5);
 
     const stats = [
       { big: "3", label: "FULL AR SPORTS", t0: 0.0 },
-      { big: "0", label: "DOWNLOADS REQUIRED", t0: 0.34 },
-      { big: "60", label: "FPS ON-DEVICE", t0: 0.68 },
+      { big: "0", label: "DOWNLOADS REQUIRED", t0: 0.26 },
+      { big: String(fpsTick), label: "FPS ON-DEVICE", t0: 0.52 },
     ];
 
     if (FMT === "16x9") {
       stats.forEach((s, i) => {
-        const p = springUI(progress(lt, s.t0, 0.3));
+        const p = springUI(progress(lt, s.t0, 0.28));
         const cx = 360 + i * 600;
         ctx.save();
         ctx.globalAlpha = clamp(p * 1.6);
@@ -600,8 +1028,8 @@
       });
     } else if (IS_PORTRAIT) {
       stats.forEach((s, i) => {
-        const p = springUI(progress(lt, s.t0, 0.3));
-        const cy = 470 + i * 470;
+        const p = springUI(progress(lt, s.t0, 0.28));
+        const cy = 480 + i * 460;
         ctx.save();
         ctx.globalAlpha = clamp(p * 1.6);
         ctx.textAlign = "center";
@@ -616,7 +1044,7 @@
       });
     } else {
       stats.forEach((s, i) => {
-        const p = springUI(progress(lt, s.t0, 0.3));
+        const p = springUI(progress(lt, s.t0, 0.28));
         const cy = 285 + i * 265;
         ctx.save();
         ctx.globalAlpha = clamp(p * 1.6);
@@ -631,19 +1059,31 @@
         ctx.restore();
       });
     }
+    ctx.restore();
   }
 
-  // SCENE 7 (22.03125 -> 24.00s): BRAND LOCKUP & CTA HOLD (CLEAN 2s)
+  // SCENE 8 (21.84375 -> 24.00s): @vfxproxima #13 & #14 — SLOWED WORD-BY-WORD END CARD & LOCKUP HOLD
   function sceneLockup(t) {
-    const lt = t - 22.03125;
-    drawHardwareGrid(t, 0.16);
+    const lt = t - 21.84375;
+    drawHardwareGrid(t, 0.14);
 
-    const p = springUI(progress(lt, 0.0, 0.34));
     const cx = W / 2;
-    const cy = H / 2 - (IS_PORTRAIT ? 80 : 30);
+    const cy = H / 2 - (IS_PORTRAIT ? 60 : 20);
+    const p = springUI(progress(lt, 0.0, 0.34));
+
+    // Word-by-word rhythmic deceleration tagline above mark
+    const words = ["Play", "right", "now", "in", "Safari."];
+    const shownCount = Math.min(words.length, Math.floor(lt / 0.16) + 1);
+    ctx.save();
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = C.muted;
+    ctx.font = `600 ${IS_PORTRAIT ? 44 : 40}px -apple-system, BlinkMacSystemFont, sans-serif`;
+    ctx.fillText(words.slice(0, shownCount).join(" "), cx, cy - (IS_PORTRAIT ? 355 : 325));
+    ctx.restore();
 
     ctx.save();
-    ctx.translate(cx, cy - (IS_PORTRAIT ? 210 : 190));
+    ctx.translate(cx, cy - (IS_PORTRAIT ? 185 : 175));
     ctx.scale(0.86 + p * 0.14, 0.86 + p * 0.14);
     roundRect(-78, -78, 156, 156, 36);
     ctx.fillStyle = C.volt;
@@ -660,29 +1100,27 @@
     ctx.textBaseline = "middle";
     ctx.fillStyle = C.ink;
     ctx.font = `900 ${IS_PORTRAIT ? 116 : IS_SQUARE ? 104 : 132}px -apple-system, BlinkMacSystemFont, sans-serif`;
-    ctx.fillText("JIKU SPORTS", cx, cy + (IS_PORTRAIT ? 10 : 18));
+    ctx.fillText("JIKU SPORTS", cx, cy + (IS_PORTRAIT ? 30 : 32));
 
     ctx.fillStyle = C.muted;
     ctx.font = `700 ${IS_PORTRAIT ? 40 : 38}px ui-monospace, Menlo, monospace`;
-    ctx.fillText("BOXING  ·  TENNIS  ·  BASEBALL", cx, cy + (IS_PORTRAIT ? 110 : 112));
+    ctx.fillText("BOXING  ·  TENNIS  ·  BASEBALL", cx, cy + (IS_PORTRAIT ? 126 : 124));
 
-    // Giant unmistakable Volt URL pill
     const pw = IS_PORTRAIT ? 860 : IS_SQUARE ? 840 : 880;
     const ph = 110;
-    roundRect(cx - pw / 2, cy + (IS_PORTRAIT ? 200 : 190), pw, ph, 55);
+    roundRect(cx - pw / 2, cy + (IS_PORTRAIT ? 210 : 200), pw, ph, 55);
     ctx.fillStyle = C.volt;
     ctx.fill();
     ctx.fillStyle = C.bg;
     ctx.font = `900 ${IS_PORTRAIT ? 48 : 50}px ui-monospace, Menlo, monospace`;
-    ctx.fillText("jiku-sports.vercel.app", cx, cy + (IS_PORTRAIT ? 255 : 245));
+    ctx.fillText("jiku-sports.vercel.app", cx, cy + (IS_PORTRAIT ? 265 : 255));
 
     ctx.fillStyle = C.muted;
     ctx.font = `600 ${IS_PORTRAIT ? 34 : 32}px -apple-system, BlinkMacSystemFont, sans-serif`;
-    ctx.fillText("FREE RIGHT NOW · iPHONE SAFARI & WEB", cx, cy + (IS_PORTRAIT ? 375 : 355));
+    ctx.fillText("FREE RIGHT NOW · iPHONE SAFARI & WEB", cx, cy + (IS_PORTRAIT ? 385 : 365));
     ctx.restore();
   }
 
-  // Master pure-function renderer: seek(t)
   function render(rawT) {
     const t = clamp(Number(rawT) || 0, 0, DURATION);
 
@@ -690,7 +1128,7 @@
       sceneHook(t);
     } else if (t < 6.5625) {
       sceneUnified(t);
-    } else if (t < 11.25) {
+    } else if (t < 10.78125) {
       sceneSport(t, 6.5625, {
         sport: "boxing",
         tag: "01 / JIKU BOXING",
@@ -698,56 +1136,52 @@
         phoneSide: "right",
         frameOffset: 1.5,
         speed: 1.0,
-        badge: "1:1 GLOVES",
         headline: [
           { text: "THROW REAL", color: C.ink },
           { text: "COMBOS.", color: C.volt },
         ],
         chips: [
-          ["TRACKING", "1:1 Wrist-to-Glove Lock"],
-          ["DEFENSE", "Slip → Counter Crit Window"],
-          ["FINISH", "3s 90-Frame KO Replay"],
+          ["TRACKING", "1:1 Wrist-to-Glove Lock", "1:1 Glove Lock"],
+          ["DEFENSE", "Slip → Counter Crit", "Slip → Crit"],
         ],
       });
-    } else if (t < 15.9375) {
-      sceneSport(t, 11.25, {
+    } else if (t < 15.0) {
+      sceneSport(t, 10.78125, {
         sport: "tennis",
         tag: "02 / JIKU TENNIS",
         counter: "CLAY · GRASS · HARD",
         phoneSide: "left",
         frameOffset: 0.6,
         speed: 1.0,
-        badge: "60 FPS LOCK",
         headline: [
           { text: "60 FPS", color: C.volt },
           { text: "COURT AR.", color: C.ink },
         ],
         chips: [
-          ["TELEMETRY", "60/60 FPS · 17.0ms p95"],
-          ["PHYSICS", "Clay, Grass & Hard Bounces"],
-          ["RIVAL AI", "Adapts to Last 4 Shots"],
+          ["SURFACES", "Clay, Grass & Hard", "Clay·Grass·Hard"],
+          ["RIVAL AI", "Adapts to Last 4 Shots", "Adaptive AI"],
         ],
       });
-    } else if (t < 20.15625) {
-      sceneSport(t, 15.9375, {
+    } else if (t < 18.75) {
+      sceneSport(t, 15.0, {
         sport: "baseball",
         tag: "03 / JIKU BASEBALL",
         counter: "DAILY HOME RUN DERBY",
         phoneSide: "right",
         frameOffset: 0.8,
         speed: 1.0,
-        badge: "489 FT HR",
         headline: [
           { text: "CRUSH", color: C.ink },
           { text: "MOONSHOTS.", color: C.volt },
         ],
         chips: [
-          ["CONTACT", "Swept Barrel · 120Hz Buffer"],
-          ["ACCURACY", "0% False Hits (250k Sims)"],
-          ["STATCAST", "489 FT Peak Exit Flight"],
+          ["CONTACT", "Swept Barrel · 120Hz", "Swept Barrel"],
+          ["ACCURACY", "0% False Hits (250k)", "0% False Hits"],
         ],
       });
-    } else if (t < 22.03125) {
+    } else if (t < 20.15625) {
+      sceneFlyThrough(t);
+    } else if (t < 21.84375) {
       sceneProof(t);
     } else {
       sceneLockup(t);
@@ -755,19 +1189,18 @@
 
     drawProgressRail(t);
 
-    // Subtle crisp 2-frame white flash right on beat scene cuts
-    const cuts = [2.8125, 6.5625, 11.25, 15.9375, 20.15625, 22.03125];
+    // Crisp 2-frame Volt flash on major beat cuts (incl. hook 3-sport flash cuts!)
+    const cuts = [0.9375, 1.875, 2.8125, 6.5625, 10.78125, 15.0, 18.75, 20.15625, 21.84375];
     for (const ct of cuts) {
       const d = t - ct;
-      if (d >= 0 && d < 0.08) {
-        ctx.fillStyle = `rgba(200, 240, 106, ${((1 - d / 0.08) * 0.22).toFixed(3)})`;
+      if (d >= 0 && d < 0.075) {
+        ctx.fillStyle = `rgba(200, 240, 106, ${((1 - d / 0.075) * 0.24).toFixed(3)})`;
         ctx.fillRect(0, 0, W, H);
       }
     }
   }
 
   window.seek = render;
-  // Draw frame 0 immediately once frames start loading (re-drawn on seek by Playwright)
   render(0);
 })();
 </script>

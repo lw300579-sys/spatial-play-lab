@@ -31,7 +31,7 @@ const FORMATS = (process.env.FORMATS || "16x9,9x16,1x1")
 const SPEC = {
   "16x9": { width: 1920, height: 1080, file: "jiku-sports-launch-16x9.mp4", sheet: "contact-sheet-16x9.png" },
   "9x16": { width: 1080, height: 1920, file: "jiku-sports-launch-9x16.mp4", sheet: "contact-sheet-9x16.png" },
-  "1x1":  { width: 1080, height: 1080, file: "jiku-sports-launch-1x1.mp4",  sheet: null },
+  "1x1":  { width: 1080, height: 1080, file: "jiku-sports-launch-1x1.mp4",  sheet: "contact-sheet-1x1.png" },
 };
 
 const MIME = {
