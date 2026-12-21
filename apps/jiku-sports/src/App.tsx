@@ -3,6 +3,8 @@ import { TriathlonRing } from "./components/TriathlonRing.tsx";
 import { SportStage } from "./components/SportStage.tsx";
 import { DailyLeaderboardPanel } from "./components/DailyLeaderboardPanel.tsx";
 import { HighlightStudio } from "./components/HighlightStudio.tsx";
+import { IconPassport, IconPlay, IconSpark, IconTrophy } from "./components/Icons.tsx";
+import { OnboardingFlow } from "./components/OnboardingFlow.tsx";
 import { PassportModal } from "./components/PassportModal.tsx";
 import {
   downloadHabitIcs,
@@ -18,6 +20,12 @@ import {
   loadPassport,
   savePassport,
 } from "./lib/passportStore.ts";
+import {
+  hasCompletedOnboarding,
+  markOnboardingComplete,
+  resetOnboarding,
+  type OnboardingResult,
+} from "./lib/shareIntents.ts";
 import { getSportMeta } from "./lib/sportsRegistry.ts";
 
 type AppTab = "home" | "leaderboards" | "studio" | "passport";
@@ -27,6 +35,15 @@ export function App() {
   const [playingSport, setPlayingSport] = useState<JikuSportId | null>(null);
   const [passport, setPassport] = useState<JikuPassportState>(() => loadPassport());
   const [toast, setToast] = useState<string>("");
+  const [showOnboarding, setShowOnboarding] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("sport") || params.get("tab")) return false;
+    const initialPassport = loadPassport();
+    const hasRuns = Object.values(initialPassport.sports).some((s) => s.sessionsCompleted > 0);
+    if (hasRuns) return false;
+    return !hasCompletedOnboarding();
+  });
   const [revenge] = useState(() =>
     typeof window !== "undefined" ? parseRevengeChallenge(window.location.search) : null,
   );
@@ -76,8 +93,37 @@ export function App() {
   }
 
   function handleLaunchSport(sport: JikuSportId) {
+    triggerCrossPlatformHaptic("light");
     setPlayingSport(sport);
     jikuCohort.track("sport_launched", { sport });
+  }
+
+  function handleOnboardingComplete(result: OnboardingResult) {
+    markOnboardingComplete();
+    const updated: JikuPassportState = {
+      ...passport,
+      displayName: result.displayName,
+      updatedAt: new Date().toISOString(),
+    };
+    setPassport(updated);
+    savePassport(updated);
+    setShowOnboarding(false);
+    jikuCohort.track("onboarding_completed", {
+      sport: result.sport,
+      goalMode: result.goalMode,
+    });
+    handleLaunchSport(result.sport);
+  }
+
+  function handleOnboardingSkip() {
+    markOnboardingComplete();
+    setShowOnboarding(false);
+    jikuCohort.track("onboarding_skipped", {});
+  }
+
+  function handleReplayIntro() {
+    resetOnboarding();
+    setShowOnboarding(true);
   }
 
   function handleUpdatePassport(next: JikuPassportState) {
@@ -187,7 +233,7 @@ export function App() {
             onCompleteRun={handleComplete}
           />
         ) : (
-          <>
+          <div key={tab} className="jk-tab-pane">
             {tab === "home" && (
               <TriathlonRing
                 passport={passport}
@@ -196,37 +242,55 @@ export function App() {
                   const meta = getSportMeta(sport);
                   handleComplete(sport, meta.sampleBestScore, `Check-in (${meta.dailyModeLabel})`);
                 }}
+                onReplayIntro={handleReplayIntro}
               />
             )}
-            {tab === "leaderboards" && <DailyLeaderboardPanel passport={passport} />}
+            {tab === "leaderboards" && (
+              <DailyLeaderboardPanel passport={passport} onLaunchSport={handleLaunchSport} />
+            )}
             {tab === "studio" && <HighlightStudio passport={passport} />}
             {tab === "passport" && (
               <PassportModal passport={passport} onUpdatePassport={handleUpdatePassport} />
             )}
-          </>
+          </div>
         )}
       </main>
+
+      {showOnboarding && !isPlaying && (
+        <OnboardingFlow
+          initialName={passport.displayName}
+          onComplete={handleOnboardingComplete}
+          onSkip={handleOnboardingSkip}
+        />
+      )}
 
       {!isPlaying && (
         <nav className="jk-bottom-nav" aria-label="Jiku Sports navigation">
           {(
             [
-              { id: "home", label: "Play" },
-              { id: "leaderboards", label: "Ranks" },
-              { id: "studio", label: "Studio" },
-              { id: "passport", label: "Passport" },
+              { id: "home", label: "Play", Icon: IconPlay },
+              { id: "leaderboards", label: "Ranks", Icon: IconTrophy },
+              { id: "studio", label: "Studio", Icon: IconSpark },
+              { id: "passport", label: "Passport", Icon: IconPassport },
             ] as const
-          ).map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-current={tab === item.id ? "page" : undefined}
-              className={`jk-nav-btn ${tab === item.id ? "is-active" : ""}`}
-              onClick={() => setTab(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
+          ).map(({ id, label, Icon }) => {
+            const active = tab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-current={active ? "page" : undefined}
+                className={`jk-nav-btn ${active ? "is-active" : ""}`}
+                onClick={() => {
+                  if (!active) triggerCrossPlatformHaptic("light");
+                  setTab(id);
+                }}
+              >
+                <Icon active={active} size={20} />
+                <span>{label}</span>
+              </button>
+            );
+          })}
         </nav>
       )}
     </div>

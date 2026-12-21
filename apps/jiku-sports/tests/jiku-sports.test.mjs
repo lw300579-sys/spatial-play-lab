@@ -13,6 +13,7 @@ import {
 } from "../src/lib/habitCore.ts";
 import { JIKU_SPORTS, getSportMeta } from "../src/lib/sportsRegistry.ts";
 import { buildPassportSyncPayload, PASSPORT_SYNC_ENDPOINT } from "../src/lib/passportStore.ts";
+import { buildSportChallengeTweet, buildXShareIntentUrl } from "../src/lib/shareIntents.ts";
 
 test("Jiku Sports registry covers all 3 flagship arcade sports with daily deep-links", () => {
   assert.equal(JIKU_SPORTS.length, 3);
@@ -66,4 +67,17 @@ test("buildPassportSyncPayload produces a valid passport-sync Edge Function body
   assert.equal(payload.currentStreak, p.streak.currentStreak);
   assert.equal(typeof payload.athleteIndex, "number");
   assert.equal(payload.state, p);
+});
+
+test("buildXShareIntentUrl & buildSportChallengeTweet produce valid viral share URLs", () => {
+  const pbTweet = buildSportChallengeTweet({
+    sportTitle: "Jiku Baseball",
+    metricLabel: "489 FT HR",
+    hasPersonalBest: true,
+  });
+  assert.ok(pbTweet.includes("489 FT HR"));
+  const intentUrl = buildXShareIntentUrl(pbTweet, "https://jiku-sports.vercel.app/?sport=baseball");
+  assert.ok(intentUrl.startsWith("https://x.com/intent/tweet?"));
+  const parsed = new URL(intentUrl);
+  assert.equal(parsed.searchParams.get("url"), "https://jiku-sports.vercel.app/?sport=baseball");
 });

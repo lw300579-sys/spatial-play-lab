@@ -1,6 +1,7 @@
 import { METRICS } from "./metrics";
 
 export type TechSpec = string;
+export const JIKU_SPORTS_URL = "https://jiku-sports.vercel.app/";
 export const JIKU_FITNESS_URL = "https://posture-app-six.vercel.app/";
 export const JIKU_BOXING_URL = "https://jiku-boxing.vercel.app/";
 export const JIKU_GLOVEWORK_URL = `${JIKU_BOXING_URL}gloves.html`;
@@ -224,6 +225,7 @@ export const matrixGames: PortfolioProject[] = [
     ],
     placement: "matrix",
     liveUrl: JIKU_TENNIS_URL,
+    extraUrls: [{ label: "Jiku Sports (3-in-1 App)", url: JIKU_SPORTS_URL }],
     preview: {
       src: "/captures/tennis-court.webp",
       caption: "iPhone gameplay · live camera",
@@ -265,6 +267,7 @@ export const matrixGames: PortfolioProject[] = [
     ],
     placement: "matrix",
     liveUrl: JIKU_BOXING_URL,
+    extraUrls: [{ label: "Jiku Sports (3-in-1 App)", url: JIKU_SPORTS_URL }],
     preview: {
       src: "/gameplay/boxing-iphone-punch.webp",
       caption: "iPhone gameplay · standalone",
@@ -386,6 +389,7 @@ export const matrixGames: PortfolioProject[] = [
     ],
     placement: "matrix",
     liveUrl: AR_BASEBALL_URL,
+    extraUrls: [{ label: "Jiku Sports (3-in-1 App)", url: JIKU_SPORTS_URL }],
     preview: {
       src: "/gameplay/baseball-contact.webp",
       caption: "iPhone gameplay · 426 ft HR",
@@ -577,9 +581,9 @@ export const caseStudies: PortfolioProject[] = [
       "Turning dense spatial data into plain-English search results and scouting reports a coach can use immediately.",
     ],
     requirements: "Broadcast HD/4K Feed · GPU Accelerated Inference · Real-Time WebSockets",
-    availabilityLabel: "R&D case study · public demo in progress",
+    availabilityLabel: "Live interactive web app (Tennis + Basketball 5v5 + 3D Stage)",
     privacyNote: "Production retention, deletion, and model-transmission policy must be defined before identifiable footage is used.",
-    lastVerified: "2026-09-26",
+    lastVerified: "2026-12-20",
     verificationLabel: "77 tests + implementation review",
     techSpecs: [
       "Monocular Homography (CRLB)",
@@ -622,7 +626,7 @@ export const caseStudies: PortfolioProject[] = [
       },
     ],
     placement: "case-study",
-    liveUrl: "https://tacticaledge-ruddy.vercel.app/matches",
+    liveUrl: "https://baseline-os-app.vercel.app/matches",
     preview: {
       src: "/media/screenshots/11_cc0_before_after_hardcourt_banner.png",
       screenshot: "/media/screenshots/03_cc0_hardcourt_workspace.png",

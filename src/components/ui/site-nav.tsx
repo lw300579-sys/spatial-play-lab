@@ -31,7 +31,7 @@ export function SiteNav({
             <span className="site-monogram" aria-hidden="true">
               {SITE.shortName}
             </span>
-            <span className="hidden font-display text-base font-semibold tracking-tight text-[var(--ink)] min-[460px]:inline">
+            <span className="hidden whitespace-nowrap font-display text-base font-semibold tracking-tight text-[var(--ink)] min-[600px]:inline">
               {SITE.name}
             </span>
           </a>
@@ -44,7 +44,7 @@ export function SiteNav({
             <span className="site-monogram" aria-hidden="true">
               {SITE.shortName}
             </span>
-            <span className="hidden font-display text-base font-semibold tracking-tight text-[var(--ink)] min-[460px]:inline">
+            <span className="hidden whitespace-nowrap font-display text-base font-semibold tracking-tight text-[var(--ink)] min-[600px]:inline">
               {SITE.name}
             </span>
           </Link>

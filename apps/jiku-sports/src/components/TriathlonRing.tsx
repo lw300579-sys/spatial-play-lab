@@ -8,15 +8,24 @@ import {
   type JikuPassportState,
   type JikuSportId,
 } from "../lib/habitCore.ts";
+import { buildSportChallengeTweet, buildXShareIntentUrl } from "../lib/shareIntents.ts";
 import { JIKU_SPORTS } from "../lib/sportsRegistry.ts";
+import { IconBaseball, IconBoxing, IconShare, IconTennis } from "./Icons.tsx";
+
+const SPORT_ICONS = {
+  boxing: IconBoxing,
+  tennis: IconTennis,
+  baseball: IconBaseball,
+} as const;
 
 interface TriathlonRingProps {
   passport: JikuPassportState;
   onLaunchSport: (sport: JikuSportId) => void;
   onQuickCheckIn: (sport: JikuSportId) => void;
+  onReplayIntro?: () => void;
 }
 
-export function TriathlonRing({ passport, onLaunchSport, onQuickCheckIn }: TriathlonRingProps) {
+export function TriathlonRing({ passport, onLaunchSport, onQuickCheckIn, onReplayIntro }: TriathlonRingProps) {
   const [countdown, setCountdown] = useState("--:--:--");
   const [icsSaved, setIcsSaved] = useState(false);
 
@@ -128,18 +137,24 @@ export function TriathlonRing({ passport, onLaunchSport, onQuickCheckIn }: Triat
         {JIKU_SPORTS.map((sport) => {
           const doneToday = triathlon.completedSports.includes(sport.id);
           const stats = passport.sports[sport.id];
+          const SportIcon = SPORT_ICONS[sport.id as keyof typeof SPORT_ICONS] ?? IconBoxing;
           return (
             <article key={sport.id} className={`jk-sport-card ${doneToday ? "is-done" : ""}`}>
               <div className="jk-sport-card-head">
-                <div>
-                  <p className="jk-sport-meta tabular">
-                    {sport.dailyModeLabel} · {sport.durationLabel}
-                  </p>
-                  <h3>{sport.title}</h3>
+                <div className="jk-sport-card-title-row">
+                  <span className={`jk-sport-icon-chip ${doneToday ? "is-done" : ""}`}>
+                    <SportIcon active={doneToday} size={20} />
+                  </span>
+                  <div>
+                    <p className="jk-sport-meta tabular">
+                      {sport.dailyModeLabel} · {sport.durationLabel}
+                    </p>
+                    <h3>{sport.title}</h3>
+                  </div>
                 </div>
                 <div className="jk-sport-card-meta-right tabular">
                   <span className={`jk-status-pill ${doneToday ? "is-complete" : ""}`}>
-                    {doneToday ? "Done ✓" : "Open"}
+                    {doneToday ? "Done ✓" : "Ready"}
                   </span>
                   <span className="jk-sport-best-inline">PB: {stats.bestLabel}</span>
                 </div>
@@ -151,19 +166,46 @@ export function TriathlonRing({ passport, onLaunchSport, onQuickCheckIn }: Triat
                   className="jk-btn jk-btn-primary jk-sport-play-btn"
                   onClick={() => onLaunchSport(sport.id)}
                 >
-                  Play {sport.dailyModeLabel}
+                  Step Into {sport.dailyModeLabel}
                 </button>
                 <button
                   type="button"
                   className="jk-btn jk-btn-secondary jk-sport-log-btn"
                   onClick={() => onQuickCheckIn(sport.id)}
                 >
-                  Log
+                  Quick Log
                 </button>
               </div>
             </article>
           );
         })}
+      </div>
+
+      <div className="jk-home-footer-bar">
+        <a
+          href={buildXShareIntentUrl(
+            buildSportChallengeTweet({
+              sportTitle: "Jiku Sports",
+              metricLabel: "3-Sport Ring",
+              hasPersonalBest: false,
+            }),
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="jk-btn jk-btn-ghost jk-btn-sm jk-x-cta"
+        >
+          <IconShare size={14} />
+          Challenge a Friend on X
+        </a>
+        {onReplayIntro && (
+          <button
+            type="button"
+            className="jk-legal-link"
+            onClick={onReplayIntro}
+          >
+            Replay Intro
+          </button>
+        )}
       </div>
     </section>
   );

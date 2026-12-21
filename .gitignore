@@ -57,3 +57,7 @@ supabase/.temp/
 packages/jiku-cloud/supabase/.temp/
 **/xcuserdata/
 *.xcuserstate
+
+# launch studio generated frames & rendered MP4 masters
+apps/jiku-sports/launch-studio/frames/
+apps/jiku-sports/launch-studio/out/

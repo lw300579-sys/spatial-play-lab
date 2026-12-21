@@ -636,7 +636,195 @@ html, body {
   padding: 0.3rem 0.5rem calc(0.3rem + env(safe-area-inset-bottom));
 }
 .jk-nav-btn {
-  min-height: 44px; border: 0; background: transparent; color: var(--ink-muted);
-  font-size: 0.76rem; font-weight: 600; border-radius: 8px; cursor: pointer;
+  min-height: 48px; border: 0; background: transparent; color: var(--ink-muted);
+  font-size: 0.7rem; font-weight: 600; border-radius: 10px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.16rem;
+  transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 120ms var(--ease-out);
 }
+.jk-nav-btn:active { transform: scale(0.95); }
 .jk-nav-btn.is-active { background: rgba(200, 240, 106, 0.14); color: var(--volt); }
+
+.jk-btn { transition: transform 120ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
+.jk-btn:active { transform: scale(0.97); }
+
+@keyframes jkPaneIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.jk-tab-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  animation: jkPaneIn 180ms var(--ease-out);
+}
+
+.jk-sport-card-title-row { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+.jk-sport-icon-chip {
+  width: 2.35rem; height: 2.35rem; border-radius: 10px; flex-shrink: 0;
+  display: grid; place-items: center;
+  background: var(--stage-raised); border: 1px solid var(--rule); color: var(--ink-light);
+}
+.jk-sport-icon-chip.is-done {
+  background: rgba(200, 240, 106, 0.16); border-color: rgba(200, 240, 106, 0.5); color: var(--volt);
+}
+
+.jk-home-footer-bar {
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.jk-x-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  text-decoration: none;
+}
+
+.jk-podium-empty {
+  margin-top: 0.9rem;
+  padding: 1.35rem 1rem;
+  border-radius: 12px;
+  border: 1px dashed rgba(200, 240, 106, 0.32);
+  background: var(--stage);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+}
+
+/* 10x Interactive Onboarding */
+.jk-onboard-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(10, 18, 14, 0.92);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.jk-onboard-card {
+  width: min(100%, 28rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(200, 240, 106, 0.28);
+  background: var(--stage-raised);
+  padding: 1.1rem;
+  animation: jkPaneIn 220ms var(--ease-out);
+}
+
+.jk-onboard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.jk-onboard-dots { display: flex; gap: 0.35rem; align-items: center; }
+.jk-onboard-dot {
+  width: 18px; height: 4px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: width 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+.jk-onboard-dot.is-done { background: rgba(200, 240, 106, 0.55); }
+.jk-onboard-dot.is-active { width: 32px; background: var(--volt); }
+
+.jk-onboard-skip {
+  background: transparent; border: 0; color: var(--ink-muted);
+  font-family: ui-monospace, monospace; font-size: 0.76rem; font-weight: 600;
+  padding: 0.3rem 0.45rem; cursor: pointer; min-height: 36px;
+}
+
+.jk-onboard-pane { display: flex; flex-direction: column; gap: 0.75rem; animation: jkPaneIn 180ms var(--ease-out); }
+.jk-onboard-h2 { margin: 0; font-size: 1.55rem; line-height: 1.12; letter-spacing: -0.03em; }
+.jk-onboard-sub { margin: 0; color: var(--ink-muted); font-size: 0.9rem; line-height: 1.45; }
+
+.jk-arena-pick-list, .jk-rhythm-list { display: flex; flex-direction: column; gap: 0.55rem; }
+.jk-arena-pick, .jk-rhythm-pick {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--rule);
+  background: var(--stage);
+  color: var(--ink-light);
+  border-radius: 12px;
+  padding: 0.78rem 0.85rem;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), transform 120ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.jk-arena-pick { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.72rem; }
+.jk-arena-pick:active, .jk-rhythm-pick:active { transform: scale(0.985); }
+.jk-arena-pick.is-active, .jk-rhythm-pick.is-active {
+  border-color: var(--volt);
+  background: rgba(200, 240, 106, 0.08);
+}
+
+.jk-arena-pick-icon {
+  width: 2.5rem; height: 2.5rem; border-radius: 10px;
+  display: grid; place-items: center;
+  background: var(--stage-raised); border: 1px solid var(--rule); color: var(--ink-light);
+}
+.jk-arena-pick.is-active .jk-arena-pick-icon {
+  background: var(--volt); color: #101d17; border-color: var(--volt);
+}
+
+.jk-arena-pick-copy { display: flex; flex-direction: column; gap: 0.16rem; min-width: 0; }
+.jk-arena-pick-copy strong { display: flex; flex-wrap: wrap; align-items: center; gap: 0.42rem; font-size: 0.98rem; }
+.jk-arena-pick-copy small, .jk-rhythm-pick small { color: var(--ink-muted); font-size: 0.78rem; line-height: 1.3; }
+.jk-arena-proof {
+  font-family: ui-monospace, monospace; font-size: 0.65rem; font-weight: 700;
+  color: var(--volt); background: rgba(200, 240, 106, 0.12);
+  padding: 0.12rem 0.42rem; border-radius: 999px; white-space: nowrap;
+}
+.jk-arena-check {
+  width: 1.5rem; height: 1.5rem; border-radius: 999px;
+  border: 1px solid var(--rule); display: grid; place-items: center; color: #101d17;
+}
+.jk-arena-pick.is-active .jk-arena-check { background: var(--volt); border-color: var(--volt); }
+
+.jk-rhythm-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.22rem; }
+.jk-onboard-field { display: flex; flex-direction: column; gap: 0.35rem; }
+.jk-onboard-row-btns { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem; }
+.jk-onboard-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.42rem;
+  min-height: 48px; width: 100%; font-size: 0.94rem;
+}
+.jk-onboard-secondary-link {
+  background: transparent; border: 0; color: var(--ink-muted);
+  font-size: 0.8rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  padding: 0.35rem;
+}
+
+.jk-day0-passport {
+  border-radius: 14px;
+  border: 1px solid rgba(200, 240, 106, 0.45);
+  background: var(--stage);
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.jk-day0-passport-top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.65rem; }
+.jk-day0-name { font-size: 1.15rem; display: block; margin-top: 0.08rem; }
+.jk-day0-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem;
+  padding-top: 0.65rem; border-top: 1px solid var(--rule);
+}
+.jk-day0-stats span { display: block; font-size: 0.64rem; color: var(--ink-muted); font-family: ui-monospace, monospace; text-transform: uppercase; }
+.jk-day0-stats strong { display: block; font-size: 0.86rem; color: var(--volt); margin-top: 0.14rem; }
+.jk-day0-note { margin: 0; font-size: 0.78rem; color: var(--ink-muted); line-height: 1.38; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jk-tab-pane, .jk-onboard-card, .jk-onboard-pane { animation: none !important; }
+  .jk-btn, .jk-nav-btn, .jk-arena-pick, .jk-rhythm-pick, .jk-onboard-dot { transition: none !important; }
+}

@@ -6,7 +6,9 @@ import {
   type JikuPassportState,
   type JikuSportId,
 } from "../lib/habitCore.ts";
+import { buildSportChallengeTweet, buildXShareIntentUrl } from "../lib/shareIntents.ts";
 import { getSportMeta, JIKU_SPORTS } from "../lib/sportsRegistry.ts";
+import { IconShare } from "./Icons.tsx";
 
 interface HighlightStudioProps {
   passport: JikuPassportState;
@@ -336,9 +338,25 @@ export function HighlightStudio({ passport }: HighlightStudioProps) {
               PNG
             </button>
             <button type="button" className="jk-btn jk-btn-secondary jk-btn-compact" onClick={() => void handleShareLink()}>
-              Share
+              Copy
             </button>
           </div>
+          <a
+            href={buildXShareIntentUrl(
+              buildSportChallengeTweet({
+                sportTitle: sport.title,
+                metricLabel: `${headline} ${headlineUnit}`,
+                hasPersonalBest: hasRealBest,
+              }),
+              `https://jiku-sports.vercel.app/?sport=${sportId}`,
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="jk-btn jk-btn-ghost jk-btn-compact jk-x-cta"
+          >
+            <IconShare size={14} />
+            Share Reel on X
+          </a>
           {notice && <p className="jk-success jk-compact-notice">{notice}</p>}
         </div>
       </div>

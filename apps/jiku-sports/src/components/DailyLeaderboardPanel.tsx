@@ -9,13 +9,16 @@ import {
   type JikuSportId,
   type LeaderboardResponse,
 } from "../lib/habitCore.ts";
+import { buildSportChallengeTweet, buildXShareIntentUrl } from "../lib/shareIntents.ts";
 import { getSportMeta, JIKU_SPORTS } from "../lib/sportsRegistry.ts";
+import { IconShare } from "./Icons.tsx";
 
 interface DailyLeaderboardPanelProps {
   passport: JikuPassportState;
+  onLaunchSport?: (sport: JikuSportId) => void;
 }
 
-export function DailyLeaderboardPanel({ passport }: DailyLeaderboardPanelProps) {
+export function DailyLeaderboardPanel({ passport, onLaunchSport }: DailyLeaderboardPanelProps) {
   const [sportId, setSportId] = useState<JikuSportId>("boxing");
   const [board, setBoard] = useState<LeaderboardResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -69,7 +72,7 @@ export function DailyLeaderboardPanel({ passport }: DailyLeaderboardPanelProps) 
       passport.sports[sportId].bestScore > 0
         ? passport.sports[sportId].bestLabel
         : sport.sampleBestLabel;
-    const url = buildRevengeChallengeUrl(sport.externalUrl, {
+    const url = buildRevengeChallengeUrl(`https://jiku-sports.vercel.app/?sport=${sportId}`, {
       appId: sportId,
       dateKey,
       fromName: passport.displayName,
@@ -125,19 +128,59 @@ export function DailyLeaderboardPanel({ passport }: DailyLeaderboardPanelProps) 
           Post My Best ({passport.sports[sportId].bestLabel})
         </button>
         <button type="button" className="jk-btn jk-btn-secondary" onClick={() => void handleSendRevenge()}>
-          Send Revenge Challenge
+          Send Revenge Link
         </button>
+        <a
+          href={buildXShareIntentUrl(
+            buildSportChallengeTweet({
+              sportTitle: sport.title,
+              metricLabel: passport.sports[sportId].bestScore > 0 ? passport.sports[sportId].bestLabel : sport.sampleBestLabel,
+              hasPersonalBest: passport.sports[sportId].bestScore > 0,
+            }),
+            `https://jiku-sports.vercel.app/?sport=${sportId}`,
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="jk-btn jk-btn-ghost jk-x-cta"
+        >
+          <IconShare size={14} />
+          Post to X
+        </a>
       </div>
       {feedback && <p className="jk-success">{feedback}</p>}
 
       {loading ? (
         <p className="jk-muted">Loading today’s rankings…</p>
       ) : !board || board.entries.length === 0 ? (
-        <div className="jk-empty-box">
-          <strong>No entries on today’s {sport.dailyModeLabel} seed yet.</strong>
+        <div className="jk-podium-empty">
+          <svg
+            width="180"
+            height="86"
+            viewBox="0 0 180 86"
+            role="img"
+            aria-label="Open 3-place daily podium waiting for today's first score"
+          >
+            <rect x="14" y="42" width="46" height="40" rx="6" fill="#101d17" stroke="rgba(255,255,255,0.14)" />
+            <text x="37" y="67" textAnchor="middle" fill="#b7c7bd" fontSize="14" fontWeight="700" fontFamily="ui-monospace, monospace">2</text>
+            <rect x="67" y="18" width="46" height="64" rx="6" fill="rgba(200,240,106,0.14)" stroke="#c8f06a" strokeWidth="1.5" />
+            <text x="90" y="47" textAnchor="middle" fill="#c8f06a" fontSize="18" fontWeight="800" fontFamily="ui-monospace, monospace">1</text>
+            <circle cx="90" cy="10" r="4" fill="#c8f06a" />
+            <rect x="120" y="52" width="46" height="30" rx="6" fill="#101d17" stroke="rgba(255,255,255,0.14)" />
+            <text x="143" y="72" textAnchor="middle" fill="#b7c7bd" fontSize="14" fontWeight="700" fontFamily="ui-monospace, monospace">3</text>
+          </svg>
+          <strong>The #1 spot is wide open.</strong>
           <p className="jk-muted jk-small">
-            We never populate fake bot rankings. Complete today’s seed and claim Rank #1.
+            Zero bots, zero fake scores. Set today’s mark to beat in {sport.dailyModeLabel}.
           </p>
+          {onLaunchSport && (
+            <button
+              type="button"
+              className="jk-btn jk-btn-primary jk-btn-compact"
+              onClick={() => onLaunchSport(sportId)}
+            >
+              Claim #1 in {sport.title.replace("Jiku ", "")}
+            </button>
+          )}
         </div>
       ) : (
         <ol className="jk-lb-list">

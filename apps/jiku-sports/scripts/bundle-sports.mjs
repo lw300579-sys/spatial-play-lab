@@ -91,6 +91,14 @@ function rewriteIndexHtml(htmlPath, sportId) {
     .replaceAll('href="/favicon', `href="${prefix}/favicon`)
     .replaceAll('href="/manifest.webmanifest"', `href="${prefix}/manifest.webmanifest"`)
     .replaceAll('href="/apple-touch-icon', `href="${prefix}/apple-touch-icon`);
+  // Disable standalone root /sw.js registration inside the unified iframe shell
+  // so zero "SW registration failed" console warnings appear.
+  if (sportId === "boxing") {
+    html = html.replace(
+      /\/\/ Service Worker registration[\s\S]*?<\/script>/,
+      "// Standalone SW registration disabled inside unified Jiku Sports shell.\n  </script>",
+    );
+  }
   fs.writeFileSync(htmlPath, html, "utf8");
 }
 
@@ -137,6 +145,9 @@ for (const b of staticCopies) {
   });
   rewriteIndexHtml(path.join(dest, "index.html"), b.id);
   rewriteIndexHtml(path.join(dest, "gloves.html"), b.id);
+  if (b.id === "boxing") {
+    fs.rmSync(path.join(dest, "sw.js"), { force: true });
+  }
   const count = rewriteJsAssets(path.join(dest, "assets"), b.id);
   console.log(`[bundled] ${b.id} -> public/sports/${b.id}/ (rewrote ${count} JS bundle(s))`);
 }
