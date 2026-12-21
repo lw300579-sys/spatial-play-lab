@@ -442,11 +442,11 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
     maturity: "Working Spatial Sports OS prototype with CC0 demo footage and signed provenance exports",
     privacy:
       "Local/edge processing and BYO-Camera RTSP intake are supported; production retention, deletion, and model-transmission policies must be published per club deployment.",
-    availability: "CC0 video demos & live Baseline OS workspace captures · R&D case study",
-    lastVerified: "2026-12-02",
+    availability: "Live interactive web app (Tennis 1080p + Basketball 5v5 + 3D Broadcast Stage) & case study",
+    lastVerified: "2026-12-20",
     verificationScope:
       "CC0 hard-court CV demos, full platform reel, live workspace captures, and local automated tests; independent holdout accuracy benchmarks remain separate",
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-20",
     accent: "cobalt",
     preview: {
       src: BASELINE_SCREENSHOTS.cc0Banner.src,
@@ -460,7 +460,7 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
       aspectRatio: step.aspectRatio,
       caption: step.caption,
     })),
-    liveUrl: null,
+    liveUrl: "https://tacticaledge-ruddy.vercel.app/matches",
     technologies: [
       "ITF Court Registration",
       "WASB Ball Tracking",

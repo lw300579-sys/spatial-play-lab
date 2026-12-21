@@ -622,7 +622,7 @@ export const caseStudies: PortfolioProject[] = [
       },
     ],
     placement: "case-study",
-    liveUrl: null,
+    liveUrl: "https://tacticaledge-ruddy.vercel.app/matches",
     preview: {
       src: "/media/screenshots/11_cc0_before_after_hardcourt_banner.png",
       screenshot: "/media/screenshots/03_cc0_hardcourt_workspace.png",
