@@ -81,3 +81,18 @@ test("buildXShareIntentUrl & buildSportChallengeTweet produce valid viral share 
   const parsed = new URL(intentUrl);
   assert.equal(parsed.searchParams.get("url"), "https://jiku-sports.vercel.app/?sport=baseball");
 });
+
+test("Viral X launch assets exist: OG card, Twitter meta tags, and all 3 arena thumbnails", () => {
+  const publicDir = path.resolve(import.meta.dirname, "../public");
+  assert.ok(fs.existsSync(path.join(publicDir, "og-card.png")), "og-card.png missing");
+
+  for (const sport of JIKU_SPORTS) {
+    assert.ok(sport.thumbUrl.startsWith("/thumbs/"), `${sport.id} missing thumbUrl`);
+    const filePath = path.join(publicDir, sport.thumbUrl.replace(/^\//, ""));
+    assert.ok(fs.existsSync(filePath), `Thumbnail missing for ${sport.id}: ${filePath}`);
+  }
+
+  const html = fs.readFileSync(path.resolve(import.meta.dirname, "../index.html"), "utf8");
+  assert.ok(html.includes('property="og:image"'), "Missing og:image meta tag");
+  assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), "Missing summary_large_image twitter card");
+});

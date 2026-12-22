@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import {
   AR_BASEBALL_URL,
   JIKU_BOXING_URL,
+  JIKU_SPORTS_URL,
   JIKU_TENNIS_URL,
 } from "@/data/games";
 import {
@@ -97,6 +98,15 @@ export function DailySeedsRail() {
           </p>
         </div>
         <div className="daily-seeds-meta">
+          <a
+            href={JIKU_SPORTS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="daily-seeds-app-link"
+            onClick={() => trackPortfolioEvent("live_product_open", "daily-seeds-jiku-sports")}
+          >
+            Open 3-in-1 App ↗
+          </a>
           <span className="daily-seeds-countdown tabular-nums" aria-live="off">
             Next drop in {countdown}
           </span>

@@ -1,5 +1,6 @@
 import { BaselineWipeStage } from "@/components/baseline/baseline-wipe-stage";
 import { CaptureStage } from "@/components/media/capture-stage";
+import { HardwareCard } from "@/components/ui/hardware-sheen";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { flagshipCaseStudies } from "@/data/case-studies";
 import { getFlagshipGameplay } from "@/data/gameplay";
@@ -22,7 +23,7 @@ export function FlagshipShowcase() {
             const isBaselineOs = caseStudy.slug === "baseline-os";
 
             return (
-              <article
+              <HardwareCard
                 key={caseStudy.slug}
                 className="flagship-article"
               >
@@ -64,7 +65,7 @@ export function FlagshipShowcase() {
                     )}
                   </div>
                 </div>
-              </article>
+              </HardwareCard>
             );
           })}
         </div>

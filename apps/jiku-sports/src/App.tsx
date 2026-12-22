@@ -21,7 +21,6 @@ import {
   savePassport,
 } from "./lib/passportStore.ts";
 import {
-  hasCompletedOnboarding,
   markOnboardingComplete,
   resetOnboarding,
   type OnboardingResult,
@@ -35,15 +34,8 @@ export function App() {
   const [playingSport, setPlayingSport] = useState<JikuSportId | null>(null);
   const [passport, setPassport] = useState<JikuPassportState>(() => loadPassport());
   const [toast, setToast] = useState<string>("");
-  const [showOnboarding, setShowOnboarding] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("sport") || params.get("tab")) return false;
-    const initialPassport = loadPassport();
-    const hasRuns = Object.values(initialPassport.sports).some((s) => s.sessionsCompleted > 0);
-    if (hasRuns) return false;
-    return !hasCompletedOnboarding();
-  });
+  // Instant-play first: never block first-visit X/web traffic behind a 3-step onboarding modal.
+  const [showOnboarding, setShowOnboarding] = useState<boolean>(false);
   const [revenge] = useState(() =>
     typeof window !== "undefined" ? parseRevengeChallenge(window.location.search) : null,
   );

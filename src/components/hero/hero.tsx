@@ -1,4 +1,6 @@
 import { getFlagshipCaseStudy } from "@/data/case-studies";
+import { JIKU_SPORTS_URL } from "@/data/games";
+import { TrackedLink } from "@/components/ui/tracked-link";
 import { IntentRouter } from "./intent-router";
 import { ProductViewer } from "./product-viewer";
 
@@ -22,6 +24,16 @@ export function Hero() {
             <a href="#flagships" className="btn-primary">
               See selected work
             </a>
+            <TrackedLink
+              href={JIKU_SPORTS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              eventName="live_product_open"
+              eventTarget="jiku-sports-hero"
+              className="btn-secondary"
+            >
+              Play Jiku Sports (3-in-1) ↗
+            </TrackedLink>
             <a href="#games" className="studio-text-link">
               All 8 products
             </a>

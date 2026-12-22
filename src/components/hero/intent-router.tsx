@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AR_BASEBALL_URL, JIKU_BOXING_URL, JIKU_TENNIS_URL } from "@/data/games";
+import { AR_BASEBALL_URL, JIKU_BOXING_URL, JIKU_SPORTS_URL, JIKU_TENNIS_URL } from "@/data/games";
 import { trackPortfolioEvent } from "@/lib/track-event";
 
 type VisitorIntent = "phone" | "desktop" | "evaluate";
@@ -25,11 +25,17 @@ const INTENT_OPTIONS: readonly {
     summary: "90-second seeded daily challenges — scan a QR or open directly in mobile Safari.",
     links: [
       {
+        label: "Jiku Sports (3-in-1 App)",
+        href: JIKU_SPORTS_URL,
+        external: true,
+        targetId: "intent-jiku-sports",
+        primary: true,
+      },
+      {
         label: "Boxing Daily 90s",
         href: `${JIKU_BOXING_URL}?mode=daily_gauntlet`,
         external: true,
         targetId: "intent-boxing-daily",
-        primary: true,
       },
       {
         label: "Tennis 7-Pt Blitz",

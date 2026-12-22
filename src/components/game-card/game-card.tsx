@@ -6,6 +6,7 @@ import { useCallback, useId, useState } from "react";
 import { JIKU_GLOVEWORK_URL, projectProofById, type PortfolioProject } from "@/data/games";
 import type { LiveProjectStatus } from "./game-matrix";
 import { QrModal } from "@/components/qr-modal/qr-modal";
+import { HardwareCard } from "@/components/ui/hardware-sheen";
 import { TrackedLink } from "@/components/ui/tracked-link";
 
 const actionById: Record<string, string> = {
@@ -36,7 +37,7 @@ export function GameCard({
   const isWideRatio = captureWidth / captureHeight >= 0.72;
 
   return (
-    <article
+    <HardwareCard
       className="project-card"
       data-project={project.id}
       data-ratio={isWideRatio ? "wide" : "portrait"}
@@ -184,6 +185,6 @@ export function GameCard({
       {project.liveUrl && project.launchMode === "camera" && (
         <QrModal open={qrOpen} onClose={closeQr} url={project.liveUrl} title={project.title} />
       )}
-    </article>
+    </HardwareCard>
   );
 }

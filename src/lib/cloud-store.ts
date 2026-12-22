@@ -30,6 +30,14 @@ export interface StoredLeaderboardEntry {
   submittedAt: string;
 }
 
+export interface StoredWaitlistEntry {
+  email: string;
+  source: "hub_footer" | "pro_card" | "portfolio" | "other";
+  planInterest: "free_ios" | "annual" | "monthly";
+  displayName: string | null;
+  recordedAt: string;
+}
+
 export const SCORE_CAPS: Record<string, number> = {
   boxing: 250_000,
   tennis: 500,
@@ -44,12 +52,15 @@ export const SCORE_CAPS: Record<string, number> = {
 const VALID_BUCKETS = new Set(["d0", "d1", "d2_3", "d4_7", "d8_14", "d15_30", "d31_plus"]);
 
 const MAX_MEM_EVENTS = 2_000;
+const MAX_MEM_WAITLIST = 2_000;
 const g = globalThis as {
   __jikuCohortEvents?: StoredCohortEvent[];
   __jikuLeaderboards?: Map<string, StoredLeaderboardEntry>;
+  __jikuWaitlist?: Map<string, StoredWaitlistEntry>;
 };
 const memEvents = (g.__jikuCohortEvents ??= []);
 const memLeaderboards = (g.__jikuLeaderboards ??= new Map<string, StoredLeaderboardEntry>());
+const memWaitlist = (g.__jikuWaitlist ??= new Map<string, StoredWaitlistEntry>());
 
 function supabaseConfig() {
   const url = (process.env.SUPABASE_URL ?? "").replace(/\/$/, "");
@@ -308,4 +319,105 @@ export async function fetchLeaderboard(appId: string, dateKey: string) {
       submittedAt: e.submittedAt,
     }));
   return { appId, dateKey, totalEntrants: entries.length, entries, source: "cloud" as const };
+}
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const VALID_WAITLIST_SOURCES = new Set<StoredWaitlistEntry["source"]>([
+  "hub_footer",
+  "pro_card",
+  "portfolio",
+  "other",
+]);
+const VALID_PLAN_INTERESTS = new Set<StoredWaitlistEntry["planInterest"]>([
+  "free_ios",
+  "annual",
+  "monthly",
+]);
+
+export async function submitWaitlistSignup(raw: unknown) {
+  if (!raw || typeof raw !== "object") {
+    return { error: "Please enter a valid email address.", status: 400 as const };
+  }
+  const r = raw as Record<string, unknown>;
+  const rawEmail = typeof r.email === "string" ? r.email.trim().toLowerCase() : "";
+  if (!rawEmail || rawEmail.length > 120 || !EMAIL_PATTERN.test(rawEmail)) {
+    return { error: "Please enter a valid email address.", status: 400 as const };
+  }
+
+  const rawSource = String(r.source ?? "hub_footer");
+  const source = (
+    VALID_WAITLIST_SOURCES.has(rawSource as StoredWaitlistEntry["source"])
+      ? rawSource
+      : "other"
+  ) as StoredWaitlistEntry["source"];
+
+  const rawPlan = String(r.planInterest ?? "free_ios");
+  const planInterest = (
+    VALID_PLAN_INTERESTS.has(rawPlan as StoredWaitlistEntry["planInterest"])
+      ? rawPlan
+      : "free_ios"
+  ) as StoredWaitlistEntry["planInterest"];
+
+  const cleanName =
+    typeof r.displayName === "string"
+      ? r.displayName.replace(/[^a-zA-Z0-9 _.-]/g, "").trim().slice(0, 32) || null
+      : null;
+
+  const entry: StoredWaitlistEntry = {
+    email: rawEmail,
+    source,
+    planInterest,
+    displayName: cleanName,
+    recordedAt: new Date().toISOString(),
+  };
+
+  const alreadyJoined = memWaitlist.has(entry.email);
+  memWaitlist.set(entry.email, entry);
+  if (memWaitlist.size > MAX_MEM_WAITLIST) {
+    const oldestKey = memWaitlist.keys().next().value;
+    if (oldestKey) memWaitlist.delete(oldestKey);
+  }
+
+  const cfg = supabaseConfig();
+  if (cfg) {
+    try {
+      await fetch(`${cfg.url}/rest/v1/waitlist_signups?on_conflict=email`, {
+        method: "POST",
+        headers: {
+          apikey: cfg.key,
+          Authorization: `Bearer ${cfg.key}`,
+          "Content-Type": "application/json",
+          Prefer: "resolution=merge-duplicates",
+        },
+        body: JSON.stringify({
+          email: entry.email,
+          source: entry.source,
+          plan_interest: entry.planInterest,
+          display_name: entry.displayName,
+          recorded_at: entry.recordedAt,
+        }),
+      });
+    } catch {
+      // Structured log + memory store remain durable even if Supabase is not connected yet.
+    }
+  }
+
+  console.info(
+    JSON.stringify({
+      type: "jiku_waitlist_signup",
+      email: entry.email,
+      source: entry.source,
+      planInterest: entry.planInterest,
+      recordedAt: entry.recordedAt,
+    }),
+  );
+
+  return {
+    status: 201 as const,
+    data: {
+      ok: true,
+      alreadyJoined,
+      waitlistCount: memWaitlist.size,
+    },
+  };
 }

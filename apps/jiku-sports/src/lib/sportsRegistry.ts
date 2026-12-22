@@ -6,6 +6,8 @@ export interface JikuSportMeta {
   dailyModeLabel: string;
   durationLabel: string;
   tagline: string;
+  heroBadge: string;
+  thumbUrl: string;
   metricUnit: string;
   sampleBestLabel: string;
   sampleBestScore: number;
@@ -22,6 +24,8 @@ export const JIKU_SPORTS: readonly JikuSportMeta[] = [
     dailyModeLabel: "Daily 90s",
     durationLabel: "90s",
     tagline: "1:1 glove tracking, slips & 3s KO replays.",
+    heroBadge: "1:1 Gloves · 3s KO Replay",
+    thumbUrl: "/thumbs/boxing.webp",
     metricUnit: "PTS",
     sampleBestLabel: "18,450 PTS",
     sampleBestScore: 18450,
@@ -36,6 +40,8 @@ export const JIKU_SPORTS: readonly JikuSportMeta[] = [
     dailyModeLabel: "Daily Gauntlet",
     durationLabel: "7-pt",
     tagline: "60 FPS court rallies on Clay, Grass & Hard.",
+    heroBadge: "60 FPS · Clay / Grass / Hard",
+    thumbUrl: "/thumbs/tennis.webp",
     metricUnit: "MPH",
     sampleBestLabel: "128 MPH",
     sampleBestScore: 128,
@@ -50,6 +56,8 @@ export const JIKU_SPORTS: readonly JikuSportMeta[] = [
     dailyModeLabel: "Daily Derby",
     durationLabel: "10 outs",
     tagline: "Two-handed swings & 489 ft moonshots.",
+    heroBadge: "489 FT Moonshots · 2-Hand Bat",
+    thumbUrl: "/thumbs/baseball.webp",
     metricUnit: "FT",
     sampleBestLabel: "489 FT HR",
     sampleBestScore: 489,
