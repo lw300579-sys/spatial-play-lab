@@ -892,14 +892,19 @@ export function createCohortTracker(
       }
     }
 
-    if (options.endpointUrl && typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+    if (options.endpointUrl && typeof fetch === "function") {
       try {
-        navigator.sendBeacon(
-          options.endpointUrl,
-          new Blob([JSON.stringify(entry)], { type: "application/json" }),
-        );
+        void fetch(options.endpointUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(entry),
+          keepalive: true,
+          credentials: "omit",
+        }).catch(() => {
+          // Ignore network telemetry errors
+        });
       } catch {
-        // Ignore beacon errors
+        // Ignore telemetry errors
       }
     }
 
@@ -1367,7 +1372,8 @@ export function renderProofCardDataUrl(opts: ProofCardOptions): string | null {
   if (typeof document === "undefined") return null;
   try {
     const width = 1080;
-    const height = opts.aspect === "9:16" ? 1920 : 1350;
+    const isTall = opts.aspect === "9:16";
+    const height = isTall ? 1920 : 1350;
     const canvas = document.createElement("canvas");
     canvas.width = width;
     canvas.height = height;
@@ -1375,73 +1381,124 @@ export function renderProofCardDataUrl(opts: ProofCardOptions): string | null {
     if (!ctx) return null;
 
     // Obsidian-pine optical stage background
-    ctx.fillStyle = "#101d17";
+    ctx.fillStyle = "#0e1a14";
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle geometric court lines
-    ctx.strokeStyle = "rgba(200, 240, 106, 0.14)";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(56, 56, width - 112, height - 112);
+    // Subtle telemetry grid lines
+    ctx.strokeStyle = "rgba(200, 240, 106, 0.045)";
+    ctx.lineWidth = 1.5;
+    for (let gx = 90; gx < width; gx += 90) {
+      ctx.beginPath();
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx, height);
+      ctx.stroke();
+    }
+    for (let gy = 90; gy < height; gy += 90) {
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      ctx.lineTo(width, gy);
+      ctx.stroke();
+    }
 
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+    // Radial Court-Volt optical glow behind hero metric
+    const heroGlowY = isTall ? 690 : 495;
+    const glow = ctx.createRadialGradient(width * 0.38, heroGlowY, 30, width * 0.38, heroGlowY, 520);
+    glow.addColorStop(0, "rgba(200, 240, 106, 0.16)");
+    glow.addColorStop(0.55, "rgba(200, 240, 106, 0.05)");
+    glow.addColorStop(1, "rgba(14, 26, 20, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, width, height);
+
+    // Outer hardware frame
+    ctx.strokeStyle = "rgba(200, 240, 106, 0.28)";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(48, 48, width - 96, height - 96);
+
+    // Divider line
+    const dividerY = isTall ? 1060 : 770;
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(56, height * 0.56);
-    ctx.lineTo(width - 56, height * 0.56);
+    ctx.moveTo(92, dividerY);
+    ctx.lineTo(width - 92, dividerY);
     ctx.stroke();
 
-    // Header badge
+    // Header badge text + top-right JK hardware mark
     ctx.fillStyle = "#c8f06a";
     ctx.font = "700 32px ui-monospace, SFMono-Regular, Menlo, monospace";
-    ctx.fillText(`JIKU SPORTS  ·  ${opts.sportLabel.toUpperCase()}`, 104, 152);
+    ctx.fillText(`JIKU SPORTS  ·  ${opts.sportLabel.toUpperCase()}`, 96, 148);
 
     ctx.fillStyle = "#b7c7bd";
     ctx.font = "600 26px ui-monospace, SFMono-Regular, Menlo, monospace";
-    ctx.fillText(`DAILY EDITION #${opts.editionNumber}  ·  ${opts.athleteName.toUpperCase()}`, 104, 204);
+    ctx.fillText(`DAILY EDITION #${opts.editionNumber}  ·  ${opts.athleteName.toUpperCase()}`, 96, 198);
 
-    // Hero metric
-    const heroY = opts.aspect === "9:16" ? 680 : 510;
+    const markX = width - 168;
+    const markY = 104;
+    ctx.fillStyle = "#c8f06a";
+    ctx.beginPath();
+    ctx.roundRect(markX, markY, 72, 72, 16);
+    ctx.fill();
+    ctx.fillStyle = "#101d17";
+    ctx.font = "800 32px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "center";
+    ctx.fillText("JK", markX + 36, markY + 47);
+    ctx.textAlign = "left";
+
+    // Hero metric + unit + subtitle pill
+    const heroY = isTall ? 710 : 515;
     ctx.fillStyle = "#f6f7f5";
-    ctx.font = "800 184px -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText(opts.headlineValue, 104, heroY);
+    ctx.font = "800 220px -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(opts.headlineValue, 96, heroY);
 
     ctx.fillStyle = "#c8f06a";
-    ctx.font = "700 44px ui-monospace, SFMono-Regular, Menlo, monospace";
-    ctx.fillText(opts.headlineUnit.toUpperCase(), 104, heroY + 68);
+    ctx.font = "800 48px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillText(opts.headlineUnit.toUpperCase(), 96, heroY + 74);
 
-    ctx.fillStyle = "#d5e0d9";
-    ctx.font = "500 40px -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText(opts.subtitle.slice(0, 42), 104, heroY + 138);
+    ctx.fillStyle = "#dce6df";
+    ctx.font = "600 42px -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(opts.subtitle.slice(0, 42), 96, heroY + 148);
 
-    // Stat pills row
-    const pillsY = opts.aspect === "9:16" ? 1180 : 850;
-    const pillW = Math.floor((width - 208 - 28 * 2) / 3);
+    // Full-width 3-column stat cards
+    const pillsY = isTall ? 1150 : 835;
+    const pillH = isTall ? 210 : 185;
+    const pillGap = 24;
+    const pillW = Math.floor((width - 192 - pillGap * 2) / 3);
     opts.statPills.slice(0, 3).forEach((pill, i) => {
-      const x = 104 + i * (pillW + 28);
-      ctx.fillStyle = "#172921";
-      ctx.fillRect(x, pillsY, pillW, 180);
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+      const x = 96 + i * (pillW + pillGap);
+      ctx.fillStyle = "#15261e";
+      ctx.beginPath();
+      ctx.roundRect(x, pillsY, pillW, pillH, 18);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
       ctx.lineWidth = 2;
-      ctx.strokeRect(x, pillsY, pillW, 180);
+      ctx.stroke();
 
       ctx.fillStyle = "#9fb3a8";
-      ctx.font = "600 22px ui-monospace, SFMono-Regular, Menlo, monospace";
-      ctx.fillText(pill.label.toUpperCase(), x + 28, pillsY + 58);
+      ctx.font = "700 24px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillText(pill.label.toUpperCase(), x + 28, pillsY + 62);
 
       ctx.fillStyle = "#f6f7f5";
-      ctx.font = "800 56px -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText(pill.value, x + 28, pillsY + 134);
+      ctx.font = "800 68px -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(pill.value, x + 28, pillsY + (isTall ? 154 : 138));
     });
 
-    // Footer streak + CTA
-    const footerY = height - 180;
+    // Bottom challenge bar
+    const barY = height - (isTall ? 270 : 215);
+    ctx.fillStyle = "rgba(200, 240, 106, 0.08)";
+    ctx.beginPath();
+    ctx.roundRect(96, barY, width - 192, 152, 20);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(200, 240, 106, 0.34)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
     ctx.fillStyle = "#c8f06a";
     ctx.font = "700 32px ui-monospace, SFMono-Regular, Menlo, monospace";
-    ctx.fillText(`🔥 ${opts.streakDays}-DAY ROUTINE STREAK  ·  BEAT THIS RUN`, 104, footerY);
+    ctx.fillText(`🔥 ${opts.streakDays}-DAY STREAK  ·  BEAT THIS RUN`, 132, barY + 64);
 
-    ctx.fillStyle = "#cfdcd3";
-    ctx.font = "500 26px ui-monospace, SFMono-Regular, Menlo, monospace";
-    ctx.fillText(opts.challengeUrl.replace(/^https?:\/\//, "").slice(0, 56), 104, footerY + 54);
+    ctx.fillStyle = "#f4f6ec";
+    ctx.font = "600 28px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillText(opts.challengeUrl.replace(/^https?:\/\//, "").slice(0, 56), 132, barY + 112);
 
     return canvas.toDataURL("image/png");
   } catch {

@@ -1,14 +1,18 @@
 import { fetchLeaderboard, submitLeaderboardEntry } from "@/lib/cloud-store";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "content-type",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Cache-Control": "no-store",
-};
+function corsHeadersFor(request: Request): Record<string, string> {
+  const origin = request.headers.get("origin");
+  return {
+    "Access-Control-Allow-Origin": origin || "*",
+    ...(origin ? { "Access-Control-Allow-Credentials": "true", Vary: "Origin" } : {}),
+    "Access-Control-Allow-Headers": "content-type",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Cache-Control": "no-store",
+  };
+}
 
-export async function OPTIONS() {
-  return new Response(null, { status: 204, headers: corsHeaders });
+export async function OPTIONS(request: Request) {
+  return new Response(null, { status: 204, headers: corsHeadersFor(request) });
 }
 
 export async function GET(request: Request) {
@@ -16,10 +20,11 @@ export async function GET(request: Request) {
   const appId = (url.searchParams.get("appId") ?? "boxing").slice(0, 32);
   const dateKey = url.searchParams.get("dateKey") ?? new Date().toISOString().slice(0, 10);
   const data = await fetchLeaderboard(appId, dateKey);
-  return Response.json(data, { headers: corsHeaders });
+  return Response.json(data, { headers: corsHeadersFor(request) });
 }
 
 export async function POST(request: Request) {
+  const corsHeaders = corsHeadersFor(request);
   let body: unknown;
   try {
     body = await request.json();

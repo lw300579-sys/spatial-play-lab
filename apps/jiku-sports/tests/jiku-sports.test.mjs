@@ -95,4 +95,6 @@ test("Viral X launch assets exist: OG card, Twitter meta tags, and all 3 arena t
   const html = fs.readFileSync(path.resolve(import.meta.dirname, "../index.html"), "utf8");
   assert.ok(html.includes('property="og:image"'), "Missing og:image meta tag");
   assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), "Missing summary_large_image twitter card");
+  assert.ok(fs.existsSync(path.join(publicDir, "icon.svg")), "icon.svg missing");
+  assert.ok(html.includes('href="/icon.svg"'), "Missing icon.svg link tag");
 });

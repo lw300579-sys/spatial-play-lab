@@ -140,15 +140,15 @@ html, body {
   padding: 0.85rem;
 }
 
-.jk-triathlon {
+.jk-triathlon, .jk-panel {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.7rem;
 }
 
 @media (max-width: 640px) {
-  .jk-triathlon {
+  .jk-triathlon, .jk-panel {
     border: 0;
     border-radius: 0;
     background: transparent;
@@ -291,6 +291,8 @@ html, body {
   font-family: ui-monospace, monospace;
   font-size: 0.72rem;
   color: var(--ink-light);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .jk-shield-compact {
@@ -696,7 +698,6 @@ html, body {
   justify-content: flex-end;
 }
 
-.jk-panel-head h2 { margin: 0.2rem 0 0; font-size: 1.5rem; }
 .jk-input {
   flex: 1; min-width: 180px; min-height: 44px;
   padding: 0.45rem 0.75rem; border-radius: 8px;
@@ -704,7 +705,22 @@ html, body {
   font-size: 0.9rem;
 }
 
-.jk-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.jk-panel-head {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.55rem;
+}
+.jk-panel-head h2 { margin: 0.14rem 0 0; font-size: 1.32rem; line-height: 1.15; letter-spacing: -0.02em; }
+.jk-ranks-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+.jk-ranks-x-btn {
+  grid-column: 1 / -1;
+}
 .jk-aspect-toggle { display: flex; gap: 0.4rem; }
 .jk-empty-box {
   margin-top: 1rem; padding: 1.25rem; border-radius: 10px;
@@ -740,36 +756,36 @@ html, body {
   min-height: 0;
   margin-top: 0;
   display: grid;
-  grid-template-columns: minmax(180px, 280px) 1fr;
+  grid-template-columns: minmax(260px, 340px) 1fr;
   gap: 1rem;
-  align-items: center;
+  align-items: start;
 }
 @media (max-width: 640px) {
   .jk-studio-layout {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 0.65rem;
+    gap: 0.75rem;
   }
 }
 .jk-studio-preview {
-  flex: 1;
-  min-height: 0;
   width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: block;
   border: 0;
   background: transparent;
 }
 .jk-studio-img {
   display: block;
-  max-height: 46dvh;
-  width: auto;
-  max-width: 100%;
-  border-radius: 10px;
-  border: 1px solid var(--rule);
+  width: 100%;
+  height: auto;
+  max-height: 68dvh;
+  border-radius: 14px;
+  border: 1px solid rgba(200, 240, 106, 0.26);
   object-fit: contain;
+}
+@media (max-width: 640px) {
+  .jk-studio-img {
+    max-height: none;
+  }
 }
 .jk-studio-controls { width: 100%; display: grid; gap: 0.5rem; flex-shrink: 0; }
 .jk-studio-caption {
@@ -1033,16 +1049,18 @@ html, body {
 }
 
 .jk-podium-empty {
-  margin-top: 0.9rem;
-  padding: 1.35rem 1rem;
-  border-radius: 12px;
+  flex: 1;
+  margin-top: 0;
+  padding: 1.5rem 1rem;
+  border-radius: 14px;
   border: 1px dashed rgba(200, 240, 106, 0.32);
-  background: var(--stage);
+  background: var(--stage-raised);
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
-  gap: 0.45rem;
+  gap: 0.55rem;
 }
 
 /* 10x Interactive Onboarding */

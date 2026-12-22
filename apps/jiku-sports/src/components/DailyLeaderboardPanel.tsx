@@ -123,11 +123,11 @@ export function DailyLeaderboardPanel({ passport, onLaunchSport }: DailyLeaderbo
         ))}
       </div>
 
-      <div className="jk-panel-actions">
-        <button type="button" className="jk-btn jk-btn-primary" onClick={() => void handleSubmitMyBest()}>
+      <div className="jk-ranks-actions">
+        <button type="button" className="jk-btn jk-btn-primary jk-btn-compact" onClick={() => void handleSubmitMyBest()}>
           Post My Best ({passport.sports[sportId].bestLabel})
         </button>
-        <button type="button" className="jk-btn jk-btn-secondary" onClick={() => void handleSendRevenge()}>
+        <button type="button" className="jk-btn jk-btn-secondary jk-btn-compact" onClick={() => void handleSendRevenge()}>
           Send Revenge Link
         </button>
         <a
@@ -141,7 +141,7 @@ export function DailyLeaderboardPanel({ passport, onLaunchSport }: DailyLeaderbo
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="jk-btn jk-btn-ghost jk-x-cta"
+          className="jk-btn jk-btn-ghost jk-btn-compact jk-x-cta jk-ranks-x-btn"
         >
           <IconShare size={14} />
           Post to X

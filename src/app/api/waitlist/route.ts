@@ -1,21 +1,26 @@
 import { submitWaitlistSignup } from "@/lib/cloud-store";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "content-type",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Cache-Control": "no-store",
-};
-
-export async function OPTIONS() {
-  return new Response(null, { status: 204, headers: corsHeaders });
+function corsHeadersFor(request: Request): Record<string, string> {
+  const origin = request.headers.get("origin");
+  return {
+    "Access-Control-Allow-Origin": origin || "*",
+    ...(origin ? { "Access-Control-Allow-Credentials": "true", Vary: "Origin" } : {}),
+    "Access-Control-Allow-Headers": "content-type",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Cache-Control": "no-store",
+  };
 }
 
-export async function GET() {
-  return Response.json({ ok: true, service: "jiku-waitlist" }, { headers: corsHeaders });
+export async function OPTIONS(request: Request) {
+  return new Response(null, { status: 204, headers: corsHeadersFor(request) });
+}
+
+export async function GET(request: Request) {
+  return Response.json({ ok: true, service: "jiku-waitlist" }, { headers: corsHeadersFor(request) });
 }
 
 export async function POST(request: Request) {
+  const corsHeaders = corsHeadersFor(request);
   const contentLength = Number(request.headers.get("content-length") ?? "0");
   if (contentLength > 2_048) {
     return Response.json(
