@@ -379,9 +379,10 @@ export async function submitWaitlistSignup(raw: unknown) {
   }
 
   const cfg = supabaseConfig();
+  let persistedToSupabase = false;
   if (cfg) {
     try {
-      await fetch(`${cfg.url}/rest/v1/waitlist_signups?on_conflict=email`, {
+      const res = await fetch(`${cfg.url}/rest/v1/waitlist_signups?on_conflict=email`, {
         method: "POST",
         headers: {
           apikey: cfg.key,
@@ -397,8 +398,9 @@ export async function submitWaitlistSignup(raw: unknown) {
           recorded_at: entry.recordedAt,
         }),
       });
+      persistedToSupabase = res.ok;
     } catch {
-      // Structured log + memory store remain durable even if Supabase is not connected yet.
+      // Structured log + memory store remain durable even if Supabase is unreachable.
     }
   }
 
@@ -408,6 +410,7 @@ export async function submitWaitlistSignup(raw: unknown) {
       email: entry.email,
       source: entry.source,
       planInterest: entry.planInterest,
+      backend: persistedToSupabase ? "supabase" : "memory",
       recordedAt: entry.recordedAt,
     }),
   );
@@ -418,6 +421,27 @@ export async function submitWaitlistSignup(raw: unknown) {
       ok: true,
       alreadyJoined,
       waitlistCount: memWaitlist.size,
+      backend: persistedToSupabase ? ("supabase" as const) : ("memory" as const),
     },
   };
+}
+
+export async function getWaitlistHealth() {
+  const cfg = supabaseConfig();
+  if (!cfg) {
+    return { ok: true, service: "jiku-waitlist", backend: "memory" as const };
+  }
+  try {
+    const res = await fetch(`${cfg.url}/rest/v1/waitlist_signups?select=email&limit=1`, {
+      headers: { apikey: cfg.key, Authorization: `Bearer ${cfg.key}` },
+      cache: "no-store",
+    });
+    return {
+      ok: true,
+      service: "jiku-waitlist",
+      backend: res.ok ? ("supabase" as const) : ("memory" as const),
+    };
+  } catch {
+    return { ok: true, service: "jiku-waitlist", backend: "memory" as const };
+  }
 }

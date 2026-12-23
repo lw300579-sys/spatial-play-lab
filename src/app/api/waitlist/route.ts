@@ -1,4 +1,4 @@
-import { submitWaitlistSignup } from "@/lib/cloud-store";
+import { getWaitlistHealth, submitWaitlistSignup } from "@/lib/cloud-store";
 
 function corsHeadersFor(request: Request): Record<string, string> {
   const origin = request.headers.get("origin");
@@ -16,7 +16,8 @@ export async function OPTIONS(request: Request) {
 }
 
 export async function GET(request: Request) {
-  return Response.json({ ok: true, service: "jiku-waitlist" }, { headers: corsHeadersFor(request) });
+  const health = await getWaitlistHealth();
+  return Response.json(health, { headers: corsHeadersFor(request) });
 }
 
 export async function POST(request: Request) {

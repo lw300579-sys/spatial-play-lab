@@ -161,8 +161,8 @@ export function TriathlonRing({ passport, onLaunchSport, onReplayIntro }: Triath
                 <img
                   src={sport.thumbUrl}
                   alt={`${sport.title} live gameplay frame`}
-                  width={360}
-                  height={240}
+                  width={320}
+                  height={320}
                   loading="eager"
                   className="jk-sport-thumb"
                 />

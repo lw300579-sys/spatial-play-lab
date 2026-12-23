@@ -354,11 +354,13 @@ html, body {
 
 .jk-sport-card-media {
   position: relative;
-  border-radius: 9px;
+  border-radius: 10px;
   overflow: hidden;
   border: 1px solid oklch(1 0 0 / 0.14);
   background: #0a1410;
-  min-height: 92px;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  align-self: center;
 }
 
 .jk-sport-thumb {
@@ -431,7 +433,7 @@ html, body {
 
 @media (min-width: 641px) {
   .jk-sport-card {
-    grid-template-columns: 168px minmax(0, 1fr);
+    grid-template-columns: 124px minmax(0, 1fr);
     padding: 0.72rem;
     gap: 0.9rem;
   }
