@@ -73,7 +73,7 @@ export function PassportModal({
     e.preventDefault();
     setProError("");
     setProBusy(true);
-    const planInterest: WaitlistPlanInterest = selectedPlan;
+    const planInterest: WaitlistPlanInterest = native ? selectedPlan : "free_ios";
     const result = await submitJikuWaitlist({
       email: proEmail,
       source: "pro_card",
@@ -84,7 +84,7 @@ export function PassportModal({
     if (result.ok) {
       setLocalJoined(true);
       setProEmail("");
-      setNotice("Day-1 iOS Pro launch invite locked ✓");
+      setNotice("You're on the Day-1 iOS drop list ✓");
       onWaitlistJoined?.();
     } else {
       setProError(result.error ?? "Please enter a valid email address.");
@@ -163,10 +163,16 @@ export function PassportModal({
 
       <article className="jk-pro-card">
         <div className="jk-pro-head">
-          <p className="jk-eyebrow">Jiku Pro · Optional iOS Upgrade</p>
+          <p className="jk-eyebrow">
+            {native ? "Jiku Pro · Optional iOS Upgrade" : "Jiku for iOS · Coming Soon"}
+          </p>
           <h3>Turn your TV into a 3-sport Wii — zero hardware</h3>
           <p className="jk-pro-copy">
-            Daily 3-sport play stays <strong>free forever</strong>.
+            {native ? (
+              <>Daily 3-sport play stays <strong>free forever</strong>.</>
+            ) : (
+              <>Daily 3-sport play stays <strong>free forever</strong>. No credit card, no spam.</>
+            )}
           </p>
         </div>
 
@@ -176,95 +182,97 @@ export function PassportModal({
           <li>Full swing &amp; punch replay coaching archive</li>
         </ul>
 
-        <div className="jk-plan-toggle" role="radiogroup" aria-label="Choose Jiku Pro billing plan">
-          <button
-            type="button"
-            role="radio"
-            aria-checked={selectedPlan === "annual"}
-            className={`jk-plan-option ${selectedPlan === "annual" ? "is-selected" : ""}`}
-            onClick={() => setSelectedPlan("annual")}
-          >
-            <div className="jk-plan-row">
-              <strong>Annual · $49/yr</strong>
-              <span className="jk-plan-save">SAVE 49%</span>
-            </div>
-            <span className="jk-plan-sub tabular">$4.08/mo · 7-day free trial</span>
-          </button>
-
-          <button
-            type="button"
-            role="radio"
-            aria-checked={selectedPlan === "monthly"}
-            className={`jk-plan-option ${selectedPlan === "monthly" ? "is-selected" : ""}`}
-            onClick={() => setSelectedPlan("monthly")}
-          >
-            <div className="jk-plan-row">
-              <strong>Monthly · $7.99/mo</strong>
-            </div>
-            <span className="jk-plan-sub">Cancel anytime · 7-day free trial</span>
-          </button>
-        </div>
-
-        <ol className="jk-trial-timeline" aria-label="7-day trial timeline">
-          <li>
-            <span className="jk-trial-step">Day 0</span>
-            <span>Full Jiku Pro unlocks instantly</span>
-          </li>
-          <li>
-            <span className="jk-trial-step">Day 5</span>
-            <span>Honest reminder before any charge</span>
-          </li>
-          <li>
-            <span className="jk-trial-step">Day 7</span>
-            <span className="tabular">
-              Billing begins ({selectedPlan === "annual" ? "$49/yr" : "$7.99/mo"})
-            </span>
-          </li>
-        </ol>
-
         {native ? (
-          <div className="jk-pro-actions">
-            <button
-              type="button"
-              className="jk-btn jk-btn-primary jk-btn-compact jk-pro-cta"
-              onClick={() => {
-                const productId =
-                  selectedPlan === "annual"
-                    ? "com.jiku.sports.pro.yearly"
-                    : "com.jiku.sports.pro.monthly";
-                const sent = postNativeMessage({
-                  type: "requestProPurchase",
-                  productId,
-                });
-                setNotice(
-                  sent
-                    ? "Opening Apple StoreKit checkout…"
-                    : "StoreKit unavailable in this view.",
-                );
-              }}
-            >
-              Start 7-Day Free Trial · {selectedPlan === "annual" ? "$49/yr" : "$7.99/mo"}
-            </button>
-            <button
-              type="button"
-              className="jk-btn jk-btn-secondary jk-btn-compact"
-              onClick={() => {
-                const sent = postNativeMessage({ type: "presentAirPlayPicker" });
-                setNotice(sent ? "AirPlay picker opened." : "AirPlay requires Safari or the iOS app.");
-              }}
-            >
-              AirPlay TV
-            </button>
-          </div>
+          <>
+            <div className="jk-plan-toggle" role="radiogroup" aria-label="Choose Jiku Pro billing plan">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={selectedPlan === "annual"}
+                className={`jk-plan-option ${selectedPlan === "annual" ? "is-selected" : ""}`}
+                onClick={() => setSelectedPlan("annual")}
+              >
+                <div className="jk-plan-row">
+                  <strong>Annual · $49/yr</strong>
+                  <span className="jk-plan-save">SAVE 49%</span>
+                </div>
+                <span className="jk-plan-sub tabular">$4.08/mo · 7-day free trial</span>
+              </button>
+
+              <button
+                type="button"
+                role="radio"
+                aria-checked={selectedPlan === "monthly"}
+                className={`jk-plan-option ${selectedPlan === "monthly" ? "is-selected" : ""}`}
+                onClick={() => setSelectedPlan("monthly")}
+              >
+                <div className="jk-plan-row">
+                  <strong>Monthly · $7.99/mo</strong>
+                </div>
+                <span className="jk-plan-sub">Cancel anytime · 7-day free trial</span>
+              </button>
+            </div>
+
+            <ol className="jk-trial-timeline" aria-label="7-day trial timeline">
+              <li>
+                <span className="jk-trial-step">Day 0</span>
+                <span>Full Jiku Pro unlocks instantly</span>
+              </li>
+              <li>
+                <span className="jk-trial-step">Day 5</span>
+                <span>Honest reminder before any charge</span>
+              </li>
+              <li>
+                <span className="jk-trial-step">Day 7</span>
+                <span className="tabular">
+                  Billing begins ({selectedPlan === "annual" ? "$49/yr" : "$7.99/mo"})
+                </span>
+              </li>
+            </ol>
+
+            <div className="jk-pro-actions">
+              <button
+                type="button"
+                className="jk-btn jk-btn-primary jk-btn-compact jk-pro-cta"
+                onClick={() => {
+                  const productId =
+                    selectedPlan === "annual"
+                      ? "com.jiku.sports.pro.yearly"
+                      : "com.jiku.sports.pro.monthly";
+                  const sent = postNativeMessage({
+                    type: "requestProPurchase",
+                    productId,
+                  });
+                  setNotice(
+                    sent
+                      ? "Opening Apple StoreKit checkout…"
+                      : "StoreKit unavailable in this view.",
+                  );
+                }}
+              >
+                Start 7-Day Free Trial · {selectedPlan === "annual" ? "$49/yr" : "$7.99/mo"}
+              </button>
+              <button
+                type="button"
+                className="jk-btn jk-btn-secondary jk-btn-compact"
+                onClick={() => {
+                  const sent = postNativeMessage({ type: "presentAirPlayPicker" });
+                  setNotice(sent ? "AirPlay picker opened." : "AirPlay requires Safari or the iOS app.");
+                }}
+              >
+                AirPlay TV
+              </button>
+            </div>
+          </>
         ) : proJoined ? (
           <div className="jk-waitlist-done jk-pro-joined">
             <span className="jk-waitlist-check" aria-hidden="true">✓</span>
-            <span>Day-1 iOS Pro launch invite locked. You&apos;ll hear first.</span>
+            <span>You&apos;re on the Day-1 iOS drop list. You&apos;ll hear first.</span>
           </div>
         ) : (
           <form className="jk-pro-waitlist" onSubmit={handleProWaitlist}>
             <label htmlFor="jk-pro-waitlist-email" className="jk-sr-only">
-              Email for Day-1 iOS Jiku Pro invite
+              Email for free Day-1 iOS App Store launch waitlist
             </label>
             <input
               id="jk-pro-waitlist-email"
@@ -282,28 +290,32 @@ export function PassportModal({
               disabled={proBusy}
               className="jk-btn jk-btn-primary jk-btn-compact jk-pro-cta"
             >
-              {proBusy ? "Saving…" : "Lock Day-1 iOS Invite"}
+              {proBusy ? "Saving…" : "Join Free iOS Waitlist"}
             </button>
           </form>
         )}
         {proError && <p className="jk-waitlist-error" role="alert">{proError}</p>}
 
         <div className="jk-legal-row">
-          <button
-            type="button"
-            className="jk-legal-link"
-            onClick={() => {
-              const sent = postNativeMessage({ type: "restorePurchases" });
-              setNotice(
-                sent
-                  ? "Syncing StoreKit purchases…"
-                  : "Restore Purchases runs inside the iOS Jiku Sports app.",
-              );
-            }}
-          >
-            Restore Purchases
-          </button>
-          <span aria-hidden="true">·</span>
+          {native && (
+            <>
+              <button
+                type="button"
+                className="jk-legal-link"
+                onClick={() => {
+                  const sent = postNativeMessage({ type: "restorePurchases" });
+                  setNotice(
+                    sent
+                      ? "Syncing StoreKit purchases…"
+                      : "Restore Purchases runs inside the iOS Jiku Sports app.",
+                  );
+                }}
+              >
+                Restore Purchases
+              </button>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
           <a
             href="https://jiku-boxing.vercel.app/privacy.html"
             target="_blank"
