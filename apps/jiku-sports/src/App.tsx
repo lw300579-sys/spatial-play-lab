@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TriathlonRing } from "./components/TriathlonRing.tsx";
 import { SportStage } from "./components/SportStage.tsx";
 import { DailyLeaderboardPanel } from "./components/DailyLeaderboardPanel.tsx";
@@ -6,13 +6,13 @@ import { HighlightStudio } from "./components/HighlightStudio.tsx";
 import { IconPassport, IconPlay, IconSpark, IconTrophy } from "./components/Icons.tsx";
 import { OnboardingFlow } from "./components/OnboardingFlow.tsx";
 import { PassportModal } from "./components/PassportModal.tsx";
+import { WaitlistSheet } from "./components/WaitlistSheet.tsx";
 import {
-  downloadHabitIcs,
   parseRevengeChallenge,
   type JikuPassportState,
   type JikuSportId,
 } from "./lib/habitCore.ts";
-import { isNativeIosShell, postNativeMessage, triggerCrossPlatformHaptic } from "./lib/nativeBridge.ts";
+import { postNativeMessage, triggerCrossPlatformHaptic } from "./lib/nativeBridge.ts";
 import {
   completeSportSession,
   hydratePassportFromVault,
@@ -26,6 +26,10 @@ import {
   type OnboardingResult,
 } from "./lib/shareIntents.ts";
 import { getSportMeta } from "./lib/sportsRegistry.ts";
+import {
+  getSavedWaitlistJoin,
+  hasDismissedPostPlayPrompt,
+} from "./lib/waitlistClient.ts";
 
 type AppTab = "home" | "leaderboards" | "studio" | "passport";
 
@@ -36,6 +40,9 @@ export function App() {
   const [toast, setToast] = useState<string>("");
   // Instant-play first: never block first-visit X/web traffic behind a 3-step onboarding modal.
   const [showOnboarding, setShowOnboarding] = useState<boolean>(false);
+  const [waitlistJoined, setWaitlistJoined] = useState<boolean>(() => Boolean(getSavedWaitlistJoin()));
+  const [waitlistSheet, setWaitlistSheet] = useState<"header" | "post_play" | null>(null);
+  const playStartedAtRef = useRef<number>(0);
   const [revenge] = useState(() =>
     typeof window !== "undefined" ? parseRevengeChallenge(window.location.search) : null,
   );
@@ -86,8 +93,18 @@ export function App() {
 
   function handleLaunchSport(sport: JikuSportId) {
     triggerCrossPlatformHaptic("light");
+    playStartedAtRef.current = Date.now();
     setPlayingSport(sport);
     jikuCohort.track("sport_launched", { sport });
+  }
+
+  function handleExitSport() {
+    const playedMs = playStartedAtRef.current > 0 ? Date.now() - playStartedAtRef.current : 0;
+    playStartedAtRef.current = 0;
+    setPlayingSport(null);
+    if (playedMs >= 8000 && !waitlistJoined && !hasDismissedPostPlayPrompt()) {
+      setWaitlistSheet("post_play");
+    }
   }
 
   function handleOnboardingComplete(result: OnboardingResult) {
@@ -123,37 +140,6 @@ export function App() {
     savePassport(next);
   }
 
-  function handleSaveReminder() {
-    if (isNativeIosShell()) {
-      const sent = postNativeMessage({
-        type: "scheduleHabitPush",
-        hour: 18,
-        minute: 0,
-        title: "Jiku Sports · Daily 3-Sport Ring",
-        body: "90s Boxing, Tennis, or Baseball keeps your streak alive.",
-      });
-      if (sent) {
-        flash("Daily 6pm iOS reminder scheduled ✓");
-        return;
-      }
-    }
-    const ok = downloadHabitIcs(
-      {
-        title: "Jiku Daily 3-Sport Kinetic Ring",
-        description:
-          "Play Boxing Daily 90s, Tennis Gauntlet, and Baseball Derby to close your Daily 3-Sport Ring.",
-        deepLinkUrl: "https://jiku-sports.vercel.app/?sport=boxing",
-        hour: 18,
-        minute: 0,
-        durationMinutes: 5,
-      },
-      "jiku-sports-triathlon.ics",
-    );
-    if (ok) {
-      flash("Daily reminder (.ics) saved ✓");
-    }
-  }
-
   const isPlaying = playingSport !== null;
 
   return (
@@ -170,12 +156,11 @@ export function App() {
           <div className="jk-header-actions">
             <button
               type="button"
-              className="jk-icon-pill"
-              onClick={handleSaveReminder}
-              aria-label="Add daily calendar reminder (.ics)"
-              title="Add daily reminder (.ics)"
+              className={`jk-icon-pill jk-ios-pill${waitlistJoined ? " is-joined" : ""}`}
+              onClick={() => setWaitlistSheet("header")}
+              aria-label="Get notified for the iOS App Store launch"
             >
-              Remind
+              {waitlistJoined ? "iOS ✓" : "iOS App"}
             </button>
             <span className="jk-shield-pill tabular">
               🔥 {passport.streak.currentStreak}d
@@ -220,7 +205,7 @@ export function App() {
             activeSport={playingSport}
             isFullScreen={true}
             onEnterFullScreen={() => {}}
-            onExitFullScreen={() => setPlayingSport(null)}
+            onExitFullScreen={handleExitSport}
             onSelectSport={setPlayingSport}
             onCompleteRun={handleComplete}
           />
@@ -235,6 +220,8 @@ export function App() {
                   handleComplete(sport, meta.sampleBestScore, `Check-in (${meta.dailyModeLabel})`);
                 }}
                 onReplayIntro={handleReplayIntro}
+                waitlistJoined={waitlistJoined}
+                onWaitlistJoined={() => setWaitlistJoined(true)}
               />
             )}
             {tab === "leaderboards" && (
@@ -242,11 +229,29 @@ export function App() {
             )}
             {tab === "studio" && <HighlightStudio passport={passport} />}
             {tab === "passport" && (
-              <PassportModal passport={passport} onUpdatePassport={handleUpdatePassport} />
+              <PassportModal
+                passport={passport}
+                onUpdatePassport={handleUpdatePassport}
+                waitlistJoined={waitlistJoined}
+                onWaitlistJoined={() => setWaitlistJoined(true)}
+              />
             )}
           </div>
         )}
       </main>
+
+      {waitlistSheet && !isPlaying && (
+        <WaitlistSheet
+          triggerReason={waitlistSheet}
+          displayName={passport.displayName}
+          alreadyJoined={waitlistJoined}
+          onJoined={() => {
+            setWaitlistJoined(true);
+            flash("You're on the Day-1 iOS drop list ✓");
+          }}
+          onClose={() => setWaitlistSheet(null)}
+        />
+      )}
 
       {showOnboarding && !isPlaying && (
         <OnboardingFlow

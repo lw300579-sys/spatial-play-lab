@@ -18,15 +18,24 @@ interface TriathlonRingProps {
   onLaunchSport: (sport: JikuSportId) => void;
   onQuickCheckIn?: (sport: JikuSportId) => void;
   onReplayIntro?: () => void;
+  waitlistJoined?: boolean;
+  onWaitlistJoined?: () => void;
 }
 
-export function TriathlonRing({ passport, onLaunchSport, onReplayIntro }: TriathlonRingProps) {
+export function TriathlonRing({
+  passport,
+  onLaunchSport,
+  onReplayIntro,
+  waitlistJoined,
+  onWaitlistJoined,
+}: TriathlonRingProps) {
   const [countdown, setCountdown] = useState("--:--:--");
   const [icsSaved, setIcsSaved] = useState(false);
   const [email, setEmail] = useState("");
   const [waitlistBusy, setWaitlistBusy] = useState(false);
   const [waitlistError, setWaitlistError] = useState("");
-  const [waitlistDone, setWaitlistDone] = useState(() => Boolean(getSavedWaitlistJoin()));
+  const [localDone, setLocalDone] = useState(() => Boolean(getSavedWaitlistJoin()));
+  const waitlistDone = Boolean(waitlistJoined) || localDone;
 
   useEffect(() => {
     const tick = () => setCountdown(formatCountdown(msUntilLocalMidnight()));
@@ -73,8 +82,9 @@ export function TriathlonRing({ passport, onLaunchSport, onReplayIntro }: Triath
     });
     setWaitlistBusy(false);
     if (result.ok) {
-      setWaitlistDone(true);
+      setLocalDone(true);
       setEmail("");
+      onWaitlistJoined?.();
     } else {
       setWaitlistError(result.error ?? "Could not save your email. Try again.");
     }

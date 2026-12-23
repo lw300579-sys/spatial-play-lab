@@ -171,7 +171,7 @@ async function recordAnimatedClip(opts: {
 
 export function HighlightStudio({ passport }: HighlightStudioProps) {
   const [sportId, setSportId] = useState<JikuSportId>("baseball");
-  const [aspect, setAspect] = useState<"9:16" | "4:5">("9:16");
+  const [aspect, setAspect] = useState<"9:16" | "4:5">("4:5");
   const [recording, setRecording] = useState(false);
   const [notice, setNotice] = useState("");
   const sport = getSportMeta(sportId);
@@ -298,17 +298,17 @@ export function HighlightStudio({ passport }: HighlightStudioProps) {
         <div className="jk-aspect-toggle" role="group" aria-label="Card aspect ratio">
           <button
             type="button"
-            className={`jk-stage-tab ${aspect === "9:16" ? "is-active" : ""}`}
-            onClick={() => setAspect("9:16")}
-          >
-            9:16
-          </button>
-          <button
-            type="button"
             className={`jk-stage-tab ${aspect === "4:5" ? "is-active" : ""}`}
             onClick={() => setAspect("4:5")}
           >
             4:5
+          </button>
+          <button
+            type="button"
+            className={`jk-stage-tab ${aspect === "9:16" ? "is-active" : ""}`}
+            onClick={() => setAspect("9:16")}
+          >
+            9:16
           </button>
         </div>
       </div>

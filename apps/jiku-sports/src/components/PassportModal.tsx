@@ -15,9 +15,16 @@ import {
 interface PassportModalProps {
   passport: JikuPassportState;
   onUpdatePassport: (next: JikuPassportState) => void;
+  waitlistJoined?: boolean;
+  onWaitlistJoined?: () => void;
 }
 
-export function PassportModal({ passport, onUpdatePassport }: PassportModalProps) {
+export function PassportModal({
+  passport,
+  onUpdatePassport,
+  waitlistJoined,
+  onWaitlistJoined,
+}: PassportModalProps) {
   const [nameInput, setNameInput] = useState(passport.displayName);
   const [importText, setImportText] = useState("");
   const [notice, setNotice] = useState("");
@@ -25,7 +32,8 @@ export function PassportModal({ passport, onUpdatePassport }: PassportModalProps
   const [proEmail, setProEmail] = useState("");
   const [proBusy, setProBusy] = useState(false);
   const [proError, setProError] = useState("");
-  const [proJoined, setProJoined] = useState(() => Boolean(getSavedWaitlistJoin()));
+  const [localJoined, setLocalJoined] = useState(() => Boolean(getSavedWaitlistJoin()));
+  const proJoined = Boolean(waitlistJoined) || localJoined;
 
   const athleteIndex = computeAthleteIndex(passport);
   const native = isNativeIosShell();
@@ -74,9 +82,10 @@ export function PassportModal({ passport, onUpdatePassport }: PassportModalProps
     });
     setProBusy(false);
     if (result.ok) {
-      setProJoined(true);
+      setLocalJoined(true);
       setProEmail("");
       setNotice("Day-1 iOS Pro launch invite locked ✓");
+      onWaitlistJoined?.();
     } else {
       setProError(result.error ?? "Please enter a valid email address.");
     }

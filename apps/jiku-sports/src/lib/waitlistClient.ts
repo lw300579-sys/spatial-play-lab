@@ -3,6 +3,25 @@ export type WaitlistPlanInterest = "free_ios" | "annual" | "monthly";
 
 const WAITLIST_ENDPOINT = "https://ari-swerdlow.vercel.app/api/waitlist";
 const WAITLIST_STORAGE_KEY = "jiku:waitlist_joined:v1";
+const WAITLIST_PROMPT_SEEN_KEY = "jiku:waitlist_prompt_seen:v1";
+
+export function hasDismissedPostPlayPrompt(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(WAITLIST_PROMPT_SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function markPostPlayPromptDismissed(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(WAITLIST_PROMPT_SEEN_KEY, "1");
+  } catch {
+    // Ignore storage quota issues.
+  }
+}
 
 export interface WaitlistJoinRecord {
   email: string;

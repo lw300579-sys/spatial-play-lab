@@ -15,6 +15,7 @@
 html, body {
   margin: 0;
   padding: 0;
+  overflow-x: clip;
   background: var(--stage);
   color: var(--ink-light);
   font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", sans-serif;
@@ -700,11 +701,23 @@ html, body {
   justify-content: flex-end;
 }
 
+.jk-ios-pill {
+  background: rgba(200, 240, 106, 0.14);
+  border-color: rgba(200, 240, 106, 0.55);
+  color: var(--volt);
+  white-space: nowrap;
+}
+.jk-ios-pill.is-joined {
+  background: var(--volt);
+  border-color: var(--volt);
+  color: #101d17;
+}
+
 .jk-input {
   flex: 1; min-width: 180px; min-height: 44px;
   padding: 0.45rem 0.75rem; border-radius: 8px;
   border: 1px solid var(--rule); background: var(--stage); color: var(--ink-light);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .jk-panel-head {
@@ -844,9 +857,9 @@ html, body {
 .jk-input-compact {
   flex: 1;
   min-width: 0;
-  min-height: 42px;
+  min-height: 44px;
   padding: 0.4rem 0.7rem;
-  font-size: 0.86rem;
+  font-size: 1rem;
 }
 .jk-btn-compact {
   min-height: 42px;
@@ -1189,7 +1202,102 @@ html, body {
 .jk-day0-stats strong { display: block; font-size: 0.86rem; color: var(--volt); margin-top: 0.14rem; }
 .jk-day0-note { margin: 0; font-size: 0.78rem; color: var(--ink-muted); line-height: 1.38; }
 
+.jk-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(8, 15, 11, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0.75rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 641px) {
+  .jk-sheet-backdrop {
+    align-items: center;
+  }
+}
+
+.jk-waitlist-sheet {
+  width: min(100%, 26rem);
+  border-radius: 18px;
+  border: 1px solid rgba(200, 240, 106, 0.42);
+  background: var(--stage-raised);
+  padding: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+  animation: jkPaneIn 200ms var(--ease-out);
+}
+
+.jk-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.jk-sheet-head h2 {
+  margin: 0.16rem 0 0;
+  font-size: 1.18rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.jk-sheet-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--stage);
+  color: var(--ink-light);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.jk-sheet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.jk-sheet-submit {
+  width: 100%;
+  min-height: 46px;
+}
+
+.jk-sheet-done {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  background: rgba(200, 240, 106, 0.08);
+  border: 1px solid rgba(200, 240, 106, 0.34);
+  font-size: 0.84rem;
+}
+
+.jk-sheet-dismiss-link {
+  align-self: center;
+  background: transparent;
+  border: 0;
+  padding: 0.25rem 0.5rem;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .jk-tab-pane, .jk-onboard-card, .jk-onboard-pane { animation: none !important; }
+  .jk-tab-pane, .jk-onboard-card, .jk-onboard-pane, .jk-waitlist-sheet { animation: none !important; }
   .jk-btn, .jk-nav-btn, .jk-arena-pick, .jk-rhythm-pick, .jk-onboard-dot, .jk-sport-card, .jk-plan-option { transition: none !important; }
 }
